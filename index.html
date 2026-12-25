@@ -1389,6 +1389,25 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
 #gameScreen.coop .hud:not(#coopHud){display:none!important}
 #gameScreen.coop #coopHud{display:flex}
 #gameScreen.coop .touch-controls,#gameScreen.coop .mobile-note{display:none!important}
+/* 在线合作 · 触屏按键：只有在线联机 + 局内运行中 + 触屏/窄屏才显示 */
+.coop-touch{display:none!important;padding-top:8px}
+@media (max-width: 860px), (pointer: coarse){
+  #gameScreen.coop .touch-controls.coop-touch.coop-touch-on{display:flex!important}
+}
+/* 手机竖屏：合作 HUD 收紧（触屏模式下不显示键盘提示，避免竖排折行） */
+@media (max-width: 640px){
+  #coopHud{flex-wrap:wrap;row-gap:4px}
+  #coopHud .hud-stage{flex:0 0 auto}
+  #coopHud .coop-pchip small{display:none}
+  #coopHud .coop-pchip{padding:3px 8px;gap:5px}
+  #coopHud .coop-players{gap:6px}
+  #coopHud .hud-kicker{font-size:8.5px;white-space:nowrap;letter-spacing:.02em}
+  #coopHud .hud-title{display:none}
+  #coopHud .hud-stats{gap:8px;font-size:10.5px}
+  #coopTouch.coop-touch{padding:4px 0 0;gap:6px}
+  #coopTouch .touch-group{gap:6px}
+  #coopTouch .touch-btn .t-sub{font-size:8px;white-space:nowrap}
+}
 #gameScreen.coop #noHitStamp{display:none!important}
 .coop-hud .coop-players{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .coop-pchip{display:flex;align-items:center;gap:8px;padding:5px 11px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);background:#fff8e6;font-size:11.5px;font-weight:800;color:var(--ink);white-space:nowrap}
@@ -1817,6 +1836,21 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
           <button class="touch-btn jump" type="button" data-act="jump" aria-label="跳跃">跳<span class="t-sub">普通</span></button>
           <button class="touch-btn belly" type="button" data-act="bellyjump" aria-label="肚肚弹跳：消耗 1 格肚肚，跳得更高">肚跳<span class="t-sub">耗1格·更高</span></button>
           <button class="touch-btn charge" type="button" data-act="charge" aria-label="鼓肚：按住吸气，松开喷奶波">鼓肚<span class="t-sub">按住吸 · 松开喷</span></button>
+        </div>
+      </div>
+      <!-- 在线合作触屏操作（只在在线联机、局内运行中、触屏/窄屏显示） -->
+      <div class="touch-controls coop-touch" id="coopTouch" aria-label="在线合作触屏操作">
+        <div class="touch-group">
+          <button class="touch-btn small" type="button" data-cact="left" aria-label="向左移动">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5 8 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="touch-btn small" type="button" data-cact="right" aria-label="向右移动">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4.5 16 12l-7.5 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="touch-group">
+          <button class="touch-btn jump" type="button" data-cact="jump" aria-label="跳跃">跳<span class="t-sub">普通</span></button>
+          <button class="touch-btn belly" type="button" data-cact="belly" aria-label="肚肚弹跳：消耗 1 格肚肚，跳得更高">肚跳<span class="t-sub">耗 1 格</span></button>
         </div>
       </div>
       <p class="mobile-note" id="mobileNote"><b>横屏游玩画面更大</b> · 左侧方向，右侧「跳」「肚跳」「鼓肚」；「肚跳」消耗 1 格肚肚跳得更高，按住鼓肚吸气、松开喷奶波。</p>
@@ -6992,6 +7026,7 @@ function bindInput(){
     btn.addEventListener('lostpointercapture', up);
     btn.addEventListener('contextmenu', (e) => e.preventDefault());
   });
+  bindCoopTouch();
 }
 
 /* ===== 7. 矢量辅助：Canvas 绘制 ===== */
@@ -12416,6 +12451,12 @@ function updateCoopHud(){
     for(let b = 0; b < p.maxBelly; b++) html += '<span class="pip' + (b < p.belly ? ' on' : '') + '"></span>';
     if(el.dataset.v !== html){ el.innerHTML = html; el.dataset.v = html; }
   }
+  const ctBelly = document.querySelector('#coopTouch [data-cact="belly"]');
+  if(ctBelly && online.mode !== 'off'){
+    const me = online.mode === 'guest' ? coop.players[1] : coop.players[0];
+    const empty = !!(me && me.belly < 1);
+    if(ctBelly.classList.contains('is-empty') !== empty) ctBelly.classList.toggle('is-empty', empty);
+  }
 }
 function populateCoopIntro(lv){
   setText('coopIntroKicker', 'CO-OP ' + lv.num + ' / ' + pad2(COOP_LEVELS.length));
@@ -12767,6 +12808,67 @@ function coopOnKeyUp(e){
   if(t.prop === 'belly') return;
   t.k[t.prop] = false;
 }
+/* ----- 在线合作 · 触屏按键（手机 / 平板） ----- */
+let coopTouchKey = '';
+function coopSyncTouchPad(){
+  const pad = $('coopTouch'); if(!pad) return;
+  const onlineOn = online.mode !== 'off';
+  const show = onlineOn && state.mode === 'coop';
+  const key = (onlineOn ? '1' : '0') + (show ? '1' : '0') + ':' + online.mode;
+  if(coopTouchKey === key) return;
+  coopTouchKey = key;
+  document.body.classList.toggle('coop-online', onlineOn);
+  pad.classList.toggle('coop-touch-on', show);
+  if(!show) pad.querySelectorAll('.touch-btn.is-down').forEach(b => b.classList.remove('is-down'));
+  const bellyBtn = pad.querySelector('[data-cact="belly"]');
+  if(bellyBtn){
+    const me = online.mode === 'guest' ? coop.players[1] : coop.players[0];
+    bellyBtn.classList.toggle('is-empty', !!(me && me.belly < 1));
+  }
+}
+function coopTouchDown(act, btn){
+  if(state.mode !== 'coop') return;
+  const isGuest = online.mode === 'guest', isHost = online.mode === 'host';
+  if(!isGuest && !isHost) return;
+  btn.classList.add('is-down');
+  if(act === 'left') coopKeys.p1.left = true;
+  else if(act === 'right') coopKeys.p1.right = true;
+  else if(act === 'jump' || act === 'belly'){
+    if(isGuest){ if(act === 'jump') online.jHeld = true; else online.bHeld = true; }
+    else { const p = coop.players[0]; if(p){ p.jumpBuf = .13; p.bellyReq = act === 'belly'; } }
+  }
+  if(isGuest) onlineGuestSendInput();
+}
+function coopTouchUp(act, btn){
+  btn.classList.remove('is-down');
+  const isGuest = online.mode === 'guest', isHost = online.mode === 'host';
+  if(!isGuest && !isHost) return;
+  if(act === 'left') coopKeys.p1.left = false;
+  else if(act === 'right') coopKeys.p1.right = false;
+  else if(act === 'jump'){
+    if(isGuest) online.jHeld = false;
+    else { const p = coop.players[0]; if(p && p.vy < -420) p.vy = -420; }
+  } else if(act === 'belly'){
+    if(isGuest) online.bHeld = false;
+  }
+  if(isGuest) onlineGuestSendInput();
+}
+function bindCoopTouch(){
+  document.querySelectorAll('#coopTouch .touch-btn').forEach(btn => {
+    const act = btn.dataset.cact;
+    btn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      if(state.mode !== 'coop') return;
+      try{ btn.setPointerCapture(e.pointerId); }catch(err){}
+      coopTouchDown(act, btn);
+    });
+    const up = (e) => { if(e) e.preventDefault(); coopTouchUp(act, btn); };
+    btn.addEventListener('pointerup', up);
+    btn.addEventListener('pointercancel', up);
+    btn.addEventListener('lostpointercapture', up);
+    btn.addEventListener('contextmenu', (e) => e.preventDefault());
+  });
+}
 /* ----- 双人合作渲染 ----- */
 function drawCoopSpikes(g, h, t){
   g.save();
@@ -12946,6 +13048,7 @@ function drawCoopPlayer(g, p, idx, t){
 }
 function coopRender(){
   const lv = coop.level; if(!ctx || !lv) return;
+  coopSyncTouchPad();
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, VIEW_W, VIEW_H);
   ctx.drawImage(getBackground(lv.theme), 0, 0, VIEW_W, VIEW_H);
@@ -13183,11 +13286,11 @@ function renderOnlineModal(){
           '<p>生成一个 4 位房间码，把房间码或邀请链接发给队友。你当房主、操控 P1（奶蛙一号）；队友加入后操控 P2（奶蛙二号）。</p>' +
           '<button class="btn btn-primary btn-lg" type="button" data-online-act="create">创建房间</button></div>' +
         '<div class="online-pane alt"><span class="online-step">02 / 加房间</span><h3>输入房间码加入</h3>' +
-          '<p>输入房主发来的 4 位房间码；点邀请链接进来的会自动填好并直接进房。手机也能玩，但需要配键盘。</p>' +
+          '<p>输入房主发来的 4 位房间码；点邀请链接进来的会自动填好并直接进房。手机、平板也能玩：横屏时画面下方会出现触屏方向键和「跳」「肚跳」。</p>' +
           '<div class="online-join-row"><input id="onlineCodeInput" class="online-code-input" type="text" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="4 位房间码" value="' + (online.lastCode || '') + '">' +
           '<button class="btn btn-coral btn-lg" type="button" data-online-act="join">加入房间</button></div></div>' +
       '</div>' +
-      '<p class="coop-note"><b>在线怎么玩：</b>房主电脑负责计算两只奶蛙的位置，每 50 毫秒把画面状态同步给队友，队友的按键实时回传给房主。两边键盘都能用：<span class="keycap">A</span><span class="keycap">D</span> 或 <span class="keycap">←</span><span class="keycap">→</span> 走，<span class="keycap">W</span><span class="keycap">↑</span><span class="keycap">空格</span> 跳，<span class="keycap">S</span><span class="keycap">↓</span><span class="keycap">Shift</span> 肚跳。4 个合作关都能在线玩，通关同样记进本机合作进度，不影响主线评级与云存档。</p>' +
+      '<p class="coop-note"><b>在线怎么玩：</b>房主电脑负责计算两只奶蛙的位置，每 50 毫秒把画面状态同步给队友，队友的按键实时回传给房主。电脑键盘：<span class="keycap">A</span><span class="keycap">D</span> 或 <span class="keycap">←</span><span class="keycap">→</span> 走，<span class="keycap">W</span><span class="keycap">↑</span><span class="keycap">空格</span> 跳，<span class="keycap">S</span><span class="keycap">↓</span><span class="keycap">Shift</span> 肚跳；手机 / 平板横屏时用画面下方的触屏按键。4 个合作关都能在线玩，通关同样记进本机合作进度，不影响主线评级与云存档。</p>' +
       '<div class="' + msgCls + '" id="onlineMsg">' + (online.msgText || '') + '</div>';
     return;
   }
@@ -13682,6 +13785,8 @@ function coopSyncOnlineUI(){
   const homeBtn = $('coopHomeBtn'); if(homeBtn) homeBtn.textContent = isGuest ? '离开房间' : '回主页';
   const clearHome = isGuest ? '离开房间' : '回主页';
   if(homeBtn && state.mode !== 'coopClear') homeBtn.textContent = clearHome;
+  coopTouchKey = '';
+  coopSyncTouchPad();
 }
 function coopSetPauseOverlay(mode){
   const show = (el, on) => { if(el) el.classList.toggle('hidden', !on); };
