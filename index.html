@@ -3020,7 +3020,9 @@ function cloudAdoptRemote(remote){
   if(!remote || !remote.save) return false;
   const next = normalizeSaveData(remote.save);
   if(!next) return false;
-  save = next;
+  // 原地替换字段：保持所有持有 save 引用的地方（含测试接口）同步更新
+  for(const k of Object.keys(save)) delete save[k];
+  Object.assign(save, next);
   try{ localStorage.setItem(SAVE_KEY, JSON.stringify(save)); }catch(err){}
   cloud.localUpdatedAt = remote.updatedAt || Date.now();
   cloud.lastRemoteAt = remote.updatedAt || Date.now();
