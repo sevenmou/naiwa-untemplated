@@ -354,6 +354,9 @@ a{color:inherit}
 .touch-btn.small{width:64px;height:64px;background:#214866;color:var(--cream);border-color:rgba(255,242,208,.4)}
 .touch-btn.jump{width:78px;height:78px;background:var(--yellow)}
 .touch-btn.charge{width:92px;height:92px;background:var(--coral);color:#fff8e8;font-size:22px}
+.touch-btn.belly{width:72px;height:72px;background:#58b8e8;color:#0b2f44;font-size:21px}
+.touch-btn.belly .t-sub{color:#0b2f44;opacity:.84}
+.touch-btn.belly.is-empty{opacity:.4;filter:grayscale(.55);box-shadow:0 3px 0 rgba(0,0,0,.26)}
 .touch-btn .t-sub{font-family:var(--font-body);font-size:9px;font-weight:800;line-height:1.1;letter-spacing:0;opacity:.86}
 .touch-btn.is-down{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.36);filter:brightness(.93)}
 .mobile-note{display:none;margin:12px auto 0;max-width:540px;padding:0 14px;text-align:center;font-size:12px;line-height:1.7;font-weight:600;color:#9fb4c3}
@@ -1055,6 +1058,7 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
   .touch-btn{width:60px;height:60px;font-size:21px}
   .touch-btn.small{width:52px;height:52px}
   .touch-btn.jump{width:64px;height:64px}
+  .touch-btn.belly{width:58px;height:58px;font-size:18px}
   .touch-btn.charge{width:78px;height:78px;font-size:19px}
   .touch-btn .t-sub{font-size:8px}
   .mobile-note{display:none}
@@ -1188,6 +1192,7 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
   .touch-btn{width:68px;height:68px;font-size:23px}
   .touch-btn.small{width:60px;height:60px}
   .touch-btn.jump{width:72px;height:72px}
+  .touch-btn.belly{width:68px;height:68px;font-size:20px}
   .touch-btn.charge{width:88px;height:88px;font-size:21px}
   .ending-stats{grid-template-columns:repeat(2,1fr)}
   .title-nav{gap:8px}
@@ -1309,11 +1314,14 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
   .hero-poke-tag{right:-17%;top:33%}
 }
 @media (max-width: 400px){
-  .touch-btn{width:64px;height:64px}
-  .touch-btn.small{width:62px;height:62px}
-  .touch-btn.jump{width:72px;height:72px}
-  .touch-btn.charge{width:92px;height:92px;font-size:21px}
-  .touch-group{gap:8px}
+  .touch-controls{padding:2px 4px 4px;gap:6px}
+  .touch-btn{width:54px;height:54px;font-size:19px}
+  .touch-btn.small{width:50px;height:50px}
+  .touch-btn.jump{width:56px;height:56px;font-size:20px}
+  .touch-btn.belly{width:50px;height:50px;font-size:16px}
+  .touch-btn.charge{width:70px;height:70px;font-size:18px}
+  .touch-btn .t-sub{font-size:7px}
+  .touch-group{gap:5px}
   .hero-meta{gap:7px}
   .level-grid,.level-grid.grid-6,.level-grid.grid-12{grid-template-columns:1fr}
   .squad-grid{grid-template-columns:1fr}
@@ -1405,11 +1413,13 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
           <div class="hero-meta desktop-meta" aria-label="操作提示">
             <span class="meta-chip"><span class="keycap">A</span><span class="keycap">D</span><span>移动</span></span>
             <span class="meta-chip"><span class="keycap">W</span><span class="keycap">空格</span><span>跳跃</span></span>
+            <span class="meta-chip"><span class="keycap">Shift</span><span>+ 跳 · 肚肚弹跳</span></span>
             <span class="meta-chip"><span class="keycap">K</span><span>按住吸 · 松开喷</span></span>
           </div>
           <div class="hero-meta touch-meta" aria-label="触屏操作提示">
             <span class="meta-chip"><span class="keycap">←</span><span class="keycap">→</span><span>移动</span></span>
-            <span class="meta-chip"><span class="keycap">跳</span><span>有肚更高</span></span>
+            <span class="meta-chip"><span class="keycap">跳</span><span>普通</span></span>
+            <span class="meta-chip"><span class="keycap">肚跳</span><span>耗 1 格更高</span></span>
             <span class="meta-chip"><span class="keycap">鼓肚</span><span>按住吸 · 松开喷</span></span>
           </div>
         </div>
@@ -1516,7 +1526,7 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
             <div class="howto-grid" id="introHowto"></div>
             <div class="panel-actions">
               <button class="btn btn-primary btn-lg" id="enterLevelBtn" type="button">进去看看 <span class="btn-arrow" aria-hidden="true">→</span></button>
-              <span class="panel-note"><span class="note-desktop">键盘：A/D 移动 · W/空格 跳 · 按住 K 吸、松开喷</span><span class="note-touch">触屏：左下方向 · 右下「跳」和「鼓肚」</span></span>
+              <span class="panel-note"><span class="note-desktop">键盘：A/D 移动 · W/空格 跳 · Shift+跳 肚肚弹跳 · 按住 K 吸、松开喷</span><span class="note-touch">触屏：左下方向 · 右下「跳」「肚跳」「鼓肚」</span></span>
             </div>
           </div>
         </div>
@@ -1607,11 +1617,12 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
           </button>
         </div>
         <div class="touch-group">
-          <button class="touch-btn jump" type="button" data-act="jump" aria-label="跳跃">跳<span class="t-sub">有肚更高</span></button>
+          <button class="touch-btn jump" type="button" data-act="jump" aria-label="跳跃">跳<span class="t-sub">普通</span></button>
+          <button class="touch-btn belly" type="button" data-act="bellyjump" aria-label="肚肚弹跳：消耗 1 格肚肚，跳得更高">肚跳<span class="t-sub">耗1格·更高</span></button>
           <button class="touch-btn charge" type="button" data-act="charge" aria-label="鼓肚：按住吸气，松开喷奶波">鼓肚<span class="t-sub">按住吸 · 松开喷</span></button>
         </div>
       </div>
-      <p class="mobile-note" id="mobileNote"><b>横屏游玩画面更大</b> · 左侧方向，右侧「跳」和「鼓肚」；按住鼓肚吸气，松开喷奶波。</p>
+      <p class="mobile-note" id="mobileNote"><b>横屏游玩画面更大</b> · 左侧方向，右侧「跳」「肚跳」「鼓肚」；「肚跳」消耗 1 格肚肚跳得更高，按住鼓肚吸气、松开喷奶波。</p>
     </div>
   </section>
 
@@ -1790,8 +1801,8 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
       <div class="how-step">
         <span class="step-no">02</span>
         <h3>鼓</h3>
-        <p>肚肚里有货时起跳，会自动消耗一格变成更高的“肚肚弹跳”。有些平台，只有鼓起来才够得着。</p>
-        <div class="keys"><span class="keycap">W</span><span class="keycap">空格</span><span class="keycap">↑</span></div>
+        <p>普通起跳不会消耗肚肚。想要跳得更高时再用“肚肚弹跳”：键盘按住 Shift 起跳（或按住鼓肚再起跳），触屏点「肚跳」，消耗 1 格肚肚，跳高约六成。有些平台，只有鼓起来才够得着。</p>
+        <div class="keys"><span class="keycap">Shift + 跳</span><span class="keycap">按住鼓肚 + 跳</span><span class="keycap">触屏 肚跳</span></div>
       </div>
       <div class="how-step">
         <span class="step-no">03</span>
@@ -3342,7 +3353,7 @@ const LEVELS = [
     ],
     signs: [
       { id: 'move', x: 54, y: 320, w: 264, title: '先走两步', lines: ['A / D 移动 · W / 空格 跳跃', '在空中松开跳跃键，会跳得更矮'], until: 'moved' },
-      { id: 'jump', x: 330, y: 242, w: 262, title: '肚肚弹跳', lines: ['肚肚 ≥ 1 格时起跳', '会消耗 1 格肚肚，跳得更高'], until: 'bellyJumped' },
+      { id: 'jump', x: 330, y: 242, w: 304, title: '肚肚弹跳', lines: ['按住 Shift 再起跳（或按住 K 再跳）', '耗 1 格肚肚，跳得更高'], until: 'bellyJumped' },
       { id: 'wave', x: 640, y: 268, w: 300, title: '吸一口，再喷出去', lines: ['按住 K 把班味罐吸进肚子', '松开 K 喷出奶波，冲开标准封条'], until: 'waveUsed' }
     ],
     clearTitle: '草稿箱，拜拜。', clearSub: '回收站没能回收你，还赔了一扇门。',
@@ -3423,7 +3434,7 @@ const LEVELS = [
     quote: '上面写着：再往上，就是标准答案机。',
     objectives: ['到达右侧天台', '冲开天台出口的标准封条', '可选：3 个奶思 · 3 个奶家人'],
     howto: [
-      { keys: ['肚肚弹跳'], title: '够高才上得去', desc: '从第二块踏板到高处的小平台，需要先吸 1 格肚肚再起跳。' },
+      { keys: ['肚肚弹跳'], title: '够高才上得去', desc: '从第二块踏板到高处的小平台，需要先吸 1 格肚肚，再按住 Shift 起跳（触屏点「肚跳」）。' },
       { keys: ['注意'], title: '下面是城市深渊', desc: '掉下去会扣 1 格奶量，然后被送回最近站过的平台。' }
     ],
     spawn: { x: 80, y: 620 }, bounds: [30, 1250],
@@ -4578,7 +4589,7 @@ const MAIN01_LEVELS = [
     quote: '灌装大厅一眼望不到头。一排排奶罐顺着地面滚过去，全是一个尺寸、一种味道——奶粉气得把脸鼓成了包子。',
     objectives: ['跳上平台链从大厅上方通过', '看准激光空档跨越', '可选：3 奶思 · 2 奶家人'],
     howto: [
-      { keys: ['高台链'], title: '一层一层跳过去', desc: '每层间隔恰好是普通起跳能到的距离；慌的时候别按肚肚弹跳。' }
+      { keys: ['高台链'], title: '一层一层跳过去', desc: '每层间隔恰好是普通起跳能到的距离；跳的时候不用按 Shift，别把肚肚浪费在这儿。' }
     ],
     spawn: { x: 80, y: 640 }, bounds: [30, 1250],
     solids: [
@@ -5292,7 +5303,7 @@ const MAIN02_LEVELS = [
     quote: '一个大墨水池占了半间屋子，水面上飘着没搅匀的颜色。平台就架在池子上方，像排字时垫高的积木。',
     objectives: ['踩着平台越过墨池', '躲开墨滴与印章', '可选：4 奶思 · 3 奶家人'],
     howto: [
-      { keys: ['一步一步来'], title: '平台间隔不大，不用肚肚弹跳', desc: '每层平台距离都很近，普通起跳就够；别在图省事时按肚肚弹跳，免得冲过头掉进墨池。' }
+      { keys: ['一步一步来'], title: '平台间隔不大，普通跳就够', desc: '每层平台距离都很近，普通起跳就够；别用肚肚弹跳，免得冲过头掉进墨池。' }
     ],
     spawn: { x: 80, y: 640 }, bounds: [30, 1250],
     solids: [
@@ -6299,7 +6310,7 @@ const LEVEL_DIALOGUES = {
     'm02-inktank': {
       start: [
         { who: 'narr', text: '一个大墨水池占了半间屋子，水面上飘着没搅匀的颜色。平台架在池子上方，像垫高的积木。' },
-        { who: 'wa', text: '一层一层跳过去就行，别乱按肚肚弹跳，免得冲过头。' }
+        { who: 'wa', text: '一层一层跳过去就行，普通跳就够，别乱用肚肚弹跳，免得冲过头。' }
       ],
       triggers: [
         { x: 560, lines: [
@@ -6474,14 +6485,14 @@ let state = {
   noDamage: true, shake: 0, flash: 0, particles: [], floats: [], bullets: [], waves: [], markers: [], shakeT: 0,
   story: null
 };
-const input = { left: false, right: false, jump: false, charge: false, chargePressed: false, chargeReleased: false };
+const input = { left: false, right: false, jump: false, bellyJump: false, charge: false, chargePressed: false, chargeReleased: false };
 let canvas = null, ctx = null, dpr = 1;
 let rafId = null, lastTs = 0;
 let toastTimer = 0;
 
 /* ===== 6. 输入 ===== */
 function resetInput(){
-  input.left = false; input.right = false; input.jump = false; input.charge = false;
+  input.left = false; input.right = false; input.jump = false; input.bellyJump = false; input.charge = false;
   input.chargePressed = false; input.chargeReleased = false;
   document.querySelectorAll('.touch-btn.is-down').forEach(b => b.classList.remove('is-down'));
 }
@@ -6516,11 +6527,12 @@ function onKeyDown(e){
     return;
   }
   if(state.mode !== 'playing') return;
-  const gameplay = ['ArrowLeft','KeyA','ArrowRight','KeyD','ArrowUp','KeyW','Space','KeyK','KeyS','KeyJ','ArrowDown','KeyP','Escape'];
+  const gameplay = ['ArrowLeft','KeyA','ArrowRight','KeyD','ArrowUp','KeyW','Space','ShiftLeft','ShiftRight','KeyK','KeyS','KeyJ','ArrowDown','KeyP','Escape'];
   if(gameplay.indexOf(code) !== -1) e.preventDefault();
   if(e.repeat) return;
   if(code === 'ArrowLeft' || code === 'KeyA') input.left = true;
   if(code === 'ArrowRight' || code === 'KeyD') input.right = true;
+  if(code === 'ShiftLeft' || code === 'ShiftRight') input.bellyJump = true;
   if(code === 'ArrowUp' || code === 'KeyW' || code === 'Space'){
     input.jump = true;
     if(state.player) state.player.jumpBuf = 0.13;
@@ -6534,6 +6546,7 @@ function onKeyUp(e){
   const code = e.code;
   if(code === 'ArrowLeft' || code === 'KeyA') input.left = false;
   if(code === 'ArrowRight' || code === 'KeyD') input.right = false;
+  if(code === 'ShiftLeft' || code === 'ShiftRight') input.bellyJump = false;
   if(code === 'ArrowUp' || code === 'KeyW' || code === 'Space'){
     if(input.jump){ input.jump = false; cutJump(); }
   }
@@ -6550,6 +6563,10 @@ function onTouchDown(act, btn){
     input.jump = true;
     if(state.player) state.player.jumpBuf = 0.13;
   }
+  if(act === 'bellyjump'){
+    input.jump = true; input.bellyJump = true;
+    if(state.player) state.player.jumpBuf = 0.13;
+  }
   if(act === 'charge'){ input.charge = true; input.chargePressed = true; }
 }
 function onTouchUp(act, btn){
@@ -6557,6 +6574,10 @@ function onTouchUp(act, btn){
   if(act === 'left') input.left = false;
   if(act === 'right') input.right = false;
   if(act === 'jump'){
+    if(input.jump){ input.jump = false; cutJump(); }
+  }
+  if(act === 'bellyjump'){
+    input.bellyJump = false;
     if(input.jump){ input.jump = false; cutJump(); }
   }
   if(act === 'charge'){
@@ -8956,10 +8977,11 @@ function updatePlayer(dt){
     else p.vx = approach(p.vx, 0, (onIce ? 400 : (p.onGround ? 3200 : 760)) * dt);
   }
 
-  // 起跳 / 肚肚弹跳
+  // 起跳 / 肚肚弹跳（肚肚弹跳只在主动要求时触发：Shift+跳 / 按住鼓肚再跳 / 触屏「肚跳」）
   if(p.jumpBuf > 0){
     if(p.onGround || p.coyote > 0){
-      const strong = p.belly >= 1;
+      const wantBelly = input.bellyJump || input.charge;
+      const strong = wantBelly && p.belly >= 1;
       const jumpForce = (p.jumpMul || 1) * (1 + upgradeLevel('jump') * 0.04);
       if(strong){
         setBelly(p.belly - 1);
@@ -8969,6 +8991,10 @@ function updatePlayer(dt){
         addFloat(p.x, p.y - 124, '肚肚弹跳！', '#ffe27a', 21);
         state.shake = Math.max(state.shake, 5);
       } else {
+        if(wantBelly && state.time - (p.emptyBellyMsgAt || -9) > 0.9){
+          p.emptyBellyMsgAt = state.time;
+          addFloat(p.x, p.y - 112, '肚肚空了，先吸一口', '#bfe6ff', 18);
+        }
         p.vy = -JUMP_V * jumpForce;
         burst(p.x, p.y - 4, 4, ['rgba(255,242,208,.8)'], { speed: 70, life: .25, size: 3, gravity: 200 });
       }
@@ -10240,9 +10266,11 @@ function updateHUD(){
   }
   const jumpSub = document.querySelector('#touchControls [data-act="jump"] .t-sub');
   if(jumpSub){
-    const hint = p.beanJumps > 0 ? '可空中跳' : '有肚更高';
+    const hint = p.beanJumps > 0 ? '可空中跳' : '普通';
     if(jumpSub.textContent !== hint) jumpSub.textContent = hint;
   }
+  const bellyBtn = document.querySelector('#touchControls [data-act="bellyjump"]');
+  if(bellyBtn) bellyBtn.classList.toggle('is-empty', p.belly < 1);
   const stamp = $('noHitStamp');
   if(stamp) stamp.classList.toggle('hidden', state.noDamage === false);
 }
@@ -10381,7 +10409,7 @@ function populateIntro(idx){
   if(how){
     how.className = 'howto-grid' + (lv.howto.length >= 2 && lv.howto.length <= 3 ? ' howto-' + lv.howto.length : '');
     const isTouch = (navigator.maxTouchPoints || 0) > 0 || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
-    const touchKeys = { 'A': '←', 'D': '→', 'W': '跳', '空格': '跳', '↑': '跳', 'S': '按住鼓肚', '↓': '按住鼓肚', 'K': '鼓肚', '按住 K': '按住鼓肚', '松开 K': '松开鼓肚' };
+    const touchKeys = { 'A': '←', 'D': '→', 'W': '跳', '空格': '跳', '↑': '跳', 'Shift + 跳': '肚跳', 'Shift+跳': '肚跳', 'S': '按住鼓肚', '↓': '按住鼓肚', 'K': '鼓肚', '按住 K': '按住鼓肚', '松开 K': '松开鼓肚' };
     const keyLabel = (k) => (isTouch && touchKeys[k]) ? touchKeys[k] : k;
     how.innerHTML = lv.howto.map(h => {
       const shownKeys = h.keys.map(keyLabel).filter((v, i, arr) => arr.indexOf(v) === i);
