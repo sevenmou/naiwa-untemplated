@@ -1363,6 +1363,9 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
 .account-card b{font-size:12px;font-family:var(--font-mono);letter-spacing:.06em;color:#536573}
 .account-card span{font-size:12.5px;font-weight:700;line-height:1.6;color:#33424e}
 .account-note{font-size:11.5px;color:#536573;font-weight:600;line-height:1.65}
+.account-field{display:flex;flex-direction:column;gap:5px}
+.account-field label{font-size:11.5px;font-weight:800;letter-spacing:.06em;color:#536573}
+.account-field .account-token-input{flex:0 0 auto;width:100%;box-sizing:border-box;font-family:var(--font-body,inherit)}
 @media (max-width: 560px){
   .account-user{padding:10px 11px;gap:10px}
   .account-avatar{width:44px;height:44px}
@@ -1981,7 +1984,7 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
       <div>
         <span class="panel-kicker">CLOUD SAVE / 云存档</span>
         <h2 id="accountModalTitle">换个设备，接着闹。</h2>
-        <p>用 GitHub 账号登录后，存档会自动同步到你自己账号下的私有 Gist；在另一台设备登录同一个账号，进度就跟着回来了。不登录也能照常本地游玩。</p>
+        <p>用邮箱注册 / 登录云存档后，进度会自动同步到云端；在另一台设备登录同一个邮箱账号，进度就跟着回来了。不登录也能照常本地游玩。</p>
       </div>
       <button class="modal-close" type="button" data-close-modal aria-label="关闭云存档">×</button>
     </div>
@@ -2859,14 +2862,14 @@ function openMailModal(){
   setTimeout(() => { const b = $('mailModal').querySelector('.modal-close'); if(b) b.focus({ preventScroll: true }); }, 70);
 }
 
-/* ===== 3.5 云存档 / 账号系统（GitHub 账号 + 私有 Gist） ===== */
-const CLOUD_KEY = 'naiwa_cloud_account_v1';
-const CLOUD_MARK = 'NAIWA_UNTEMPLATED_SAVE_V1';
-const CLOUD_FILE = 'naiwa-save.json';
-const CLOUD_API_ROOT = 'https://api.github.com';
-const CLOUD_TOKEN_URL = 'https://github.com/settings/tokens/new?scopes=gist&description=Naiwa%20Cloud%20Save';
+/* ===== 3.5 云存档 / 账号系统（Supabase 邮箱账号 + naiwa_saves 表） ===== */
+const CLOUD_KEY = 'naiwa_cloud_account_v2';
+const CLOUD_OLD_KEY = 'naiwa_cloud_account_v1';
+const CLOUD_SB_URL = 'https://qqulfgwazsvqzqwyihui.supabase.co';
+const CLOUD_SB_KEY = 'sb_publishable__WaAjNCePbeyMO08DsZpCQ_VnjBkyEQ';
 const cloud = {
-  token: '', login: '', avatar: '', gistId: '',
+  access: '', refresh: '', expiresAt: 0, userId: '', email: '',
+  formEmail: '', formPassword: '',
   status: 'local', message: '', lastSyncAt: 0, lastRemoteAt: 0, localUpdatedAt: 0,
   lastLocalHash: '', pushing: false, pushQueued: false, busy: false, booted: false
 };
@@ -2886,25 +2889,28 @@ function cloudHashString(str){
   return (h2 >>> 0).toString(16) + (h1 >>> 0).toString(16) + ':' + str.length;
 }
 function cloudLocalHash(){ return cloudHashString(JSON.stringify(save)); }
-function cloudIsLoggedIn(){ return !!(cloud.token && cloud.login); }
+function cloudIsLoggedIn(){ return !!(cloud.access && cloud.userId); }
 function cloudPersist(){
   try{
     localStorage.setItem(CLOUD_KEY, JSON.stringify({
-      token: cloud.token, login: cloud.login, avatar: cloud.avatar, gistId: cloud.gistId,
+      access: cloud.access, refresh: cloud.refresh, expiresAt: cloud.expiresAt,
+      userId: cloud.userId, email: cloud.email,
       lastSyncAt: cloud.lastSyncAt, lastRemoteAt: cloud.lastRemoteAt, localUpdatedAt: cloud.localUpdatedAt
     }));
   }catch(err){ /* 隐私模式忽略 */ }
 }
 function cloudLoadConfig(){
   try{
+    try{ localStorage.removeItem(CLOUD_OLD_KEY); }catch(err){}
     const raw = localStorage.getItem(CLOUD_KEY);
     if(raw){
       const d = JSON.parse(raw);
       if(d && typeof d === 'object'){
-        cloud.token = typeof d.token === 'string' ? d.token : '';
-        cloud.login = typeof d.login === 'string' ? d.login : '';
-        cloud.avatar = typeof d.avatar === 'string' ? d.avatar : '';
-        cloud.gistId = typeof d.gistId === 'string' ? d.gistId : '';
+        cloud.access = typeof d.access === 'string' ? d.access : '';
+        cloud.refresh = typeof d.refresh === 'string' ? d.refresh : '';
+        cloud.expiresAt = parseInt(d.expiresAt, 10) || 0;
+        cloud.userId = typeof d.userId === 'string' ? d.userId : '';
+        cloud.email = typeof d.email === 'string' ? d.email : '';
         cloud.lastSyncAt = parseInt(d.lastSyncAt, 10) || 0;
         cloud.lastRemoteAt = parseInt(d.lastRemoteAt, 10) || 0;
         cloud.localUpdatedAt = parseInt(d.localUpdatedAt, 10) || 0;
@@ -2942,87 +2948,121 @@ function cloudSchedulePush(){
   if(cloudPushTimer) clearTimeout(cloudPushTimer);
   cloudPushTimer = setTimeout(() => { cloudPushTimer = 0; cloudPushSafe(); }, 1800);
 }
-async function cloudApi(path, opts){
+/* ---- Supabase 底层请求 ---- */
+async function cloudSbFetch(path, opts){
   opts = opts || {};
-  if(!cloud.token){ const e = new Error('还没有登录 GitHub 账号'); e.code = 'NOAUTH'; throw e; }
-  const headers = { 'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + cloud.token, 'X-GitHub-Api-Version': '2022-11-28' };
-  if(opts.body) headers['Content-Type'] = 'application/json';
+  const headers = Object.assign({}, opts.headers || {});
+  headers['apikey'] = CLOUD_SB_KEY;
+  headers['Authorization'] = 'Bearer ' + (opts.token || cloud.access || CLOUD_SB_KEY);
+  if(opts.body !== undefined && !headers['Content-Type']) headers['Content-Type'] = 'application/json';
   let res;
   try{
-    res = await fetch(CLOUD_API_ROOT + path, {
+    res = await fetch(CLOUD_SB_URL + path, {
       method: opts.method || 'GET',
       headers,
-      body: opts.body ? JSON.stringify(opts.body) : undefined,
+      body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
       cache: 'no-store',
       keepalive: !!opts.keepalive
     });
   }catch(netErr){
-    const e = new Error('网络连不上 GitHub，请稍后再试');
+    const e = new Error('网络连不上云端，请稍后再试');
     e.code = 'NET';
     throw e;
   }
-  if(res.status === 401){ const e = new Error('令牌无效或已过期，请重新登录'); e.code = 'AUTH'; throw e; }
-  if(!res.ok){
-    let detail = '';
-    try{ const j = await res.json(); if(j && j.message) detail = j.message; }catch(err){}
-    let msg = 'GitHub 返回 ' + res.status + (detail ? '：' + detail : '');
-    if(res.status === 403) msg = '这个令牌没有 gist 权限，请重新生成并勾选 gist';
-    if(res.status === 404 && /\/gists/.test(path) && !/\/gists\/[^?]+/.test(path)) msg = '这个令牌没有 gist 权限，请重新生成并勾选 gist';
-    const e = new Error(msg); e.code = String(res.status); throw e;
-  }
-  if(res.status === 204) return null;
-  try{ return await res.json(); }catch(err){ return null; }
+  let data = null;
+  try{
+    const text = await res.text();
+    if(text){ try{ data = JSON.parse(text); }catch(err){ data = text; } }
+  }catch(err){ data = null; }
+  return { res, data };
 }
+function cloudAuthMessage(data, status, fallback){
+  const code = (data && (data.error_code || data.code)) || '';
+  const msg = (data && (data.error_description || data.msg || data.message || data.error)) || '';
+  const low = String(msg).toLowerCase();
+  if(low.indexOf('invalid login credentials') !== -1) return '邮箱或密码不对';
+  if(low.indexOf('already registered') !== -1 || low.indexOf('already been registered') !== -1) return '这个邮箱已经注册过了，直接登录就行';
+  if(code === 'weak_password' || low.indexOf('password should be at least') !== -1 || low.indexOf('password is too short') !== -1) return '密码太短了，至少 6 位';
+  if(low.indexOf('invalid email') !== -1 || code === 'email_address_invalid' || low.indexOf('unable to validate email') !== -1) return '邮箱格式看起来不对';
+  if(low.indexOf('rate limit') !== -1 || status === 429) return '操作太频繁了，稍等一会儿再试';
+  if(status === 401) return '登录已过期，请重新登录';
+  return fallback || ('云端返回 ' + status + (msg ? '：' + msg : ''));
+}
+async function cloudAuthRequest(method, path, body, opts){
+  opts = opts || {};
+  const { res, data } = await cloudSbFetch(path, { method, body, token: opts.token, headers: { 'Accept': 'application/json' } });
+  if(!res.ok){
+    const e = new Error(cloudAuthMessage(data, res.status));
+    e.code = res.status === 401 ? 'AUTH' : 'BAD';
+    e.status = res.status; e.data = data;
+    throw e;
+  }
+  return data;
+}
+function cloudApplySession(d){
+  if(!d || !d.access_token || !d.user) return false;
+  cloud.access = d.access_token;
+  cloud.refresh = d.refresh_token || cloud.refresh;
+  cloud.expiresAt = d.expires_at ? (d.expires_at * 1000) : (Date.now() + ((d.expires_in || 3600) * 1000));
+  cloud.userId = d.user.id || cloud.userId;
+  cloud.email = d.user.email || cloud.email;
+  cloudPersist();
+  return true;
+}
+async function cloudEnsureSession(){
+  if(cloud.access && cloud.userId && Date.now() < (cloud.expiresAt || 0) - 60000) return true;
+  if(!cloud.refresh){
+    const e = new Error('登录已过期，请重新登录'); e.code = 'AUTH'; throw e;
+  }
+  let d = null;
+  try{
+    d = await cloudAuthRequest('POST', '/auth/v1/token?grant_type=refresh_token', { refresh_token: cloud.refresh }, { token: CLOUD_SB_KEY });
+  }catch(err){
+    const e = new Error('登录已过期，请重新登录'); e.code = 'AUTH'; throw e;
+  }
+  if(!cloudApplySession(d)){ const e = new Error('登录已过期，请重新登录'); e.code = 'AUTH'; throw e; }
+  return true;
+}
+function cloudTableMsg(data, status, verb){
+  const msg = (data && (data.message || data.hint || data.error || data.details)) || '';
+  if(String(msg).indexOf('naiwa_saves') !== -1 || status === 404){
+    return '云端存档表还没建好：请先在 Supabase 的 SQL Editor 里运行建表脚本';
+  }
+  return verb + '失败（' + status + '）' + (msg ? '：' + msg : '');
+}
+/* ---- 云端存取 ---- */
 function cloudBuildEnvelope(){
   return { app: 'naiwa-untemplated', ver: 1, updatedAt: cloud.localUpdatedAt || Date.now(), savedAt: new Date().toISOString(), save: save };
 }
-function cloudParseEnvelope(gistJson){
-  const f = gistJson && gistJson.files && gistJson.files[CLOUD_FILE];
-  if(!f || typeof f.content !== 'string') return null;
-  let j;
-  try{ j = JSON.parse(f.content); }catch(err){ return null; }
-  if(!j || j.app !== 'naiwa-untemplated' || !j.save || typeof j.save !== 'object') return null;
+function cloudParseRow(row){
+  if(!row) return null;
+  let j = row.data;
+  if(typeof j === 'string'){ try{ j = JSON.parse(j); }catch(err){ return null; } }
+  if(!j || typeof j !== 'object') return null;
+  if(j.app !== 'naiwa-untemplated' || !j.save || typeof j.save !== 'object') return null;
   const normalized = normalizeSaveData(j.save);
   if(!normalized) return null;
   return { updatedAt: parseInt(j.updatedAt, 10) || 0, savedAt: j.savedAt || '', save: normalized, hash: cloudHashString(JSON.stringify(normalized)) };
 }
-async function cloudFindGist(){
-  const list = await cloudApi('/gists?per_page=100&t=' + Date.now());
-  if(!Array.isArray(list)) return null;
-  for(const g of list){ if(g && g.description === CLOUD_MARK) return g; }
-  return null;
-}
-async function cloudFetchGist(id){
-  return cloudApi('/gists/' + encodeURIComponent(id) + '?t=' + Date.now());
+async function cloudFetchRow(){
+  await cloudEnsureSession();
+  const path = '/rest/v1/naiwa_saves?user_id=eq.' + encodeURIComponent(cloud.userId) + '&select=user_id,data,updated_at&limit=1';
+  const { res, data } = await cloudSbFetch(path, { headers: { 'Accept': 'application/json' } });
+  if(res.status === 401){ const e = new Error('登录已过期，请重新登录'); e.code = 'AUTH'; throw e; }
+  if(!res.ok){ const e = new Error(cloudTableMsg(data, res.status, '读取云存档')); e.code = String(res.status); throw e; }
+  return Array.isArray(data) && data.length ? data[0] : null;
 }
 async function cloudPushRaw(opts){
   opts = opts || {};
+  await cloudEnsureSession();
   const env = cloudBuildEnvelope();
-  const payload = { description: CLOUD_MARK, files: {} };
-  payload.files[CLOUD_FILE] = { content: JSON.stringify(env) };
-  try{
-    if(cloud.gistId){
-      await cloudApi('/gists/' + encodeURIComponent(cloud.gistId), { method: 'PATCH', keepalive: !!opts.keepalive, body: payload });
-    } else {
-      const found = await cloudFindGist();
-      if(found){
-        cloud.gistId = found.id;
-        await cloudApi('/gists/' + encodeURIComponent(cloud.gistId), { method: 'PATCH', keepalive: !!opts.keepalive, body: payload });
-      } else {
-        const created = await cloudApi('/gists', { method: 'POST', keepalive: !!opts.keepalive, body: Object.assign({ public: false }, payload) });
-        if(created && created.id) cloud.gistId = created.id;
-      }
-    }
-  }catch(err){
-    if(String(err.code) === '404' && cloud.gistId){
-      // 云端 Gist 被删了：重新建一个
-      cloud.gistId = '';
-      const created = await cloudApi('/gists', { method: 'POST', keepalive: !!opts.keepalive, body: Object.assign({ public: false }, payload) });
-      if(created && created.id) cloud.gistId = created.id;
-    } else {
-      throw err;
-    }
-  }
+  const row = { user_id: cloud.userId, data: env, updated_at: new Date(env.updatedAt).toISOString() };
+  const { res, data } = await cloudSbFetch('/rest/v1/naiwa_saves?on_conflict=user_id', {
+    method: 'POST', body: row, keepalive: !!opts.keepalive,
+    headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates,return=minimal' }
+  });
+  if(res.status === 401){ const e = new Error('登录已过期，请重新登录'); e.code = 'AUTH'; throw e; }
+  if(!res.ok){ const e = new Error(cloudTableMsg(data, res.status, '上传云存档')); e.code = String(res.status); throw e; }
   cloud.lastRemoteAt = env.updatedAt;
   cloud.lastSyncAt = Date.now();
   cloudPersist();
@@ -3037,6 +3077,7 @@ function cloudAdoptRemote(remote){
   try{ localStorage.setItem(SAVE_KEY, JSON.stringify(save)); }catch(err){}
   cloud.localUpdatedAt = remote.updatedAt || Date.now();
   cloud.lastRemoteAt = remote.updatedAt || Date.now();
+  cloud.lastSyncAt = Date.now();
   cloud.lastLocalHash = cloudLocalHash();
   cloudPersist();
   try{ updateTitle(); }catch(err){}
@@ -3044,21 +3085,12 @@ function cloudAdoptRemote(remote){
   return true;
 }
 async function cloudReconcile(){
-  const found = await cloudFindGist();
-  let full = null;
-  if(found){
-    cloud.gistId = found.id;
-    full = await cloudFetchGist(found.id);
-  } else if(cloud.gistId){
-    try{ full = await cloudFetchGist(cloud.gistId); }catch(err){ full = null; }
-    if(!full) cloud.gistId = '';
-  }
-  if(!full){
-    cloud.gistId = '';
+  const row = await cloudFetchRow();
+  if(!row){
     await cloudPushRaw();
     return 'created';
   }
-  const remote = cloudParseEnvelope(full);
+  const remote = cloudParseRow(row);
   if(!remote){
     await cloudPushRaw();
     return 'pushed';
@@ -3088,6 +3120,7 @@ async function cloudPushSafe(){
   try{
     await cloudPushRaw();
     cloud.status = 'synced'; cloud.message = '';
+    updateAccountBadge();
     if(accountModalOpen()) renderAccountModal();
     return true;
   }catch(err){
@@ -3098,10 +3131,13 @@ async function cloudPushSafe(){
     if(cloud.pushQueued){ cloud.pushQueued = false; cloudSchedulePush(); }
   }
 }
+function cloudClearSession(){
+  cloud.access = ''; cloud.refresh = ''; cloud.expiresAt = 0; cloud.userId = ''; cloud.email = '';
+}
 function cloudHandleError(err){
   if(err && err.code === 'AUTH'){
-    cloud.token = ''; cloud.login = ''; cloud.avatar = ''; cloud.gistId = '';
-    cloud.status = 'expired'; cloud.message = '登录已过期，请重新粘贴令牌登录';
+    cloudClearSession();
+    cloud.status = 'expired'; cloud.message = '登录已过期，请重新登录';
   } else {
     cloud.status = 'error'; cloud.message = (err && err.message) || '同步失败，请稍后再试';
   }
@@ -3110,48 +3146,50 @@ function cloudHandleError(err){
   if(accountModalOpen()) renderAccountModal();
   showToast('云存档：' + cloud.message);
 }
-async function cloudLogin(rawToken){
-  const token = String(rawToken || '').trim();
+function cloudCheckCredentials(email, password, forRegister){
+  const em = String(email || '').trim();
+  const pw = String(password || '');
+  if(!em) return '请先填邮箱';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) return '邮箱格式看起来不对，检查一下有没有打错';
+  if(!pw) return '请先填密码';
+  if(forRegister && pw.length < 6) return '密码至少 6 位';
+  return '';
+}
+async function cloudLogin(email, password){
+  const em = String(email || '').trim();
+  const pw = String(password || '');
   if(cloud.busy) return { ok: false, error: '正在处理中' };
-  if(!token){
-    cloud.message = '请先粘贴 GitHub 令牌';
-    if(accountModalOpen()) renderAccountModal();
-    return { ok: false, error: cloud.message };
-  }
-  if(!/^(gh[pousr]_[A-Za-z0-9_]+|github_pat_[A-Za-z0-9_]+|[0-9a-f]{40})$/i.test(token)){
-    cloud.message = '令牌格式看起来不对，应该是 ghp_ 开头的经典令牌';
-    if(accountModalOpen()) renderAccountModal();
-    return { ok: false, error: cloud.message };
-  }
+  const bad = cloudCheckCredentials(em, pw, false);
+  if(bad){ cloud.message = bad; if(accountModalOpen()) renderAccountModal(); return { ok: false, error: bad }; }
   cloud.busy = true;
-  cloud.token = token;
-  cloud.status = 'syncing'; cloud.message = '正在验证令牌…';
+  cloud.status = 'syncing'; cloud.message = '正在登录…';
   updateAccountBadge();
   if(accountModalOpen()) renderAccountModal();
   try{
-    const u = await cloudApi('/user');
-    cloud.login = (u && u.login) || '';
-    cloud.avatar = (u && u.avatar_url) || '';
-    if(!cloud.login){ const e = new Error('GitHub 没有返回账号名'); e.code = 'BAD'; throw e; }
+    const d = await cloudAuthRequest('POST', '/auth/v1/token?grant_type=password', { email: em, password: pw }, { token: CLOUD_SB_KEY });
+    if(!cloudApplySession(d)){ const e = new Error('登录失败，云端没有返回账号信息'); e.code = 'BAD'; throw e; }
     cloud.message = '正在比对云存档…';
+    if(accountModalOpen()) renderAccountModal();
     const action = await cloudReconcile();
     cloud.status = 'synced'; cloud.message = '';
+    cloud.lastSyncAt = Date.now();
     cloud.busy = false;
+    cloud.formEmail = em; cloud.formPassword = '';
     cloudPersist();
     updateAccountBadge();
     if(accountModalOpen()) renderAccountModal();
     const tips = {
-      created: '已登录 @' + cloud.login + '，本机存档已上传到云端',
-      pushed: '已登录 @' + cloud.login + '，本机存档已上传到云端',
-      pulled: '已登录 @' + cloud.login + '，已载入云存档',
-      same: '已登录 @' + cloud.login + '，云端存档与本机一致'
+      created: '已登录 ' + cloud.email + '，本机存档已上传到云端',
+      pushed: '已登录 ' + cloud.email + '，本机存档已上传到云端',
+      pulled: '已登录 ' + cloud.email + '，已载入云存档',
+      same: '已登录 ' + cloud.email + '，云端存档与本机一致'
     };
-    showToast(tips[action] || ('已登录 @' + cloud.login));
+    showToast(tips[action] || ('已登录 ' + cloud.email));
     return { ok: true, action: action };
   }catch(err){
     cloud.busy = false;
-    cloud.token = ''; cloud.login = ''; cloud.avatar = ''; cloud.gistId = '';
-    if(err && err.code === 'AUTH'){ cloud.status = 'expired'; cloud.message = err.message || '令牌无效或已过期'; }
+    cloudClearSession();
+    if(err && err.code === 'AUTH'){ cloud.status = 'expired'; cloud.message = err.message || '登录已过期'; }
     else { cloud.status = 'error'; cloud.message = (err && err.message) || '登录失败，请稍后再试'; }
     cloudPersist();
     updateAccountBadge();
@@ -3159,8 +3197,52 @@ async function cloudLogin(rawToken){
     return { ok: false, error: cloud.message };
   }
 }
+async function cloudRegister(email, password){
+  const em = String(email || '').trim();
+  const pw = String(password || '');
+  if(cloud.busy) return { ok: false, error: '正在处理中' };
+  const bad = cloudCheckCredentials(em, pw, true);
+  if(bad){ cloud.message = bad; if(accountModalOpen()) renderAccountModal(); return { ok: false, error: bad }; }
+  cloud.busy = true;
+  cloud.status = 'syncing'; cloud.message = '正在注册…';
+  updateAccountBadge();
+  if(accountModalOpen()) renderAccountModal();
+  try{
+    const d = await cloudAuthRequest('POST', '/auth/v1/signup', { email: em, password: pw }, { token: CLOUD_SB_KEY });
+    if(d && d.access_token && d.user){
+      cloudApplySession(d);
+    } else {
+      const user = d && (d.user || d);
+      const identities = user && Array.isArray(user.identities) ? user.identities : null;
+      if(identities && identities.length === 0){
+        const e = new Error('这个邮箱已经注册过了，直接登录就行'); e.code = 'BAD'; throw e;
+      }
+      const e = new Error('注册成功，但还需要到邮箱点确认链接后才能登录'); e.code = 'CONFIRM'; throw e;
+    }
+    cloud.message = '正在比对云存档…';
+    if(accountModalOpen()) renderAccountModal();
+    const action = await cloudReconcile();
+    cloud.status = 'synced'; cloud.message = '';
+    cloud.lastSyncAt = Date.now();
+    cloud.busy = false;
+    cloud.formEmail = em; cloud.formPassword = '';
+    cloudPersist();
+    updateAccountBadge();
+    if(accountModalOpen()) renderAccountModal();
+    showToast('注册成功，已登录 ' + cloud.email + (action === 'pulled' ? '，已载入云存档' : '，本机存档已上传到云端'));
+    return { ok: true, action: action };
+  }catch(err){
+    cloud.busy = false;
+    cloudClearSession();
+    cloud.status = 'error'; cloud.message = (err && err.message) || '注册失败，请稍后再试';
+    cloudPersist();
+    updateAccountBadge();
+    if(accountModalOpen()) renderAccountModal();
+    return { ok: false, error: cloud.message };
+  }
+}
 async function cloudManualSync(){
-  if(!cloudIsLoggedIn()){ showToast('还没有登录 GitHub 账号'); return { ok: false, error: 'not logged in' }; }
+  if(!cloudIsLoggedIn()){ showToast('还没有登录云存档账号'); return { ok: false, error: 'not logged in' }; }
   if(cloud.busy || cloud.pushing) return { ok: false, error: 'busy' };
   cloud.busy = true;
   cloud.status = 'syncing'; cloud.message = '正在同步…';
@@ -3183,24 +3265,29 @@ async function cloudManualSync(){
   return { ok: true, action: action };
 }
 function cloudLogout(){
-  cloud.token = ''; cloud.login = ''; cloud.avatar = ''; cloud.gistId = '';
+  const token = cloud.access;
+  cloudClearSession();
+  cloud.formPassword = '';
   cloud.status = 'local'; cloud.message = '';
   cloud.lastSyncAt = 0; cloud.lastRemoteAt = 0;
   if(cloudPushTimer){ clearTimeout(cloudPushTimer); cloudPushTimer = 0; }
   cloudPersist();
   updateAccountBadge();
   if(accountModalOpen()) renderAccountModal();
+  if(token){ try{ fetch(CLOUD_SB_URL + '/auth/v1/logout', { method: 'POST', headers: { apikey: CLOUD_SB_KEY, Authorization: 'Bearer ' + token }, keepalive: true }).catch(() => {}); }catch(err){} }
   showToast('已退出云存档，本机存档还在');
 }
 function cloudFlushOnHide(){
-  if(!cloudIsLoggedIn() || !cloudPushTimer || !cloud.gistId) return;
+  if(!cloudIsLoggedIn() || !cloudPushTimer) return;
   clearTimeout(cloudPushTimer); cloudPushTimer = 0;
   try{
     const env = cloudBuildEnvelope();
-    const headers = { 'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + cloud.token, 'Content-Type': 'application/json', 'X-GitHub-Api-Version': '2022-11-28' };
-    const payload = { description: CLOUD_MARK, files: {} };
-    payload.files[CLOUD_FILE] = { content: JSON.stringify(env) };
-    fetch(CLOUD_API_ROOT + '/gists/' + encodeURIComponent(cloud.gistId), { method: 'PATCH', headers: headers, body: JSON.stringify(payload), keepalive: true, cache: 'no-store' }).catch(() => {});
+    const row = { user_id: cloud.userId, data: env, updated_at: new Date(env.updatedAt).toISOString() };
+    fetch(CLOUD_SB_URL + '/rest/v1/naiwa_saves?on_conflict=user_id', {
+      method: 'POST', keepalive: true, cache: 'no-store',
+      headers: { apikey: CLOUD_SB_KEY, Authorization: 'Bearer ' + cloud.access, 'Content-Type': 'application/json', 'Accept': 'application/json', 'Prefer': 'resolution=merge-duplicates,return=minimal' },
+      body: JSON.stringify(row)
+    }).catch(() => {});
   }catch(err){}
 }
 function cloudBoot(){
@@ -3225,6 +3312,7 @@ async function cloudBootSync(){
   try{
     action = await cloudReconcile();
     cloud.status = 'synced'; cloud.message = '';
+    cloud.lastSyncAt = Date.now();
   }catch(err){
     cloud.busy = false;
     cloudHandleError(err);
@@ -3273,7 +3361,7 @@ function updateAccountBadge(){
   const btn = $('navAccount');
   if(btn){
     let label = '云存档';
-    if(cloudIsLoggedIn()) label += '，已登录 ' + cloud.login + '，' + (txt === '已同步' ? '存档已同步' : (txt === '同步中' ? '正在同步' : '同步异常'));
+    if(cloudIsLoggedIn()) label += '，已登录 ' + cloud.email + '，' + (txt === '已同步' ? '存档已同步' : (txt === '同步中' ? '正在同步' : '同步异常'));
     else label += '，未登录，存档仅保存在本机';
     btn.setAttribute('aria-label', label);
   }
@@ -3283,27 +3371,25 @@ function renderAccountModal(){
   const logged = cloudIsLoggedIn();
   let html = '';
   if(!logged){
-    html += '<p class="account-lead">云存档用的是你自己的 GitHub 账号，不经过任何第三方服务器：存档会存进你账号下一个私有 Gist，只有你和持有令牌的设备能读。</p>';
     if(cloud.busy){
-      html += '<div class="account-msg ok">' + escHtml(cloud.message || '正在登录…') + '</div>';
+      html += '<div class="account-msg ok">' + escHtml(cloud.message || '正在处理…') + '</div>';
     } else if(cloud.message){
       html += '<div class="account-msg">' + escHtml(cloud.message) + '</div>';
     }
-    html += '<ol class="account-steps">' +
-      '<li>点下面「去 GitHub 生成令牌」，页面会自动勾好 <code>gist</code> 权限（别的不需要）。</li>' +
-      '<li>滑到最底点 <code>Generate token</code>，复制生成的令牌（<code>ghp_</code> 开头；请用上面这个链接生成的经典令牌，不要用 Fine-grained token）。</li>' +
-      '<li>回到这里粘贴令牌，点「登录并同步」。换设备时重复这一步即可接着玩。</li>' +
-      '</ol>' +
-      '<div class="account-actions"><a class="btn btn-primary btn-lg" href="' + CLOUD_TOKEN_URL + '" target="_blank" rel="noopener">去 GitHub 生成令牌</a></div>' +
-      '<div class="account-token-row"><input class="account-token-input" id="accountTokenInput" type="password" autocomplete="off" spellcheck="false" placeholder="粘贴 GitHub 令牌（ghp_… 开头）" aria-label="GitHub 令牌"><button class="btn btn-coral btn-lg" type="button" data-account-login' + (cloud.busy ? ' disabled' : '') + '>' + (cloud.busy ? '登录中…' : '登录并同步') + '</button></div>' +
-      '<p class="account-note">令牌只保存在这台设备的浏览器里，不会发到别的地方；它只申请了 gist 权限（只能读写你自己的 Gist），如果泄露可以随时到 GitHub → Settings → Developer settings 里撤销。不登录也能正常玩，存档照旧保存在本机。</p>';
+    html += '<div class="account-field"><label for="accountEmailInput">邮箱</label>' +
+      '<input class="account-token-input" id="accountEmailInput" type="email" inputmode="email" autocomplete="email" spellcheck="false" placeholder="you@example.com" aria-label="邮箱" value="' + escAttr(cloud.formEmail) + '"></div>' +
+      '<div class="account-field"><label for="accountPasswordInput">密码</label>' +
+      '<input class="account-token-input" id="accountPasswordInput" type="password" autocomplete="current-password" placeholder="至少 6 位" aria-label="密码" value="' + escAttr(cloud.formPassword) + '"></div>' +
+      '<div class="account-actions">' +
+      '<button class="btn btn-primary btn-lg" type="button" data-account-login' + (cloud.busy ? ' disabled' : '') + '>' + (cloud.busy ? '处理中…' : '登录并同步') + '</button>' +
+      '<button class="btn btn-outline btn-lg" type="button" data-account-register' + (cloud.busy ? ' disabled' : '') + '>注册新账号</button>' +
+      '</div>' +
+      '<p class="account-note">第一次用这个邮箱就点「注册新账号」（密码至少 6 位）；已有账号直接「登录并同步」。存档保存在云端的私有数据表里，只有你登录后能读写；忘记密码可以换个邮箱重新注册，或在 Supabase 控制台 Authentication → Users 里重置。</p>';
   } else {
-    const avatar = cloud.avatar
-      ? '<img class="account-avatar" src="' + escAttr(cloud.avatar) + '" alt="" referrerpolicy="no-referrer">'
-      : '<span class="account-avatar account-avatar-fallback">' + escHtml((cloud.login || '?').slice(0, 1).toUpperCase()) + '</span>';
+    const avatar = '<span class="account-avatar account-avatar-fallback">' + escHtml((cloud.email || '?').slice(0, 1).toUpperCase()) + '</span>';
     const abnormal = cloud.status === 'error' || cloud.status === 'expired';
     const statusTxt = cloud.status === 'syncing' ? '同步中…' : (abnormal ? '同步异常：' + cloud.message : '已同步 · ' + fmtCloudTime(cloud.lastSyncAt));
-    html += '<div class="account-user">' + avatar + '<div class="account-user-main"><b>@' + escHtml(cloud.login) + '</b><span>GitHub 账号已连接 · ' + escHtml(statusTxt) + '</span></div></div>';
+    html += '<div class="account-user">' + avatar + '<div class="account-user-main"><b>' + escHtml(cloud.email || '已登录') + '</b><span>邮箱账号已连接 · ' + escHtml(statusTxt) + '</span></div></div>';
     html += '<div class="account-card"><b>本机存档</b><span>' + escHtml(cloudSummaryText(save)) + '</span></div>';
     html += '<div class="account-card"><b>云端存档</b><span>' + (cloud.lastRemoteAt ? '最近一次云端记录：' + escHtml(fmtCloudTime(cloud.lastRemoteAt)) + ' · 自动同步已开启' : '已连接，等待第一次同步') + '</span></div>';
     if(abnormal) html += '<div class="account-msg">' + escHtml(cloud.message) + '</div>';
@@ -3311,7 +3397,7 @@ function renderAccountModal(){
       '<button class="btn btn-primary btn-lg" type="button" data-account-sync' + (cloud.busy || cloud.pushing ? ' disabled' : '') + '>' + (cloud.busy || cloud.pushing ? '同步中…' : '立即同步') + '</button>' +
       '<button class="btn btn-outline btn-lg" type="button" data-account-logout>退出账号</button>' +
       '</div>';
-    html += '<p class="account-note">游玩过程中每次存档变动都会自动同步（约 2 秒后上传）；换设备时在另一台设备用同一个 GitHub 账号登录即可载入这份存档。退出账号不会删除本机存档，云端存档也保留在你 GitHub 的私有 Gist 里。</p>';
+    html += '<p class="account-note">游玩过程中每次存档变动都会自动同步（约 2 秒后上传）；换设备时在另一台设备用同一个邮箱登录即可载入这份存档。退出账号不会删除本机存档，云端存档也保留在云端。</p>';
   }
   body.innerHTML = html;
 }
@@ -11729,17 +11815,39 @@ function bindUI(){
   if($('navEvents')) $('navEvents').addEventListener('click', openEventsModal);
   if($('navMail')) $('navMail').addEventListener('click', openMailModal);
   if($('navAccount')) $('navAccount').addEventListener('click', openAccountModal);
-  if($('accountModal')) $('accountModal').addEventListener('click', (e) => {
-    const t = e.target;
-    if(!t || !t.closest) return;
-    if(t.closest('[data-account-login]')){
-      const input = $('accountTokenInput');
-      cloudLogin(input ? input.value : '');
-      return;
-    }
-    if(t.closest('[data-account-sync]')){ cloudManualSync(); return; }
-    if(t.closest('[data-account-logout]')){ cloudLogout(); return; }
-  });
+  if($('accountModal')){
+    $('accountModal').addEventListener('click', (e) => {
+      const t = e.target;
+      if(!t || !t.closest) return;
+      const emailEl = $('accountEmailInput'), passEl = $('accountPasswordInput');
+      if(t.closest('[data-account-login]')){
+        cloudLogin(emailEl ? emailEl.value : '', passEl ? passEl.value : '');
+        return;
+      }
+      if(t.closest('[data-account-register]')){
+        cloudRegister(emailEl ? emailEl.value : '', passEl ? passEl.value : '');
+        return;
+      }
+      if(t.closest('[data-account-sync]')){ cloudManualSync(); return; }
+      if(t.closest('[data-account-logout]')){ cloudLogout(); return; }
+    });
+    $('accountModal').addEventListener('input', (e) => {
+      const t = e.target;
+      if(!t) return;
+      if(t.id === 'accountEmailInput') cloud.formEmail = t.value;
+      else if(t.id === 'accountPasswordInput') cloud.formPassword = t.value;
+    });
+    $('accountModal').addEventListener('keydown', (e) => {
+      if(e.key !== 'Enter') return;
+      const t = e.target;
+      if(!t || (t.id !== 'accountEmailInput' && t.id !== 'accountPasswordInput')) return;
+      e.preventDefault();
+      const emailEl = $('accountEmailInput'), passEl = $('accountPasswordInput');
+      if(!emailEl || !passEl) return;
+      if(t.id === 'accountEmailInput' && !passEl.value){ passEl.focus(); return; }
+      cloudLogin(emailEl.value, passEl.value);
+    });
+  }
   window.addEventListener('pagehide', cloudFlushOnHide);
   document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'hidden') cloudFlushOnHide(); });
   if($('eventsModal')) $('eventsModal').addEventListener('click', (e) => {
@@ -12048,28 +12156,29 @@ function init(){
         };
       }
     },
-    /* 云存档 / 账号（GitHub Gist） */
+    /* 云存档 / 账号（Supabase 邮箱账号） */
     account: {
-      marker: CLOUD_MARK,
-      gistFile: CLOUD_FILE,
+      provider: 'supabase',
+      url: CLOUD_SB_URL,
       hash(){ return cloudLocalHash(); },
       state(){
         return {
           loggedIn: cloudIsLoggedIn(), status: cloud.status, message: cloud.message,
-          login: cloud.login, avatar: cloud.avatar, gistId: cloud.gistId,
+          email: cloud.email, userId: cloud.userId,
           lastSyncAt: cloud.lastSyncAt, lastRemoteAt: cloud.lastRemoteAt,
           localUpdatedAt: cloud.localUpdatedAt, busy: cloud.busy, pushing: cloud.pushing,
-          tokenStored: !!cloud.token, booted: cloud.booted
+          hasSession: !!cloud.access, booted: cloud.booted
         };
       },
-      login(token){ return cloudLogin(token); },
+      register(email, password){ return cloudRegister(email, password); },
+      login(email, password){ return cloudLogin(email, password); },
       logout(){ cloudLogout(); },
       syncNow(){ return cloudManualSync(); },
       push(){ return cloudPushSafe(); },
       pull(){
         if(!cloudIsLoggedIn()) return Promise.resolve({ ok: false, error: 'not logged in' });
-        return cloudFetchGist(cloud.gistId || '').then(g => {
-          const r = cloudParseEnvelope(g);
+        return cloudFetchRow().then(row => {
+          const r = cloudParseRow(row);
           if(!r) return { ok: false, error: 'no remote save' };
           return { ok: true, updatedAt: r.updatedAt, summary: cloudSummaryText(r.save), hash: r.hash };
         }).catch(err => ({ ok: false, error: (err && err.message) || 'pull failed' }));
@@ -12086,7 +12195,8 @@ function init(){
           open: !!(m && !m.classList.contains('hidden')),
           badge: $('navAccountCount') ? $('navAccountCount').textContent : '',
           bodyText: $('accountBody') ? $('accountBody').textContent.slice(0, 400) : '',
-          hasTokenInput: !!$('accountTokenInput'),
+          hasEmailInput: !!$('accountEmailInput'),
+          hasPasswordInput: !!$('accountPasswordInput'),
           loggedIn: cloudIsLoggedIn()
         };
       }
