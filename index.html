@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#0e2338">
-<title>奶娃：标准之外</title>
+<title>奶蛙：标准之外</title>
 <link rel="preconnect" href="https://miaoda.feishu.cn">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=ZCOOL+QingKe+HuangYou&family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap">
 <style>
@@ -228,7 +228,7 @@ a{color:inherit}
   padding:7px 13px;background:var(--ink);color:var(--cream);border:2px solid var(--cream);
   font-size:11px;font-weight:700;white-space:nowrap;box-shadow:3px 3px 0 rgba(255,91,77,.9);
 }
-/* ===== 主页奶娃互动：戳一戳对话 ===== */
+/* ===== 主页奶蛙互动：戳一戳对话 ===== */
 .sr-only{position:absolute !important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .hero-poke-btn{
   display:block;position:relative;z-index:2;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;
@@ -1142,7 +1142,7 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
   .cg-actions .btn{min-height:36px;padding:6px 16px;font-size:13px}
   .cg-grid{gap:10px}
   .cg-info{padding:8px 10px 9px}
-  /* 横屏手机：主页奶娃气泡压紧并让到角色左侧，避免遮住角色和底部标签 */
+  /* 横屏手机：主页奶蛙气泡压紧并让到角色左侧，避免遮住角色和底部标签 */
   .hero-bubble{width:200px;top:-4%;right:calc(100% + 2px);padding:12px 9px 6px}
   .hero-bubble::before{top:18px}
   .hero-bubble-who{font-size:12px;margin:-24px 0 3px -4px;padding:2px 7px 2px}
@@ -1305,7 +1305,7 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
   .hero-bubble-text{font-size:13.5px;line-height:1.6}
 }
 @media (max-width: 560px){
-  /* 竖屏小手机：奶娃左右空间不够，气泡改为居中悬在身前、尾巴朝上指着脸 */
+  /* 竖屏小手机：奶蛙左右空间不够，气泡改为居中悬在身前、尾巴朝上指着脸 */
   .hero-bubble{left:50%;right:auto;top:31%;width:min(268px,78vw);translate:-50% 8px;transform:rotate(-1.3deg)}
   .hero-bubble.show{translate:-50% 0}
   .hero-bubble::before{right:auto;left:50%;top:-11px;margin-left:-9px;border-right:0;border-top:3px solid var(--ink);border-left:3px solid var(--ink)}
@@ -1378,11 +1378,11 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
 <main id="app">
 
   <!-- ===== 视图：首页 ===== -->
-  <section id="titleScreen" class="screen title-screen is-active" aria-label="奶娃：标准之外 首页">
+  <section id="titleScreen" class="screen title-screen is-active" aria-label="奶蛙：标准之外 首页">
     <div class="title-wrap">
       <header class="title-nav">
         <a class="brand" href="#" id="brandHome" aria-label="回到首页">
-          <span class="brand-dot" aria-hidden="true"></span>奶娃：标准之外<small>NAIWA / OUT OF TEMPLATE</small>
+          <span class="brand-dot" aria-hidden="true"></span>奶蛙：标准之外<small>NAIWA / OUT OF TEMPLATE</small>
         </a>
         <nav class="nav-actions" aria-label="首页导航">
           <button class="nav-link" id="navLevels" type="button">章节选择</button>
@@ -1399,8 +1399,8 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
       <div class="hero-grid">
         <div class="hero-copy">
           <span class="sticker sticker-eyebrow"><span class="live-dot" aria-hidden="true"></span>AI 生成事故 · 编号 404</span>
-          <h1 class="title-lockup" aria-label="奶娃：标准之外">
-            <span class="title-naiwa">奶娃</span>
+          <h1 class="title-lockup" aria-label="奶蛙：标准之外">
+            <span class="title-naiwa">奶蛙</span>
             <span class="title-sub"><span class="title-colon">：</span>标准之外</span>
           </h1>
           <p class="hero-lead">他们说我不够圆、不够乖、不够像样。<br>行。那我先把“标准答案机”吃了。</p>
@@ -1434,13 +1434,13 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
           <div class="glitch-bar gb2" aria-hidden="true"></div>
           <div class="glitch-bar gb3" aria-hidden="true"></div>
           <div class="hero-char-wrap" id="heroCharWrap">
-            <button class="hero-poke-btn" id="heroPokeBtn" type="button" aria-label="戳一戳奶娃，听它说句话">
+            <button class="hero-poke-btn" id="heroPokeBtn" type="button" aria-label="戳一戳奶蛙，听它说句话">
               <img id="heroNaiwa" class="hero-char" src="https://aka.doubaocdn.com/s/bcb6CqrXPM" width="237" height="474" alt="" draggable="false">
               <div class="hero-fallback" id="heroFallback" aria-hidden="true">奶</div>
             </button>
             <span class="hero-poke-tag" id="heroPokeTag" aria-hidden="true">戳我</span>
             <div class="hero-bubble" id="heroBubble" aria-hidden="true">
-              <span class="hero-bubble-who">奶娃</span>
+              <span class="hero-bubble-who">奶蛙</span>
               <p class="hero-bubble-text" id="heroBubbleText"></p>
               <span class="hero-bubble-hint" id="heroBubbleHint"></span>
             </div>
@@ -1457,10 +1457,10 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
       <div class="marquee" aria-hidden="true">
         <div class="marquee-track">
           <div class="marquee-group">
-            <span>很怪 · 但很好</span><i></i><span>不标准 · 但很快乐</span><i></i><span>吞掉班味 · 鼓成肚肚</span><i></i><span>奶娃拒绝被回收</span><i></i><span>标准答案机 · 今日死机</span><i></i>
+            <span>很怪 · 但很好</span><i></i><span>不标准 · 但很快乐</span><i></i><span>吞掉班味 · 鼓成肚肚</span><i></i><span>奶蛙拒绝被回收</span><i></i><span>标准答案机 · 今日死机</span><i></i>
           </div>
           <div class="marquee-group">
-            <span>很怪 · 但很好</span><i></i><span>不标准 · 但很快乐</span><i></i><span>吞掉班味 · 鼓成肚肚</span><i></i><span>奶娃拒绝被回收</span><i></i><span>标准答案机 · 今日死机</span><i></i>
+            <span>很怪 · 但很好</span><i></i><span>不标准 · 但很快乐</span><i></i><span>吞掉班味 · 鼓成肚肚</span><i></i><span>奶蛙拒绝被回收</span><i></i><span>标准答案机 · 今日死机</span><i></i>
           </div>
         </div>
       </div>
@@ -1506,7 +1506,7 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
       </header>
 
       <div class="stage-frame" id="stageFrame">
-        <canvas id="gameCanvas" width="1280" height="720" aria-label="奶娃闯关游戏画面"></canvas>
+        <canvas id="gameCanvas" width="1280" height="720" aria-label="奶蛙闯关游戏画面"></canvas>
         <div class="no-hit-stamp" id="noHitStamp" aria-hidden="true">无伤</div>
         <div class="corner-tag" aria-hidden="true">NAIWA / OUT OF TEMPLATE</div>
 
@@ -1579,7 +1579,7 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
           <div class="panel fail-panel">
             <span class="panel-kicker">OUT OF MILK / 奶量见底</span>
             <h2 id="failTitle">奶不动了。</h2>
-            <p id="failQuote">没事，奶娃的肚肚还能再装一轮。</p>
+            <p id="failQuote">没事，奶蛙的肚肚还能再装一轮。</p>
             <div class="panel-actions">
               <button class="btn btn-primary btn-lg" id="retryBtn" type="button">再奶一口</button>
               <button class="btn btn-outline btn-lg" id="homeFromFailBtn" type="button">回主页</button>
@@ -1633,7 +1633,7 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
   <section id="endingScreen" class="screen ending-screen" aria-label="游戏结局">
     <div class="ending-wrap">
       <header class="ending-top">
-        <a class="brand" href="#" id="endingBrand" aria-label="回到首页"><span class="brand-dot" aria-hidden="true"></span>奶娃：标准之外</a>
+        <a class="brand" href="#" id="endingBrand" aria-label="回到首页"><span class="brand-dot" aria-hidden="true"></span>奶蛙：标准之外</a>
         <div class="ending-top-actions">
           <button class="btn btn-ghost btn-sm" id="endingGalleryTopBtn" type="button">结局收录</button>
           <button class="btn btn-ghost btn-sm" id="endingHomeTopBtn" type="button">回主页</button>
@@ -1641,7 +1641,7 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
       </header>
       <div class="ending-art">
         <span class="ending-badge">PROLOGUE END / 序章完</span>
-        <img src="https://aka.doubaocdn.com/s/BLVCamNYSc" width="1536" height="864" alt="清晨的天台上，奶娃和三个奶家人坐在坏掉的机器上看日出" draggable="false">
+        <img src="https://aka.doubaocdn.com/s/BLVCamNYSc" width="1536" height="864" alt="清晨的天台上，奶蛙和三个奶家人坐在坏掉的机器上看日出" draggable="false">
       </div>
       <div class="ending-panel">
         <div class="ending-copy">
@@ -1649,14 +1649,14 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
           <h2>我没有变成<br>标准答案。<br>我成了我。</h2>
           <p>标准答案机最后吐出一行字：<strong>“无法定义。”</strong> 然后它冒了三股烟，彻底死机。</p>
           <p>奶蛋、奶狗、奶豆从身后挤成一排，把天台踩得咚咚响。原来“不标准”的家伙凑在一起，也能把规矩顶出个缺口。</p>
-          <p>奶娃拍了拍肚皮，把最后一口班味嗝了出来。天快亮了，城市里还有很多“标准模板”在等着把人改成一个样子。</p>
+          <p>奶蛙拍了拍肚皮，把最后一口班味嗝了出来。天快亮了，城市里还有很多“标准模板”在等着把人改成一个样子。</p>
           <p>但至少今天，这只黄色的、绿眼睛的、梨形身材的小怪物，自由地下班了。</p>
           <p>明天？明天再说。先把今天过成自己喜欢的样子。</p>
           <p>——至于那台标准答案机？它不过是标准乐园的一台分机。<strong>序章到此结束，更长的故事还在正章里等着。</strong></p>
           <div class="story-recap ending-recap" id="endingRecap"></div>
         </div>
         <aside class="ending-side">
-          <p class="ending-quote">“很怪。<br>但很好。”<small>—— 奶娃，于天台，日出时分</small></p>
+          <p class="ending-quote">“很怪。<br>但很好。”<small>—— 奶蛙，于天台，日出时分</small></p>
           <div class="ending-stats" id="endingStats"></div>
           <div class="ending-family" id="endingFamily" aria-label="奶家人小队"></div>
           <div class="ending-next">
@@ -1668,7 +1668,7 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
             <button class="btn btn-coral btn-lg" id="endingReplayBtn" type="button">重温序章</button>
             <button class="btn btn-outline btn-lg" id="endingHomeBtn" type="button">回主页</button>
           </div>
-          <p class="ending-disclaimer">同人非商业小游戏。奶娃、奶蛙、奶蛋、奶狗、奶豆形象参考自网络公开的“奶家族”迷因素材并作抠图处理；其余场景、剧情与关卡为本作原创。</p>
+          <p class="ending-disclaimer">同人非商业小游戏。奶蛙、奶蛋、奶狗、奶豆形象参考自网络公开的“奶家族”迷因素材并作抠图处理；其余场景、剧情与关卡为本作原创。</p>
         </aside>
       </div>
     </div>
@@ -1713,7 +1713,7 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
             <button class="btn btn-coral btn-lg" id="xmasEndingReplayBtn" type="button">再陪奶蛙闹一次</button>
             <button class="btn btn-outline btn-lg" id="xmasEndingHomeBtn" type="button">回主页</button>
           </div>
-          <p class="ending-disclaimer">同人非商业小游戏。奶娃、奶蛙、奶蛋、奶狗、奶豆、奶鼠、奶兔、奶鸡、奶猫、奶鱼形象参考自网络公开的“奶家族”迷因素材并作抠图处理；其余场景、剧情、插画与关卡为本作原创。</p>
+          <p class="ending-disclaimer">同人非商业小游戏。奶蛙、奶蛋、奶狗、奶豆、奶鼠、奶兔、奶鸡、奶猫、奶鱼形象参考自网络公开的“奶家族”迷因素材并作抠图处理；其余场景、剧情、插画与关卡为本作原创。</p>
         </aside>
       </div>
     </div>
@@ -1723,7 +1723,7 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
   <section id="mainEndingScreen" class="screen ending-screen main-ending" aria-label="第 0 号配方 结局">
     <div class="ending-wrap">
       <header class="ending-top">
-        <a class="brand" href="#" id="mainEndingBrand" aria-label="回到首页"><span class="brand-dot brand-dot-xmas" aria-hidden="true"></span>奶娃：标准之外 · 正章</a>
+        <a class="brand" href="#" id="mainEndingBrand" aria-label="回到首页"><span class="brand-dot brand-dot-xmas" aria-hidden="true"></span>奶蛙：标准之外 · 正章</a>
         <div class="ending-top-actions">
           <button class="btn btn-ghost btn-sm" id="mainEndingGalleryTopBtn" type="button">结局收录</button>
           <button class="btn btn-ghost btn-sm" id="mainEndingHomeTopBtn" type="button">回主页</button>
@@ -1731,7 +1731,7 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
       </header>
       <div class="ending-art">
         <span class="ending-badge" id="mainEndingBadge">CHAPTER 01 END / 第 0 号配方 完</span>
-        <img id="mainEndingArt" src="https://aka.doubaocdn.com/s/Gy42s2Vbyf" width="1600" height="900" alt="灌装大厅里，中央灌装机的三只灌装头垂了下来，奶娃、奶粉和伙伴们站在熄灭的第 0 号配方前" draggable="false">
+        <img id="mainEndingArt" src="https://aka.doubaocdn.com/s/Gy42s2Vbyf" width="1600" height="900" alt="灌装大厅里，中央灌装机的三只灌装头垂了下来，奶蛙、奶粉和伙伴们站在熄灭的第 0 号配方前" draggable="false">
       </div>
       <div class="ending-panel">
         <div class="ending-copy">
@@ -1742,13 +1742,13 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
           <p>灌装大厅头一次安静下来。传送带停了，滚罐停在半路，连管道里的热气都慢了下来。奶粉踮起脚，对着熄灭的屏幕做了个鬼脸：“太粉、太甜、爱笑，全部超标——气不气？”</p>
           <p>奶蛋、奶豆、奶狗从平台后面探出头来，身上还沾着蒸汽的白雾。他们这一路从草稿箱走到天台，又从天台追着奶罐车追到这儿，终于把这间只肯收一种味道的厂子，搅成了五颜六色。</p>
           <p>原来“标准味”不是没有味道，是把所有味道都删掉，剩下的一样东西。可奶本来就不止一种味道：有甜的、淡的、咸的、带点怪味的，还有像奶粉这样甜到发齁、笑起来整间屋子都亮一下的。</p>
-          <p>奶娃把那只“标准味”空罐踢到一边，掏出那张折成纸飞机的排班表，往大厅尽头一扔——</p>
+          <p>奶蛙把那只“标准味”空罐踢到一边，掏出那张折成纸飞机的排班表，往大厅尽头一扔——</p>
           <p>——正章第一章，完。监控室的最深处，还有一行没熄灭的小字在闪：<strong>“第 0 号配方 · 制定者：待查。”</strong></p>
           </div>
           <div class="story-recap ending-recap" id="mainEndingRecap"></div>
         </div>
         <aside class="ending-side">
-          <p class="ending-quote" id="mainEndingQuote">“配方可以写一万条。<br>但‘我是谁’，轮不到一台机器来定。”<small>—— 奶娃，于灌装大厅，机器停机之后</small></p>
+          <p class="ending-quote" id="mainEndingQuote">“配方可以写一万条。<br>但‘我是谁’，轮不到一台机器来定。”<small>—— 奶蛙，于灌装大厅，机器停机之后</small></p>
           <div class="ending-stats" id="mainEndingStats"></div>
           <div class="ending-family" id="mainEndingFamily" aria-label="中央乳品厂小队"></div>
           <div class="ending-next ending-next-xmas">
@@ -1760,7 +1760,7 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
             <button class="btn btn-coral btn-lg" id="mainEndingReplayBtn" type="button">再闯一次乳品厂</button>
             <button class="btn btn-outline btn-lg" id="mainEndingHomeBtn" type="button">回主页</button>
           </div>
-          <p class="ending-disclaimer">同人非商业小游戏。奶娃、奶蛙、奶蛋、奶狗、奶豆、奶鼠、奶兔、奶鸡、奶猫、奶鱼、奶粉形象参考自网络公开的“奶家族”迷因素材并作抠图处理；其余场景、剧情、插画与关卡为本作原创。</p>
+          <p class="ending-disclaimer">同人非商业小游戏。奶蛙、奶蛋、奶狗、奶豆、奶鼠、奶兔、奶鸡、奶猫、奶鱼、奶粉形象参考自网络公开的“奶家族”迷因素材并作抠图处理；其余场景、剧情、插画与关卡为本作原创。</p>
         </aside>
       </div>
     </div>
@@ -1788,7 +1788,7 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
   <div class="modal-card narrow">
     <div class="modal-head">
       <div>
-        <span class="panel-kicker">HOW TO PLAY / 奶娃使用说明</span>
+        <span class="panel-kicker">HOW TO PLAY / 奶蛙使用说明</span>
         <h2 id="howModalTitle">吸一口，鼓成肚肚，再喷出去。</h2>
         <p>每一关都是单屏小关卡。不用背复杂连招，记住四个字：吸、鼓、喷、跳。</p>
       </div>
@@ -1874,7 +1874,7 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
       <div>
         <span class="panel-kicker">GROWTH / 奶蛙养成</span>
         <h2 id="growModalTitle">肚肚还能再大一点。</h2>
-        <p>用奶滴给奶娃和奶蛙升级，永久生效；奶滴只在这里花。通关、无伤、拿糖果都能赚奶滴，重复通关也会给；首次通关新关卡和领取成就会额外给奶金。</p>
+        <p>用奶滴给奶蛙升级，永久生效；奶滴只在这里花。通关、无伤、拿糖果都能赚奶滴，重复通关也会给；首次通关新关卡和领取成就会额外给奶金。</p>
       </div>
       <button class="modal-close" type="button" data-close-modal aria-label="关闭奶蛙养成">×</button>
     </div>
@@ -2042,7 +2042,7 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
 
 <script>
 /* ============================================================
-   奶娃：标准之外 — 单文件原生 Canvas 小游戏
+   奶蛙：标准之外 — 单文件原生 Canvas 小游戏
    结构：配置 → 存档 / 界面 → 关卡数据 → 输入 → 物理与规则
         → 绘制 → 流程控制 → 启动
    ============================================================ */
@@ -2216,7 +2216,7 @@ const SYSTEM_MAILS = [
   },
   {
     id: 'sys-comp-202612', kind: 'comp', from: '标准乐园运营组', title: '邮箱系统上线补偿',
-    body: '感谢你一直陪着奶娃闯关。邮箱和签到功能上线期间给你添了一点等待，奉上补偿：奶滴 ×50、奶金 ×50。',
+    body: '感谢你一直陪着奶蛙闯关。邮箱和签到功能上线期间给你添了一点等待，奉上补偿：奶滴 ×50、奶金 ×50。',
     attach: { drops: 50, gold: 50 }
   }
 ];
@@ -2232,7 +2232,7 @@ const bgCache = {};
 const HEART_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C8.1 7.8 5.3 11.2 5.3 15a6.7 6.7 0 0 0 13.4 0c0-3.8-2.8-7.2-6.7-12.5Z" fill="currentColor" stroke="#0e2338" stroke-width="2" stroke-linejoin="round"/><path d="M9.2 15.2c.2 1.7 1.3 2.6 3 2.8" fill="none" stroke="#fff2d0" stroke-width="1.6" stroke-linecap="round"/></svg>';
 
 const FAIL_QUOTES = [
-  '没事，奶娃的肚肚还能再装一轮。',
+  '没事，奶蛙的肚肚还能再装一轮。',
   '倒了就躺一会儿，反正地挺凉快。',
   '标准乐园暂时赢了半回合，下一回合见。',
   '奶量见底不可怕，可怕的是不再开闹。'
@@ -3412,7 +3412,7 @@ const LEVELS = [
   {
     id: 'draft', num: '01', name: '草稿箱 404', en: 'DRAFT BIN 404', theme: 'draft', accent: '#f7c948',
     tag: '教学关', par: 55, cardDesc: '从回收站醒来，先学会吸、跳、喷。',
-    quote: '回收站门口。奶娃低头看了看自己的手：嗯，还能打。',
+    quote: '回收站门口。奶蛙低头看了看自己的手：嗯，还能打。',
     objectives: ['走到最右边', '用奶波冲开标准封条', '可选：3 个奶思 · 3 个奶家人'],
     howto: [
       { keys: ['A', 'D'], title: '左右走', desc: '方向键也可以，松开就停。' },
@@ -3448,7 +3448,7 @@ const LEVELS = [
   {
     id: 'metro', num: '02', name: '早高峰 1 号线', en: 'RUSH HOUR LINE 01', theme: 'metro', accent: '#ff7c68',
     tag: '新机制：移动站台', par: 65, cardDesc: '挤过早高峰，别被班味坑吞掉。',
-    quote: '所有人都在赶路。只有奶娃在赶着不被改回去。',
+    quote: '所有人都在赶路。只有奶蛙在赶着不被改回去。',
     objectives: ['借助移动站台越过班味坑', '冲开出口前的标准封条', '可选：3 个奶思 · 3 个奶家人'],
     howto: [
       { keys: ['移动站台'], title: '跟着站台走', desc: '站在黄色移动台上，它会带着你一起动。' },
@@ -3482,7 +3482,7 @@ const LEVELS = [
   {
     id: 'factory', num: '03', name: '流水线 B-612', en: 'SMILE FACTORY B-612', theme: 'factory', accent: '#38caa3',
     tag: '新机制：传送带', par: 75, cardDesc: '逆着传送带，拆掉标准笑容生产线。',
-    quote: '这里生产标准笑容。奶娃试了一下，脸抽筋了。',
+    quote: '这里生产标准笑容。奶蛙试了一下，脸抽筋了。',
     objectives: ['逆着传送带爬到高处', '冲开出口前的标准封条', '可选：3 个奶思 · 3 个奶家人'],
     howto: [
       { keys: ['传送带'], title: '它会推你', desc: '橙色地面和带箭头的站台会推着人走，起跳和肚肚弹跳能帮你抢回位置。' },
@@ -3511,7 +3511,7 @@ const LEVELS = [
       { type: 'flyer', x: 640, y: 285, baseX: 640, baseY: 285, range: 65, speed: 1.0, phase: 0.4, shoot: true, cd: 2.2 }
     ],
     signs: [],
-    clearTitle: '生产线，停工。', clearSub: '今日标准笑容产量：0。奶娃贡献了 1 个真笑。',
+    clearTitle: '生产线，停工。', clearSub: '今日标准笑容产量：0。奶蛙贡献了 1 个真笑。',
     clearQuote: '“标准笑容生产线，今日被迫停工。爽。”'
   },
   {
@@ -3546,15 +3546,15 @@ const LEVELS = [
     ],
     signs: [],
     clearTitle: '天台的风，免费。', clearSub: '没有打卡机，也没有人催你“快一点”。',
-    clearQuote: '“天台上没有人打卡。奶娃第一次觉得，楼这么高也挺好。”'
+    clearQuote: '“天台上没有人打卡。奶蛙第一次觉得，楼这么高也挺好。”'
   },
   {
     id: 'boss', num: '05', name: '标准答案大厅', en: 'THE STANDARD HALL', theme: 'boss', accent: '#ff5b4d',
     tag: '最终关 · 三阶段首领', par: 140, cardDesc: '把“标准答案机”打到死机。',
-    quote: '系统：请提交标准答案。奶娃：我提交你——',
+    quote: '系统：请提交标准答案。奶蛙：我提交你——',
     objectives: ['吸掉它吐出的指标弹', '用奶波把标准答案机打到死机', '它越急，弹幕越密；别硬吃', '可选：3 个奶家人'],
     howto: [
-      { keys: ['三阶段'], title: '它急了，但奶娃有肚肚', desc: '每打掉 2 格，它会换一种弹幕节奏。所有灰色 / 红色弹都能吸，也可以喷掉。' },
+      { keys: ['三阶段'], title: '它急了，但奶蛙有肚肚', desc: '每打掉 2 格，它会换一种弹幕节奏。所有灰色 / 红色弹都能吸，也可以喷掉。' },
       { keys: ['补给'], title: '场地里会长出班味罐', desc: '没弹可吸时，去吸场地上的班味罐；满肚肚的奶波能打掉 1 格首领血量。' }
     ],
     spawn: { x: 100, y: 640 }, bounds: [34, 700],
@@ -3582,11 +3582,11 @@ const LEVELS = [
 const XMAS_LEVELS = [
   {
     id: 'xmas-duty', num: '01', name: '雪夜值班室', en: 'DUTY ROOM IN THE SNOW', theme: 'xmas', accent: '#7fe3d2', hero: 'frog', dropLabel: '糖果',
-    tag: '新主角 · 奶蛙', par: 55, cardDesc: '跟着红丝带溜出值班室，踩踩雪、弹弹礼物盒。',
+    tag: '奶蛙的节日值班', par: 55, cardDesc: '跟着红丝带溜出值班室，踩踩雪、弹弹礼物盒。',
     quote: '平安夜，标准乐园放假了。只有奶蛙被排到“节日值班”——它抱着最后一份没写进标准清单的礼物，追着一根被风吹跑的红丝带，溜进了雪夜。',
     objectives: ['踩着礼物盒弹上高处', '用奶波冲开彩灯封条', '可选：3 颗糖果'],
     howto: [
-      { keys: ['奶蛙'], title: '还是那只大肚蛙', desc: '操作和奶娃一样：A/D 移动，W/空格 跳，按住 K 吸、松开喷。' },
+      { keys: ['奶蛙'], title: '还是那只大肚蛙', desc: '操作和主线一样：A/D 移动，W/空格 跳，按住 K 吸、松开喷。' },
       { keys: ['冰面'], title: '收不住脚', desc: '踩上发白的冰面就停不下来，会顺着朝向一直滑。按跳跃可以一直弹着走，别让脚粘在冰上。' },
       { keys: ['礼物盒'], title: '踩上去会被弹飞', desc: '跳上系着金丝带的礼物盒，它会把你高高弹起来。' }
     ],
@@ -4113,7 +4113,7 @@ const MAIN01_LEVELS = [
   {
     id: 'm01-steam', num: '03', name: '早班蒸汽', en: 'MORNING STEAM', theme: 'dairy', accent: '#7fe3d2',
     tag: '新机关 · 蒸汽喷口', par: 80, cardDesc: '站上蒸汽喷口，让蒸汽把你托上高台。',
-    quote: '清晨的装卸台开始排蒸汽，热乎乎地往上顶——奶娃踩上去，肚肚先鼓了起来。',
+    quote: '清晨的装卸台开始排蒸汽，热乎乎地往上顶——奶蛙踩上去，肚肚先鼓了起来。',
     objectives: ['借蒸汽喷口升上高台', '避开炮台和飞行机的灰弹', '可选：3 奶思 · 3 奶家人'],
     howto: [
       { keys: ['蒸汽喷口'], title: '它不是伤害，是电梯', desc: '喷口会先闪橙色虚线再喷气。站进喷气柱，会被一路托到高处；想借它上平台，看准闪灯再站上去。' }
@@ -4141,7 +4141,7 @@ const MAIN01_LEVELS = [
     signs: [
       { x: 250, y: 300, w: 280, title: '蒸汽喷口', lines: ['先闪橙色虚线，再喷气', '站进蒸汽柱，会被托上去'], until: 'passed', hideX: 520 }
     ],
-    clearTitle: '热汽腾腾。', clearSub: '蒸汽把奶娃托得老高，连炮台都没反应过来。',
+    clearTitle: '热汽腾腾。', clearSub: '蒸汽把奶蛙托得老高，连炮台都没反应过来。',
     clearQuote: '“这可比站台好用多了，就是有点烫屁股。”'
   },
 {
@@ -4243,7 +4243,7 @@ const MAIN01_LEVELS = [
       { type: 'grunt', x: 700, y: 640, x0: 630, x1: 770, speed: 68 }
     ],
     signs: [],
-    clearTitle: '调度台，闯进去了。', clearSub: '排班表被奶娃顺手撕下来，折成了纸飞机。',
+    clearTitle: '调度台，闯进去了。', clearSub: '排班表被奶蛙顺手撕下来，折成了纸飞机。',
     clearQuote: '“不服从标准风味，送蒸汽车间？——行啊，我正想进去看看。”'
   },
 /* ----- 第二幕：蒸汽车间（07-12） ----- */
@@ -4283,7 +4283,7 @@ const MAIN01_LEVELS = [
   {
     id: 'm01-steamhall', num: '08', name: '蒸汽车间', en: 'STEAM HALL', theme: 'dairyplant', accent: '#7fe3d2',
     tag: '连续蒸汽平台', par: 95, cardDesc: '三根蒸汽柱接力上升，路上还有扫描激光。',
-    quote: '车间正中三根蒸汽柱一刻不停地喘气，像三只看不见的大手，把奶娃一层一层往上托。',
+    quote: '车间正中三根蒸汽柱一刻不停地喘气，像三只看不见的大手，把奶蛙一层一层往上托。',
     objectives: ['借三根蒸汽柱接力上升', '看准扫描激光的空档落地', '可选：3 奶思 · 3 奶家人'],
     howto: [
       { keys: ['扫描激光'], title: '闪红光，就是要开火', desc: '激光柱先闪红灯约 0.7 秒再通电。等它灭了再走，或从平台上方绕过去。' }
@@ -4860,7 +4860,7 @@ const MAIN01_LEVELS = [
   {
     id: 'm01-fillerboss', num: '24', name: '中央灌装机', en: 'THE CENTRAL FILLER', theme: 'dairyplant', accent: '#ff5b4d',
     tag: '正章首领 · 三阶段', par: 150, cardDesc: '砸掉只认「第 0 号配方」的中央灌装机，让所有奶回到自己的味道。',
-    quote: '大厅尽头，中央灌装机缓缓转起三个灌装头。它只认一句话：去掉所有不一样的味道。奶娃把肚肚鼓到最大——今天，它偏要留一点“不一样”。',
+    quote: '大厅尽头，中央灌装机缓缓转起三个灌装头。它只认一句话：去掉所有不一样的味道。奶蛙把肚肚鼓到最大——今天，它偏要留一点“不一样”。',
     objectives: ['躲开头顶落下的封口压盖与滚动奶罐', '躲开灌装嘴喷出的奶滴弹', '用奶波把中央灌装机打到停机', '它越急，压盖越密、奶罐越多；别硬吃，带上助战'],
     howto: [
       { keys: ['三阶段'], title: '三只灌装头轮着来', desc: '一阶段：封口压盖封你的站位 + 两发奶滴弹；二阶段：双压盖 + 滚动奶罐；三阶段：三连压盖 + 滚动奶罐群 + 四发散射弹。' },
@@ -5690,7 +5690,7 @@ const CHAPTERS = [
     id: 'prologue', kind: 'prologue', status: 'ready',
     kicker: 'PROLOGUE', label: '序章', title: '被删除的第 404 号草稿', en: 'THE DELETED DRAFT 404',
     accent: '#f7c948',
-    desc: '新手教程 + 世界观开篇：一只没通过审核的奶娃从回收站醒来，学会吸、鼓、喷、跳，一路闹到标准答案大厅，把“标准答案机”打到冒烟。',
+    desc: '新手教程 + 世界观开篇：一只没通过审核的奶蛙从回收站醒来，学会吸、鼓、喷、跳，一路闹到标准答案大厅，把“标准答案机”打到冒烟。',
     bullets: ['5 大关', '教学 + 世界观', '首领：标准答案机'],
     levels: LEVELS
   },
@@ -5698,7 +5698,7 @@ const CHAPTERS = [
     id: 'main-01', kind: 'main', status: 'ready',
     kicker: 'CHAPTER 01', label: '正章 · 第一章', title: '第 0 号配方', en: 'FORMULA ZERO',
     accent: '#ff7c68', total: MAIN01_LEVELS.length,
-    desc: '序章天台日出之后，奶娃一行顺着奶罐车的车辙摸进中央乳品厂。这里只有一张配方——「去掉所有不一样的味道」。24 大关，四幕：奶罐货场 → 蒸汽车间 → 配方调配层 → 灌装大厅，一路砸掉只认「第 0 号配方」的中央灌装机。',
+    desc: '序章天台日出之后，奶蛙一行顺着奶罐车的车辙摸进中央乳品厂。这里只有一张配方——「去掉所有不一样的味道」。24 大关，四幕：奶罐货场 → 蒸汽车间 → 配方调配层 → 灌装大厅，一路砸掉只认「第 0 号配方」的中央灌装机。',
     bullets: ['24 大关 · 四幕', '新奶家人：奶粉（回血助战）', '新机关：滚动奶罐 / 蒸汽喷口 / 配方阀门', '首领：中央灌装机 · 三阶段', '24 关全通 + 12 个 S 评级解锁下一章'],
     levels: MAIN01_LEVELS
   },
@@ -5706,7 +5706,7 @@ const CHAPTERS = [
     id: 'main-02', kind: 'main', status: 'ready',
     kicker: 'CHAPTER 02', label: '正章 · 第二章', title: '制定者', en: 'THE AUTHOR',
     accent: '#8ea6ff', total: MAIN02_LEVELS.length,
-    desc: '灌装大厅里那行“制定者：待查”把奶娃一行引向了标准乐园顶楼。文案部档案库里堆满了被退回来的句子，印刷车间的履带只肯往一个方向滚，审校流水线上的红章一刻不停地盖。24 大关，四幕：文案部 · 档案库 → 排版 · 印刷车间 → 审校流水线 → 制定者书房，一路往上，去见那个写下《标准手册》的人——总编 · 审定机。',
+    desc: '灌装大厅里那行“制定者：待查”把奶蛙一行引向了标准乐园顶楼。文案部档案库里堆满了被退回来的句子，印刷车间的履带只肯往一个方向滚，审校流水线上的红章一刻不停地盖。24 大关，四幕：文案部 · 档案库 → 排版 · 印刷车间 → 审校流水线 → 制定者书房，一路往上，去见那个写下《标准手册》的人——总编 · 审定机。',
     bullets: ['24 大关 · 四幕', '新机关：墨滴喷头 / 审校印章 / 校样履带', '新场景：档案库 / 印刷车间 / 制定者书房', '首领：总编 · 审定机 · 三阶段', '24 关全通 + 12 个 S 评级解锁下一章'],
     levels: MAIN02_LEVELS
   },
@@ -5725,7 +5725,7 @@ function pad2(n){ return String(n).padStart(2, '0'); }
 
 /* ===== 4.6 剧情：说话人、章节提要、关卡对话 ===== */
 const SPEAKERS = {
-  wa:      { name: '奶娃', role: '第 404 号草稿', asset: 'naiwa', color: '#f7c948' },
+  wa:      { name: '奶蛙', role: '第 404 号草稿', asset: 'naiwa', color: '#f7c948' },
   frog:    { name: '奶蛙', role: '节日值班员', asset: 'naiva', color: '#7fe3d2' },
   egg:     { name: '奶蛋', role: '蛋壳护盾', asset: 'naidan', color: '#ffe27a' },
   bean:    { name: '奶豆', role: '豆豆二段跳', asset: 'naidou', color: '#7ff0cf' },
@@ -5751,10 +5751,10 @@ const CHAPTER_STORIES = {
     logline: '一个不合格的草稿，带着三个同样不标准的伙伴，去砸了标准答案机的场子。',
     beats: [
       '<b>世界｜</b>标准乐园里，什么都得按“标准模板”来：标准笑容、标准作息、标准答案。不标准的，被退回草稿箱，等着删除。',
-      '<b>起因｜</b>第 404 号草稿奶娃因为“不够圆、不够乖、不够像样”被退了回来。它不想被删，决定去标准答案大厅问个明白。',
+      '<b>起因｜</b>第 404 号草稿奶蛙因为“不够圆、不够乖、不够像样”被退了回来。它不想被删，决定去标准答案大厅问个明白。',
       '<b>同伴｜</b>路上它遇到同样被判“不标准”的奶蛋、奶豆、奶狗——一个壳硬、一个弹得高、一个嗓门大，歪歪扭扭凑成一队。',
-      '<b>高潮｜</b>奶娃把标准答案大厅的“标准答案机”打到死机，机器最后吐出一句：“无法定义。”',
-      '<b>结尾｜</b>天台日出，奶娃自由了。可那台机器只是标准乐园的一台分机——更大的标准还在后面（正章钩子）。'
+      '<b>高潮｜</b>奶蛙把标准答案大厅的“标准答案机”打到死机，机器最后吐出一句：“无法定义。”',
+      '<b>结尾｜</b>天台日出，奶蛙自由了。可那台机器只是标准乐园的一台分机——更大的标准还在后面（正章钩子）。'
     ],
     theme: '别让一台机器、一张模板替你定义“合格”。不标准的东西凑在一起，也能把规矩顶出一个缺口。'
   },
@@ -5772,24 +5772,24 @@ const CHAPTER_STORIES = {
   },
   'main-01': {
     title: '第 0 号配方',
-    logline: '天台日出之后，奶娃循着奶罐车的车辙闯进中央乳品厂——这里只有一张配方：「去掉所有不一样的味道」。',
+    logline: '天台日出之后，奶蛙循着奶罐车的车辙闯进中央乳品厂——这里只有一张配方：「去掉所有不一样的味道」。',
     beats: [
       '<b>世界｜</b>标准乐园的食材，全由「中央乳品厂」统一供应。厂里只有一张配方，叫「第 0 号配方」，内容只有一句：去掉所有不一样的味道。',
-      '<b>起因｜</b>序章天台日出后，奶娃看见一列写着「中央乳品厂」的奶罐车。顺着车辙追到货场，发现这里的奶罐全是一个味道——因为不标准的奶，都被当成原料“统一风味”了。',
-      '<b>同伴｜</b>在调配室，奶娃撞见了被扣作原料的奶粉：太粉、太甜、甜度超标，所以被判定“不合格原料”，等着被冲调成标准味。她会跟着队伍走，每 12 秒替大家回一格奶量。',
-      '<b>高潮｜</b>灌装大厅尽头，中央灌装机转着三只灌装头，把压盖、滚罐、灌装弹一股脑砸下来。奶娃一行人把机器打到停机，「第 0 号配方」一行行熄灭。',
+      '<b>起因｜</b>序章天台日出后，奶蛙看见一列写着「中央乳品厂」的奶罐车。顺着车辙追到货场，发现这里的奶罐全是一个味道——因为不标准的奶，都被当成原料“统一风味”了。',
+      '<b>同伴｜</b>在调配室，奶蛙撞见了被扣作原料的奶粉：太粉、太甜、甜度超标，所以被判定“不合格原料”，等着被冲调成标准味。她会跟着队伍走，每 12 秒替大家回一格奶量。',
+      '<b>高潮｜</b>灌装大厅尽头，中央灌装机转着三只灌装头，把压盖、滚罐、灌装弹一股脑砸下来。奶蛙一行人把机器打到停机，「第 0 号配方」一行行熄灭。',
       '<b>结尾｜</b>灌装大厅头一次安静下来。奶粉说：甜度超标，就是我本人。监控屏幕角落，还有一行小字在闪：「第 0 号配方 · 制定者：待查」——她们决定顺着这行字往楼上走，去找写下这张配方的人。'
     ],
     theme: '把“不一样”当成缺陷去抹平，才是最大的缺陷。味道也好，人也好，都不该被灌进同一个模子。'
   },
   'main-02': {
     title: '制定者',
-    logline: '顺着「制定者：待查」一路往上，奶娃一行闯进标准乐园的文案部、印刷车间与审校流水线，最后推开了制定者书房的门——写下手册的人，就是第一份原稿。',
+    logline: '顺着「制定者：待查」一路往上，奶蛙一行闯进标准乐园的文案部、印刷车间与审校流水线，最后推开了制定者书房的门——写下手册的人，就是第一份原稿。',
     beats: [
       '<b>世界｜</b>「第 0 号配方」不是凭空来的。标准乐园所有规定、模板、手册，都出自文案部档案库；排版印刷车间把它们印成册子，审校流水线再把“不合规”的句子一页页划掉盖红章。',
-      '<b>起因｜</b>灌装大厅监控里的小字写着「制定者：待查」。奶娃一行循着纸味摸进文案部大厅，发现退稿堆里全是“不够标准”的句子，决定往上走，去问问写手册的人：这些标准，到底是给谁定的？',
-      '<b>阻碍｜</b>档案库的墨滴喷头与红章压机、印刷车间的履带与红线、审校层的流水线，一层层把“不一样”往回推、往下压。可奶娃它们还是钻过去了。',
-      '<b>高潮｜</b>制定者书房里，坐在老打字机前的是「原稿 000 号」——第一份被写出来的稿子，后来把自己变成了「总编 · 审定机」，用铅字与墨渍把所有人改成一个样。奶娃把铅字和墨渍全躲开，用奶波把审定机打到停机。',
+      '<b>起因｜</b>灌装大厅监控里的小字写着「制定者：待查」。奶蛙一行循着纸味摸进文案部大厅，发现退稿堆里全是“不够标准”的句子，决定往上走，去问问写手册的人：这些标准，到底是给谁定的？',
+      '<b>阻碍｜</b>档案库的墨滴喷头与红章压机、印刷车间的履带与红线、审校层的流水线，一层层把“不一样”往回推、往下压。可奶蛙它们还是钻过去了。',
+      '<b>高潮｜</b>制定者书房里，坐在老打字机前的是「原稿 000 号」——第一份被写出来的稿子，后来把自己变成了「总编 · 审定机」，用铅字与墨渍把所有人改成一个样。奶蛙把铅字和墨渍全躲开，用奶波把审定机打到停机。',
       '<b>结尾｜</b>卷纸慢慢显出一行新字：「标准第一条：允许不标准。标准不是尺子，是起跑线。」制定者合上手册，书房窗外，第一缕不标准的晨光亮了起来。'
     ],
     theme: '标准本该用来托住每个人，而不是把每个人削成同一个形状。允许不标准，才是标准的第一条。'
@@ -5808,7 +5808,7 @@ const ENDING_CGS = [
     kicker: 'ENDING 01 · PROLOGUE',
     title: '我没有变成标准答案。我成了我。',
     sub: '序章 · 被删除的第 404 号草稿',
-    caption: '清晨的天台上，奶娃和奶蛋、奶豆、奶狗坐在死机的标准答案机上，看第一缕日光照进标准乐园。',
+    caption: '清晨的天台上，奶蛙和奶蛋、奶豆、奶狗坐在死机的标准答案机上，看第一缕日光照进标准乐园。',
     cond: '通关序章全部 5 关'
   },
   {
@@ -5816,7 +5816,7 @@ const ENDING_CGS = [
     kicker: 'ENDING 03 · MAIN',
     title: '甜度超标，就是我本人。',
     sub: '正章 · 第一章 第 0 号配方',
-    caption: '灌装大厅里，中央灌装机的三只灌装头垂了下来；奶娃、奶粉和奶蛋、奶豆、奶狗站在熄灭的“第 0 号配方”前，第一次觉得这间大厅这么安静。',
+    caption: '灌装大厅里，中央灌装机的三只灌装头垂了下来；奶蛙、奶粉和奶蛋、奶豆、奶狗站在熄灭的“第 0 号配方”前，第一次觉得这间大厅这么安静。',
     cond: '通关正章第一章全部 24 关'
   },
   {
@@ -5832,7 +5832,7 @@ const ENDING_CGS = [
     kicker: 'ENDING 04 · MAIN',
     title: '标准第一条：允许不标准。',
     sub: '正章 · 第二章 制定者',
-    caption: '制定者书房里，总编 · 审定机安静地停着机，卷纸上慢慢显出新的一行字；奶娃、奶粉与奶家人站在台灯与晨光里，身后是堆到天花板的九十九稿手稿。',
+    caption: '制定者书房里，总编 · 审定机安静地停着机，卷纸上慢慢显出新的一行字；奶蛙、奶粉与奶家人站在台灯与晨光里，身后是堆到天花板的九十九稿手稿。',
     cond: '通关正章第二章全部 24 关'
   }
 ];
@@ -6242,7 +6242,7 @@ const LEVEL_DIALOGUES = {
   'main-02': {
     'm02-lobby': {
       start: [
-        { who: 'narr', text: '中央乳品厂的监控里留着半行小字：“第 0 号配方 · 制定者：待查”。奶娃一行顺着地址，摸到了标准乐园的文案部。' },
+        { who: 'narr', text: '中央乳品厂的监控里留着半行小字：“第 0 号配方 · 制定者：待查”。奶蛙一行顺着地址，摸到了标准乐园的文案部。' },
         { who: 'wa', text: '一屋子纸味……比乳品厂的蒸汽还冲。' },
         { who: 'fen', text: '你们看头顶——那些管子在下墨！滴下来的墨团砸在地上“啪”的一声，还挺好听。' },
         { who: 'sys', text: '提示：文案部档案区，墨滴喷头定时滴墨；被砸中扣一格奶量。请各位“标准稿”有序通行，勿站于喷口正下方。' },
@@ -10783,16 +10783,16 @@ const MAIN_ENDING_CONTENT = {
     eyebrow: 'FORMULA ZERO · REVOKED · SWEETNESS OVER LIMIT',
     title: '甜度超标，<br>就是我本人。',
     img: 'main01Victory',
-    alt: '灌装大厅里，中央灌装机的三只灌装头垂了下来，奶娃、奶粉和伙伴们站在熄灭的第 0 号配方前',
+    alt: '灌装大厅里，中央灌装机的三只灌装头垂了下来，奶蛙、奶粉和伙伴们站在熄灭的第 0 号配方前',
     body: [
       '中央灌装机最后亮起的一行字是：<strong>“配方无法覆盖：检测到无法归类的风味。”</strong> 然后三只灌装头一只接一只垂了下来，“第 0 号配方”在罐体上一行行熄灭。',
       '灌装大厅头一次安静下来。传送带停了，滚罐停在半路，连管道里的热气都慢了下来。奶粉踮起脚，对着熄灭的屏幕做了个鬼脸：“太粉、太甜、爱笑，全部超标——气不气？”',
       '奶蛋、奶豆、奶狗从平台后面探出头来，身上还沾着蒸汽的白雾。他们这一路从草稿箱走到天台，又从天台追着奶罐车追到这儿，终于把这间只肯收一种味道的厂子，搅成了五颜六色。',
       '原来“标准味”不是没有味道，是把所有味道都删掉，剩下的一样东西。可奶本来就不止一种味道：有甜的、淡的、咸的、带点怪味的，还有像奶粉这样甜到发齁、笑起来整间屋子都亮一下的。',
-      '奶娃把那只“标准味”空罐踢到一边，掏出那张折成纸飞机的排班表，往大厅尽头一扔——',
+      '奶蛙把那只“标准味”空罐踢到一边，掏出那张折成纸飞机的排班表，往大厅尽头一扔——',
       '——正章第一章，完。监控室的最深处，还有一行没熄灭的小字在闪：<strong>“第 0 号配方 · 制定者：待查。”</strong>'
     ],
-    quote: '“配方可以写一万条。<br>但‘我是谁’，轮不到一台机器来定。”<small>—— 奶娃，于灌装大厅，机器停机之后</small>',
+    quote: '“配方可以写一万条。<br>但‘我是谁’，轮不到一台机器来定。”<small>—— 奶蛙，于灌装大厅，机器停机之后</small>',
     statsLabel: '正章第一章通关进度',
     nextTitle: '写下「第 0 号配方」的人，还没露面。',
     nextDesc: '下一章解锁条件：本章 24 关全通 + 12 个 S 评级。第二章《制定者》已上线，书房的门已经开了；序章、圣诞特别篇 12 关和本章 24 关都可以随时重温。',
@@ -10804,16 +10804,16 @@ const MAIN_ENDING_CONTENT = {
     eyebrow: 'THE AUTHOR · FINAL PROOF · STANDARD REWRITTEN',
     title: '标准第一条，<br>允许不标准。',
     img: 'main02Victory',
-    alt: '制定者书房里，总编审定机停机，卷纸上显出新的一行字，奶娃、奶粉和奶家人围在台灯下',
+    alt: '制定者书房里，总编审定机停机，卷纸上显出新的一行字，奶蛙、奶粉和奶家人围在台灯下',
     body: [
       '总编 · 审定机最后打出的不是“审校不通过”，而是一行慢慢显出来的字：<strong>“无法统一：检测到 1 份不肯被改写的原稿。”</strong> 铅字一块块落空，墨渍团在脚边散成一片，滚筒慢慢停了下来。',
       '台灯下的椅子转了过来。坐在上面的不是什么大人物，只是一份很旧很旧的初代草稿——<strong>原稿 000 号</strong>。他说，当年为了“合格”，他把自己改成了标准，也替所有人写了《标准手册》。改到第九十九稿，他连“不标准”长什么样都快忘了。',
-      '奶粉把被退回来的稿子一张一张摊在桌上：写得歪的、句子太长的、笑得太大声的。奶娃把一块没砸到人的铅字搬起来，压在了手册封面上。',
+      '奶粉把被退回来的稿子一张一张摊在桌上：写得歪的、句子太长的、笑得太大声的。奶蛙把一块没砸到人的铅字搬起来，压在了手册封面上。',
       '审定机的卷纸上，慢慢显出新的一行字：<strong>“标准第一条：允许不标准。标准不是尺子，是起跑线。”</strong>',
       '制定者合上手册，第一次没有盖章。窗外，第一缕不标准的晨光照进书房，落在堆到天花板的九十九稿手稿上。',
       '——正章第二章，完。书房门外的楼梯上，好像又传来了一阵新的脚步声……'
     ],
-    quote: '“标准不是尺子。<br>它该是起跑线，不是终点线。”<small>—— 奶娃，于制定者书房，审定机停机之后</small>',
+    quote: '“标准不是尺子。<br>它该是起跑线，不是终点线。”<small>—— 奶蛙，于制定者书房，审定机停机之后</small>',
     statsLabel: '正章第二章通关进度',
     nextTitle: '标准乐园的顶楼之上，还有没写完的下一页。',
     nextDesc: '本章 24 关全通 + 12 个 S 评级可继续向前；序章、圣诞特别篇 12 关、第一章《第 0 号配方》和本章 24 关都可以随时重温。',
@@ -11660,10 +11660,10 @@ function replayCgEnding(){
 }
 
 /* ===== 15. 绑定事件与启动 ===== */
-/* ===== 主页奶娃互动：戳一戳对话 ===== */
+/* ===== 主页奶蛙互动：戳一戳对话 ===== */
 const HERO_POKE_INTRO = [
   '哟，戳我肚肚？轻点儿，里头还装着两罐没消化的班味呢。',
-  '先自报家门：我是奶娃，第 404 号草稿——不是奶蛙啊。奶蛙那家伙在圣诞特别篇值夜班，一身青蛙装，一着急就呱。',
+  '先自报家门：我是奶蛙，第 404 号草稿。肚肚大、脾气软，一着急还带点呱。',
   '想听我唠嗑，就再戳我一下；想出门，就点旁边那个大按钮。我就在这儿，不走。'
 ];
 const HERO_POKE_COMMON = [
@@ -11682,11 +11682,11 @@ const HERO_POKE_COMMON = [
   '有时候我也想圆一点。可圆了，就不是我了。',
   '别看我老在主页晃来晃去——我这是在站岗。真的。',
   '听说标准乐园还有更大的分店……等新章节开了，咱接着砸。',
-  '圣诞夜的红丝带、歪歪扭扭的礼物……奶蛙讲给我听过了，挺好看的。',
+  '圣诞夜的红丝带、歪歪扭扭的礼物……那晚在雪里追红丝带的就是我，想再看一遍就去圣诞特别篇。',
   '戳一下就够了啊。……行吧，再戳一下也行。',
   '我没什么标准，所以也没什么是一定必须的。除了吃饭和睡觉。',
   '我看不懂后台那些字。但我知道，每次你一进来，太阳就亮起来了。',
-  '奶娃不会输给模板。顶多输给有点高的台阶——多跳几次就过去了。',
+  '奶蛙不会输给模板。顶多输给有点高的台阶——多跳几次就过去了。',
   '在草稿箱里，我学会了等。等有人把我翻出来，看一眼。',
   '嘘，别告诉标准答案机我在这儿。它还以为我早被删了呢。'
 ];
@@ -11711,7 +11711,7 @@ function heroPokeContextLines(){
   const allClear = s.cleared >= s.total && x.cleared >= x.total;
   if(s.cleared === 0) out.push('别光戳我呀，点旁边那个大按钮「开闹」，我带你去砸标准答案机。');
   else if(s.cleared < s.total) out.push('序章才走到第 ' + (s.cleared + 1) + ' 关，标准答案大厅还在前头等着呢。');
-  if(s.cleared >= s.total && x.cleared === 0) out.push('序章砸完了。平安夜那晚，奶蛙在雪里追红丝带，闯进了标准礼物工厂——去圣诞特别篇看看它？');
+  if(s.cleared >= s.total && x.cleared === 0) out.push('序章砸完了。平安夜那晚，我追着红丝带闯进了标准礼物工厂——去圣诞特别篇看看？');
   if(x.cleared > 0 && x.cleared < x.total) out.push('圣诞特别篇过了 ' + x.cleared + ' / ' + x.total + ' 关。雪夜里那台礼物机，还没拆完呢。');
   if(allClear) out.push('两章都通关了。要是标准乐园哪天再开新分店，你记得还来找我。');
   const seals = s.noHit + x.noHit;
@@ -11769,7 +11769,7 @@ function showHeroPoke(){
   const line = heroPokeNextLine(n);
   heroPoke.full = line; heroPoke.printed = 0; heroPoke.printing = true;
   const live = $('heroPokeLive');
-  if(live) live.textContent = '奶娃说：' + line;
+  if(live) live.textContent = '奶蛙说：' + line;
   if(hintEl) hintEl.textContent = '已戳 ' + n + ' 下 · 再点一下换一句';
   textEl.textContent = ''; textEl.classList.add('typing');
   bubble.classList.add('show');
@@ -11917,7 +11917,7 @@ function bindUI(){
     hero.addEventListener('error', () => { hero.style.display = 'none'; const fb = $('heroFallback'); if(fb) fb.classList.add('show'); });
     hero.addEventListener('animationend', () => hero.classList.remove('is-poked'));
   }
-  /* 主页奶娃互动：点角色 / 点气泡继续 / 点别处或按 Esc 收起 */
+  /* 主页奶蛙互动：点角色 / 点气泡继续 / 点别处或按 Esc 收起 */
   if($('heroPokeBtn')) $('heroPokeBtn').addEventListener('click', (e) => { onHeroPoke(e); });
   if($('heroBubble')) $('heroBubble').addEventListener('click', (e) => { e.stopPropagation(); onHeroPoke(); });
   if($('titleScreen')) $('titleScreen').addEventListener('click', (e) => {
@@ -12132,7 +12132,7 @@ function init(){
       writeSave(); updateTitle();
       return m.owned.slice();
     },
-    /* 主页奶娃互动：戳一戳对话 */
+    /* 主页奶蛙互动：戳一戳对话 */
     heroPoke: {
       intro: HERO_POKE_INTRO,
       lines: HERO_POKE_COMMON,
