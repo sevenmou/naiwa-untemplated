@@ -1332,6 +1332,34 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
 }
 .chapter-progress-card .next-unlock{display:block;margin-top:6px;padding:4px 8px;border-radius:8px;background:rgba(255,178,74,.2);border:1px dashed rgba(170,90,20,.55);color:#7a3f0c;font-size:11.5px;font-weight:800;line-height:1.4}
 .main-ending .ending-badge{background:#ff8f6b}
+/* ===== 云存档 / 账号 ===== */
+.account-modal-card{width:min(100%,820px)}
+.account-body{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.account-lead{font-size:13px;font-weight:700;line-height:1.65;color:#33424e}
+.account-steps{margin:0;padding-left:20px;font-size:12.5px;line-height:1.8;color:#33424e;font-weight:600}
+.account-steps code{font-family:var(--font-mono);font-size:11.5px;background:rgba(23,28,38,.08);padding:1px 5px;border-radius:4px;word-break:break-all}
+.account-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.account-actions .btn{text-decoration:none}
+.account-token-row{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.account-token-input{flex:1 1 280px;min-width:0;padding:12px 14px;border:3px solid var(--ink);border-radius:2px;background:#fffdf5;font-family:var(--font-mono);font-size:13px;color:var(--ink);box-shadow:4px 4px 0 rgba(23,28,38,.18)}
+.account-token-input:focus{outline:3px solid var(--yellow);outline-offset:2px}
+.account-msg{padding:10px 12px;border:2px dashed var(--coral);border-radius:12px;background:#fff0e8;color:#8a2f17;font-weight:800;font-size:12.5px;line-height:1.5}
+.account-msg.ok{border-color:#3f8f5a;background:#eaf7ee;color:#1f5d36}
+.account-user{display:flex;align-items:center;gap:12px;padding:12px 14px;border:3px solid var(--ink);border-radius:2px;background:#fff7e0;box-shadow:4px 4px 0 var(--ink)}
+.account-avatar{width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);object-fit:cover;background:#fff;flex:0 0 auto}
+.account-avatar-fallback{display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-weight:800;font-size:20px;background:var(--yellow)}
+.account-user-main{min-width:0;flex:1}
+.account-user-main b{display:block;font-size:18px;font-weight:900;line-height:1.2;word-break:break-all}
+.account-user-main span{display:block;font-size:11.5px;color:#536573;font-weight:700;margin-top:3px;word-break:break-word}
+.account-card{display:flex;flex-direction:column;gap:6px;padding:11px 13px;border:2px solid rgba(23,28,38,.28);border-radius:12px;background:#fffdf5}
+.account-card b{font-size:12px;font-family:var(--font-mono);letter-spacing:.06em;color:#536573}
+.account-card span{font-size:12.5px;font-weight:700;line-height:1.6;color:#33424e}
+.account-note{font-size:11.5px;color:#536573;font-weight:600;line-height:1.65}
+@media (max-width: 560px){
+  .account-user{padding:10px 11px;gap:10px}
+  .account-avatar{width:44px;height:44px}
+  .account-actions .btn{flex:1 1 100%}
+}
 </style>
 </head>
 <body>
@@ -1352,6 +1380,7 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
           <button class="nav-link" id="navEndings" type="button">结局收录<span class="nav-count" id="navEndingCount">0/2</span></button>
           <button class="nav-link" id="navAch" type="button">成就<span class="nav-count nav-claim hidden" id="navAchCount">0</span></button>
           <button class="nav-link" id="navMail" type="button">邮箱<span class="nav-count nav-claim hidden" id="navMailCount">0</span></button>
+          <button class="nav-link" id="navAccount" type="button">云存档<span class="nav-count" id="navAccountCount">本地</span></button>
           <button class="nav-link" id="navHow" type="button">怎么玩</button>
         </nav>
       </header>
@@ -1934,6 +1963,21 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
   </div>
 </div>
 
+<!-- ===== 云存档 / 账号弹窗 ===== -->
+<div id="accountModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
+  <div class="modal-card narrow account-modal-card">
+    <div class="modal-head">
+      <div>
+        <span class="panel-kicker">CLOUD SAVE / 云存档</span>
+        <h2 id="accountModalTitle">换个设备，接着闹。</h2>
+        <p>用 GitHub 账号登录后，存档会自动同步到你自己账号下的私有 Gist；在另一台设备登录同一个账号，进度就跟着回来了。不登录也能照常本地游玩。</p>
+      </div>
+      <button class="modal-close" type="button" data-close-modal aria-label="关闭云存档">×</button>
+    </div>
+    <div class="account-body" id="accountBody"></div>
+  </div>
+</div>
+
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <!-- ===== 结局收录：CG 图鉴 ===== -->
@@ -2248,31 +2292,35 @@ function normalizeMeta(src){
   }
   return m;
 }
+function normalizeSaveData(data){
+  if(!data || typeof data !== 'object') return null;
+  const base = defaultSave();
+  for(const cid of Object.keys(base.chapters)){
+    const src = data.chapters && data.chapters[cid];
+    if(!src) continue;
+    const ch = CHAPTERS.find(c => c.id === cid);
+    const levels = (ch && ch.levels) || [];
+    const maxLv = Math.max(1, levels.length || 1);
+    const best = (src.best && typeof src.best === 'object') ? src.best : {};
+    const clearedCount = levels.filter(lv => best[lv.id]).length;
+    base.chapters[cid].unlocked = clamp(Math.max(parseInt(src.unlocked, 10) || 1, clearedCount + 1), 1, maxLv);
+    base.chapters[cid].best = best;
+    base.chapters[cid].noHit = (src.noHit && typeof src.noHit === 'object') ? src.noHit : {};
+  }
+  base.achievements = (data.achievements && typeof data.achievements === 'object') ? data.achievements : {};
+  base.meta = normalizeMeta(data.meta);
+  base.storySeen = (data.storySeen && typeof data.storySeen === 'object') ? data.storySeen : {};
+  base.endings = (data.endings && typeof data.endings === 'object') ? data.endings : {};
+  base.pokes = Math.max(0, Math.floor(parseInt(data.pokes, 10) || 0));
+  return base;
+}
 function loadSave(){
   try{
     const raw = localStorage.getItem(SAVE_KEY);
     if(raw){
-      const data = JSON.parse(raw), base = defaultSave();
-      if(data && typeof data === 'object'){
-        for(const cid of Object.keys(base.chapters)){
-          const src = data.chapters && data.chapters[cid];
-          if(!src) continue;
-          const ch = CHAPTERS.find(c => c.id === cid);
-          const levels = (ch && ch.levels) || [];
-          const maxLv = Math.max(1, levels.length || 1);
-          const best = (src.best && typeof src.best === 'object') ? src.best : {};
-          const clearedCount = levels.filter(lv => best[lv.id]).length;
-          base.chapters[cid].unlocked = clamp(Math.max(parseInt(src.unlocked, 10) || 1, clearedCount + 1), 1, maxLv);
-          base.chapters[cid].best = best;
-          base.chapters[cid].noHit = (src.noHit && typeof src.noHit === 'object') ? src.noHit : {};
-        }
-        base.achievements = (data.achievements && typeof data.achievements === 'object') ? data.achievements : {};
-        base.meta = normalizeMeta(data.meta);
-        base.storySeen = (data.storySeen && typeof data.storySeen === 'object') ? data.storySeen : {};
-        base.endings = (data.endings && typeof data.endings === 'object') ? data.endings : {};
-        base.pokes = Math.max(0, Math.floor(parseInt(data.pokes, 10) || 0));
-      }
-      return base;
+      const data = JSON.parse(raw);
+      const normalized = normalizeSaveData(data);
+      if(normalized) return normalized;
     }
     // 旧版 v1 存档迁移：原来 5 关的进度整体归入序章
     const legacyRaw = localStorage.getItem(SAVE_KEY_LEGACY);
@@ -2289,6 +2337,7 @@ function loadSave(){
 }
 function writeSave(){
   try{ localStorage.setItem(SAVE_KEY, JSON.stringify(save)); }catch(err){ /* 隐私模式忽略 */ }
+  cloudOnLocalWrite();
 }
 function getProgress(chapterId){
   chapterId = chapterId || 'prologue';
@@ -2797,6 +2846,466 @@ function openMailModal(){
   renderMailModal();
   showEl($('mailModal'));
   setTimeout(() => { const b = $('mailModal').querySelector('.modal-close'); if(b) b.focus({ preventScroll: true }); }, 70);
+}
+
+/* ===== 3.5 云存档 / 账号系统（GitHub 账号 + 私有 Gist） ===== */
+const CLOUD_KEY = 'naiwa_cloud_account_v1';
+const CLOUD_MARK = 'NAIWA_UNTEMPLATED_SAVE_V1';
+const CLOUD_FILE = 'naiwa-save.json';
+const CLOUD_API_ROOT = 'https://api.github.com';
+const CLOUD_TOKEN_URL = 'https://github.com/settings/tokens/new?scopes=gist&description=Naiwa%20Cloud%20Save';
+const cloud = {
+  token: '', login: '', avatar: '', gistId: '',
+  status: 'local', message: '', lastSyncAt: 0, lastRemoteAt: 0, localUpdatedAt: 0,
+  lastLocalHash: '', pushing: false, pushQueued: false, busy: false, booted: false
+};
+let cloudPushTimer = 0;
+
+function escHtml(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch])); }
+function escAttr(s){ return escHtml(s).replace(/\s+/g, ' '); }
+function cloudHashString(str){
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for(let i = 0; i < str.length; i++){
+    const ch = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (h2 >>> 0).toString(16) + (h1 >>> 0).toString(16) + ':' + str.length;
+}
+function cloudLocalHash(){ return cloudHashString(JSON.stringify(save)); }
+function cloudIsLoggedIn(){ return !!(cloud.token && cloud.login); }
+function cloudPersist(){
+  try{
+    localStorage.setItem(CLOUD_KEY, JSON.stringify({
+      token: cloud.token, login: cloud.login, avatar: cloud.avatar, gistId: cloud.gistId,
+      lastSyncAt: cloud.lastSyncAt, lastRemoteAt: cloud.lastRemoteAt, localUpdatedAt: cloud.localUpdatedAt
+    }));
+  }catch(err){ /* 隐私模式忽略 */ }
+}
+function cloudLoadConfig(){
+  try{
+    const raw = localStorage.getItem(CLOUD_KEY);
+    if(raw){
+      const d = JSON.parse(raw);
+      if(d && typeof d === 'object'){
+        cloud.token = typeof d.token === 'string' ? d.token : '';
+        cloud.login = typeof d.login === 'string' ? d.login : '';
+        cloud.avatar = typeof d.avatar === 'string' ? d.avatar : '';
+        cloud.gistId = typeof d.gistId === 'string' ? d.gistId : '';
+        cloud.lastSyncAt = parseInt(d.lastSyncAt, 10) || 0;
+        cloud.lastRemoteAt = parseInt(d.lastRemoteAt, 10) || 0;
+        cloud.localUpdatedAt = parseInt(d.localUpdatedAt, 10) || 0;
+      }
+    }
+  }catch(err){}
+}
+function cloudSaveIsPristine(s){
+  if(!s || typeof s !== 'object') return true;
+  const chs = s.chapters || {};
+  for(const cid in chs){
+    const best = chs[cid] && chs[cid].best;
+    if(best && Object.keys(best).length) return false;
+  }
+  if(s.achievements && Object.keys(s.achievements).length) return false;
+  if(s.endings && Object.keys(s.endings).length) return false;
+  if((parseInt(s.pokes, 10) || 0) > 0) return false;
+  const m = s.meta || {};
+  if((parseInt(m.gold, 10) || 0) || (parseInt(m.drops, 10) || 0) || (parseInt(m.tickets, 10) || 0)) return false;
+  if(Array.isArray(m.owned) && m.owned.length) return false;
+  if((parseInt(m.gachaCount, 10) || 0) > 0) return false;
+  return true;
+}
+function cloudOnLocalWrite(){
+  if(!cloud.booted) return;
+  const hash = cloudLocalHash();
+  if(hash === cloud.lastLocalHash) return;
+  cloud.lastLocalHash = hash;
+  cloud.localUpdatedAt = Date.now();
+  cloudPersist();
+  cloudSchedulePush();
+}
+function cloudSchedulePush(){
+  if(!cloudIsLoggedIn()) return;
+  if(cloudPushTimer) clearTimeout(cloudPushTimer);
+  cloudPushTimer = setTimeout(() => { cloudPushTimer = 0; cloudPushSafe(); }, 1800);
+}
+async function cloudApi(path, opts){
+  opts = opts || {};
+  if(!cloud.token){ const e = new Error('还没有登录 GitHub 账号'); e.code = 'NOAUTH'; throw e; }
+  const headers = { 'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + cloud.token, 'X-GitHub-Api-Version': '2022-11-28' };
+  if(opts.body) headers['Content-Type'] = 'application/json';
+  let res;
+  try{
+    res = await fetch(CLOUD_API_ROOT + path, {
+      method: opts.method || 'GET',
+      headers,
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+      cache: 'no-store',
+      keepalive: !!opts.keepalive
+    });
+  }catch(netErr){
+    const e = new Error('网络连不上 GitHub，请稍后再试');
+    e.code = 'NET';
+    throw e;
+  }
+  if(res.status === 401){ const e = new Error('令牌无效或已过期，请重新登录'); e.code = 'AUTH'; throw e; }
+  if(!res.ok){
+    let detail = '';
+    try{ const j = await res.json(); if(j && j.message) detail = j.message; }catch(err){}
+    let msg = 'GitHub 返回 ' + res.status + (detail ? '：' + detail : '');
+    if(res.status === 403) msg = '这个令牌没有 gist 权限，请重新生成并勾选 gist';
+    if(res.status === 404 && /\/gists/.test(path) && !/\/gists\/[^?]+/.test(path)) msg = '这个令牌没有 gist 权限，请重新生成并勾选 gist';
+    const e = new Error(msg); e.code = String(res.status); throw e;
+  }
+  if(res.status === 204) return null;
+  try{ return await res.json(); }catch(err){ return null; }
+}
+function cloudBuildEnvelope(){
+  return { app: 'naiwa-untemplated', ver: 1, updatedAt: cloud.localUpdatedAt || Date.now(), savedAt: new Date().toISOString(), save: save };
+}
+function cloudParseEnvelope(gistJson){
+  const f = gistJson && gistJson.files && gistJson.files[CLOUD_FILE];
+  if(!f || typeof f.content !== 'string') return null;
+  let j;
+  try{ j = JSON.parse(f.content); }catch(err){ return null; }
+  if(!j || j.app !== 'naiwa-untemplated' || !j.save || typeof j.save !== 'object') return null;
+  const normalized = normalizeSaveData(j.save);
+  if(!normalized) return null;
+  return { updatedAt: parseInt(j.updatedAt, 10) || 0, savedAt: j.savedAt || '', save: normalized, hash: cloudHashString(JSON.stringify(normalized)) };
+}
+async function cloudFindGist(){
+  const list = await cloudApi('/gists?per_page=100&t=' + Date.now());
+  if(!Array.isArray(list)) return null;
+  for(const g of list){ if(g && g.description === CLOUD_MARK) return g; }
+  return null;
+}
+async function cloudFetchGist(id){
+  return cloudApi('/gists/' + encodeURIComponent(id) + '?t=' + Date.now());
+}
+async function cloudPushRaw(opts){
+  opts = opts || {};
+  const env = cloudBuildEnvelope();
+  const payload = { description: CLOUD_MARK, files: {} };
+  payload.files[CLOUD_FILE] = { content: JSON.stringify(env) };
+  try{
+    if(cloud.gistId){
+      await cloudApi('/gists/' + encodeURIComponent(cloud.gistId), { method: 'PATCH', keepalive: !!opts.keepalive, body: payload });
+    } else {
+      const found = await cloudFindGist();
+      if(found){
+        cloud.gistId = found.id;
+        await cloudApi('/gists/' + encodeURIComponent(cloud.gistId), { method: 'PATCH', keepalive: !!opts.keepalive, body: payload });
+      } else {
+        const created = await cloudApi('/gists', { method: 'POST', keepalive: !!opts.keepalive, body: Object.assign({ public: false }, payload) });
+        if(created && created.id) cloud.gistId = created.id;
+      }
+    }
+  }catch(err){
+    if(String(err.code) === '404' && cloud.gistId){
+      // 云端 Gist 被删了：重新建一个
+      cloud.gistId = '';
+      const created = await cloudApi('/gists', { method: 'POST', keepalive: !!opts.keepalive, body: Object.assign({ public: false }, payload) });
+      if(created && created.id) cloud.gistId = created.id;
+    } else {
+      throw err;
+    }
+  }
+  cloud.lastRemoteAt = env.updatedAt;
+  cloud.lastSyncAt = Date.now();
+  cloudPersist();
+}
+function cloudAdoptRemote(remote){
+  if(!remote || !remote.save) return false;
+  const next = normalizeSaveData(remote.save);
+  if(!next) return false;
+  save = next;
+  try{ localStorage.setItem(SAVE_KEY, JSON.stringify(save)); }catch(err){}
+  cloud.localUpdatedAt = remote.updatedAt || Date.now();
+  cloud.lastRemoteAt = remote.updatedAt || Date.now();
+  cloud.lastLocalHash = cloudLocalHash();
+  cloudPersist();
+  try{ updateTitle(); }catch(err){}
+  if(accountModalOpen()) renderAccountModal();
+  return true;
+}
+async function cloudReconcile(){
+  const found = await cloudFindGist();
+  let full = null;
+  if(found){
+    cloud.gistId = found.id;
+    full = await cloudFetchGist(found.id);
+  } else if(cloud.gistId){
+    try{ full = await cloudFetchGist(cloud.gistId); }catch(err){ full = null; }
+    if(!full) cloud.gistId = '';
+  }
+  if(!full){
+    cloud.gistId = '';
+    await cloudPushRaw();
+    return 'created';
+  }
+  const remote = cloudParseEnvelope(full);
+  if(!remote){
+    await cloudPushRaw();
+    return 'pushed';
+  }
+  if(remote.hash === cloudLocalHash()){
+    cloud.localUpdatedAt = remote.updatedAt || cloud.localUpdatedAt;
+    cloud.lastRemoteAt = remote.updatedAt || Date.now();
+    cloud.lastSyncAt = Date.now();
+    cloudPersist();
+    return 'same';
+  }
+  const localPristine = cloudSaveIsPristine(save);
+  if(localPristine || (remote.updatedAt || 0) >= (cloud.localUpdatedAt || 0)){
+    cloudAdoptRemote(remote);
+    return 'pulled';
+  }
+  await cloudPushRaw();
+  return 'pushed';
+}
+async function cloudPushSafe(){
+  if(!cloudIsLoggedIn()) return false;
+  if(cloud.pushing){ cloud.pushQueued = true; return false; }
+  cloud.pushing = true;
+  cloud.status = 'syncing';
+  updateAccountBadge();
+  if(accountModalOpen()) renderAccountModal();
+  try{
+    await cloudPushRaw();
+    cloud.status = 'synced'; cloud.message = '';
+    if(accountModalOpen()) renderAccountModal();
+    return true;
+  }catch(err){
+    cloudHandleError(err);
+    return false;
+  }finally{
+    cloud.pushing = false;
+    if(cloud.pushQueued){ cloud.pushQueued = false; cloudSchedulePush(); }
+  }
+}
+function cloudHandleError(err){
+  if(err && err.code === 'AUTH'){
+    cloud.token = ''; cloud.login = ''; cloud.avatar = ''; cloud.gistId = '';
+    cloud.status = 'expired'; cloud.message = '登录已过期，请重新粘贴令牌登录';
+  } else {
+    cloud.status = 'error'; cloud.message = (err && err.message) || '同步失败，请稍后再试';
+  }
+  cloudPersist();
+  updateAccountBadge();
+  if(accountModalOpen()) renderAccountModal();
+  showToast('云存档：' + cloud.message);
+}
+async function cloudLogin(rawToken){
+  const token = String(rawToken || '').trim();
+  if(cloud.busy) return { ok: false, error: '正在处理中' };
+  if(!token){
+    cloud.message = '请先粘贴 GitHub 令牌';
+    if(accountModalOpen()) renderAccountModal();
+    return { ok: false, error: cloud.message };
+  }
+  if(!/^(gh[pousr]_[A-Za-z0-9_]+|github_pat_[A-Za-z0-9_]+|[0-9a-f]{40})$/i.test(token)){
+    cloud.message = '令牌格式看起来不对，应该是 ghp_… 或 github_pat_… 开头';
+    if(accountModalOpen()) renderAccountModal();
+    return { ok: false, error: cloud.message };
+  }
+  cloud.busy = true;
+  cloud.token = token;
+  cloud.status = 'syncing'; cloud.message = '正在验证令牌…';
+  updateAccountBadge();
+  if(accountModalOpen()) renderAccountModal();
+  try{
+    const u = await cloudApi('/user');
+    cloud.login = (u && u.login) || '';
+    cloud.avatar = (u && u.avatar_url) || '';
+    if(!cloud.login){ const e = new Error('GitHub 没有返回账号名'); e.code = 'BAD'; throw e; }
+    cloud.message = '正在比对云存档…';
+    const action = await cloudReconcile();
+    cloud.status = 'synced'; cloud.message = '';
+    cloud.busy = false;
+    cloudPersist();
+    updateAccountBadge();
+    if(accountModalOpen()) renderAccountModal();
+    const tips = {
+      created: '已登录 @' + cloud.login + '，本机存档已上传到云端',
+      pushed: '已登录 @' + cloud.login + '，本机存档已上传到云端',
+      pulled: '已登录 @' + cloud.login + '，已载入云存档',
+      same: '已登录 @' + cloud.login + '，云端存档与本机一致'
+    };
+    showToast(tips[action] || ('已登录 @' + cloud.login));
+    return { ok: true, action: action };
+  }catch(err){
+    cloud.busy = false;
+    cloud.token = ''; cloud.login = ''; cloud.avatar = ''; cloud.gistId = '';
+    if(err && err.code === 'AUTH'){ cloud.status = 'expired'; cloud.message = err.message || '令牌无效或已过期'; }
+    else { cloud.status = 'error'; cloud.message = (err && err.message) || '登录失败，请稍后再试'; }
+    cloudPersist();
+    updateAccountBadge();
+    if(accountModalOpen()) renderAccountModal();
+    return { ok: false, error: cloud.message };
+  }
+}
+async function cloudManualSync(){
+  if(!cloudIsLoggedIn()){ showToast('还没有登录 GitHub 账号'); return { ok: false, error: 'not logged in' }; }
+  if(cloud.busy || cloud.pushing) return { ok: false, error: 'busy' };
+  cloud.busy = true;
+  cloud.status = 'syncing'; cloud.message = '正在同步…';
+  updateAccountBadge();
+  if(accountModalOpen()) renderAccountModal();
+  let action = 'same';
+  try{
+    action = await cloudReconcile();
+    cloud.status = 'synced'; cloud.message = '';
+    showToast(action === 'pulled' ? '已载入云端最新存档' : (action === 'same' ? '已经是最新的了' : '已把本机存档同步到云端'));
+  }catch(err){
+    cloudHandleError(err);
+    cloud.busy = false;
+    return { ok: false, error: cloud.message };
+  }
+  cloud.busy = false;
+  cloudPersist();
+  updateAccountBadge();
+  if(accountModalOpen()) renderAccountModal();
+  return { ok: true, action: action };
+}
+function cloudLogout(){
+  cloud.token = ''; cloud.login = ''; cloud.avatar = ''; cloud.gistId = '';
+  cloud.status = 'local'; cloud.message = '';
+  cloud.lastSyncAt = 0; cloud.lastRemoteAt = 0;
+  if(cloudPushTimer){ clearTimeout(cloudPushTimer); cloudPushTimer = 0; }
+  cloudPersist();
+  updateAccountBadge();
+  if(accountModalOpen()) renderAccountModal();
+  showToast('已退出云存档，本机存档还在');
+}
+function cloudFlushOnHide(){
+  if(!cloudIsLoggedIn() || !cloudPushTimer || !cloud.gistId) return;
+  clearTimeout(cloudPushTimer); cloudPushTimer = 0;
+  try{
+    const env = cloudBuildEnvelope();
+    const headers = { 'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + cloud.token, 'Content-Type': 'application/json', 'X-GitHub-Api-Version': '2022-11-28' };
+    const payload = { description: CLOUD_MARK, files: {} };
+    payload.files[CLOUD_FILE] = { content: JSON.stringify(env) };
+    fetch(CLOUD_API_ROOT + '/gists/' + encodeURIComponent(cloud.gistId), { method: 'PATCH', headers: headers, body: JSON.stringify(payload), keepalive: true, cache: 'no-store' }).catch(() => {});
+  }catch(err){}
+}
+function cloudBoot(){
+  cloudLoadConfig();
+  cloud.lastLocalHash = cloudLocalHash();
+  if(!cloud.localUpdatedAt && !cloudSaveIsPristine(save)) cloud.localUpdatedAt = Date.now();
+  cloud.booted = true;
+  cloudPersist();
+  updateAccountBadge();
+  if(cloudIsLoggedIn()){
+    cloud.status = 'syncing';
+    updateAccountBadge();
+    cloudBootSync();
+  } else if(cloud.status === 'expired' || cloud.status === 'error'){
+    cloud.status = 'local';
+  }
+}
+async function cloudBootSync(){
+  if(cloud.busy || cloud.pushing) return;
+  cloud.busy = true;
+  let action = 'same';
+  try{
+    action = await cloudReconcile();
+    cloud.status = 'synced'; cloud.message = '';
+  }catch(err){
+    cloud.busy = false;
+    cloudHandleError(err);
+    return;
+  }
+  cloud.busy = false;
+  cloudPersist();
+  updateAccountBadge();
+  if(accountModalOpen()) renderAccountModal();
+  if(action === 'pulled') showToast('已从云端载入你的最新存档');
+}
+/* ---- 云存档界面 ---- */
+function accountModalOpen(){ const m = $('accountModal'); return !!(m && !m.classList.contains('hidden')); }
+function fmtCloudTime(ts){
+  if(!ts) return '还没同步过';
+  const diff = Date.now() - ts;
+  if(diff < 60000) return '刚刚';
+  if(diff < 3600000) return Math.floor(diff / 60000) + ' 分钟前';
+  if(diff < 86400000) return Math.floor(diff / 3600000) + ' 小时前';
+  const d = new Date(ts);
+  return (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+}
+function cloudSummaryText(s){
+  let cleared = 0, total = 0;
+  CHAPTERS.forEach(ch => {
+    total += ch.levels.length;
+    const best = (s && s.chapters && s.chapters[ch.id] && s.chapters[ch.id].best) || {};
+    ch.levels.forEach(lv => { if(best[lv.id]) cleared += 1; });
+  });
+  const m = (s && s.meta) || {};
+  const ach = s && s.achievements ? Object.keys(s.achievements).length : 0;
+  const ends = s && s.endings ? Object.keys(s.endings).length : 0;
+  return '通关 ' + cleared + ' / ' + total + ' 关 · 成就 ' + ach + ' · 结局 ' + ends + ' / ' + ENDING_CGS.length + ' · 奶金 ' + (parseInt(m.gold, 10) || 0) + ' · 奶滴券 ' + (parseInt(m.tickets, 10) || 0);
+}
+function updateAccountBadge(){
+  const badge = $('navAccountCount');
+  if(!badge) return;
+  let txt = '本地';
+  badge.classList.remove('nav-claim');
+  if(cloudIsLoggedIn()){
+    if(cloud.status === 'syncing') txt = '同步中';
+    else if(cloud.status === 'error' || cloud.status === 'expired'){ txt = '异常'; badge.classList.add('nav-claim'); }
+    else txt = '已同步';
+  }
+  badge.textContent = txt;
+  const btn = $('navAccount');
+  if(btn){
+    let label = '云存档';
+    if(cloudIsLoggedIn()) label += '，已登录 ' + cloud.login + '，' + (txt === '已同步' ? '存档已同步' : (txt === '同步中' ? '正在同步' : '同步异常'));
+    else label += '，未登录，存档仅保存在本机';
+    btn.setAttribute('aria-label', label);
+  }
+}
+function renderAccountModal(){
+  const body = $('accountBody'); if(!body) return;
+  const logged = cloudIsLoggedIn();
+  let html = '';
+  if(!logged){
+    html += '<p class="account-lead">云存档用的是你自己的 GitHub 账号，不经过任何第三方服务器：存档会存进你账号下一个私有 Gist，只有你和持有令牌的设备能读。</p>';
+    if(cloud.busy){
+      html += '<div class="account-msg ok">' + escHtml(cloud.message || '正在登录…') + '</div>';
+    } else if(cloud.message){
+      html += '<div class="account-msg">' + escHtml(cloud.message) + '</div>';
+    }
+    html += '<ol class="account-steps">' +
+      '<li>点下面「去 GitHub 生成令牌」，页面会自动勾好 <code>gist</code> 权限（别的不需要）。</li>' +
+      '<li>滑到最底点 <code>Generate token</code>，复制生成的令牌（<code>ghp_…</code> 或 <code>github_pat_…</code> 开头）。</li>' +
+      '<li>回到这里粘贴令牌，点「登录并同步」。换设备时重复这一步即可接着玩。</li>' +
+      '</ol>' +
+      '<div class="account-actions"><a class="btn btn-primary btn-lg" href="' + CLOUD_TOKEN_URL + '" target="_blank" rel="noopener">去 GitHub 生成令牌</a></div>' +
+      '<div class="account-token-row"><input class="account-token-input" id="accountTokenInput" type="password" autocomplete="off" spellcheck="false" placeholder="粘贴 GitHub 令牌 ghp_… / github_pat_…" aria-label="GitHub 令牌"><button class="btn btn-coral btn-lg" type="button" data-account-login' + (cloud.busy ? ' disabled' : '') + '>' + (cloud.busy ? '登录中…' : '登录并同步') + '</button></div>' +
+      '<p class="account-note">令牌只保存在这台设备的浏览器里，不会发到别的地方；它只申请了 gist 权限（只能读写你自己的 Gist），如果泄露可以随时到 GitHub → Settings → Developer settings 里撤销。不登录也能正常玩，存档照旧保存在本机。</p>';
+  } else {
+    const avatar = cloud.avatar
+      ? '<img class="account-avatar" src="' + escAttr(cloud.avatar) + '" alt="" referrerpolicy="no-referrer">'
+      : '<span class="account-avatar account-avatar-fallback">' + escHtml((cloud.login || '?').slice(0, 1).toUpperCase()) + '</span>';
+    const abnormal = cloud.status === 'error' || cloud.status === 'expired';
+    const statusTxt = cloud.status === 'syncing' ? '同步中…' : (abnormal ? '同步异常：' + cloud.message : '已同步 · ' + fmtCloudTime(cloud.lastSyncAt));
+    html += '<div class="account-user">' + avatar + '<div class="account-user-main"><b>@' + escHtml(cloud.login) + '</b><span>GitHub 账号已连接 · ' + escHtml(statusTxt) + '</span></div></div>';
+    html += '<div class="account-card"><b>本机存档</b><span>' + escHtml(cloudSummaryText(save)) + '</span></div>';
+    html += '<div class="account-card"><b>云端存档</b><span>' + (cloud.lastRemoteAt ? '最近一次云端记录：' + escHtml(fmtCloudTime(cloud.lastRemoteAt)) + ' · 自动同步已开启' : '已连接，等待第一次同步') + '</span></div>';
+    if(abnormal) html += '<div class="account-msg">' + escHtml(cloud.message) + '</div>';
+    html += '<div class="account-actions">' +
+      '<button class="btn btn-primary btn-lg" type="button" data-account-sync' + (cloud.busy || cloud.pushing ? ' disabled' : '') + '>' + (cloud.busy || cloud.pushing ? '同步中…' : '立即同步') + '</button>' +
+      '<button class="btn btn-outline btn-lg" type="button" data-account-logout>退出账号</button>' +
+      '</div>';
+    html += '<p class="account-note">游玩过程中每次存档变动都会自动同步（约 2 秒后上传）；换设备时在另一台设备用同一个 GitHub 账号登录即可载入这份存档。退出账号不会删除本机存档，云端存档也保留在你 GitHub 的私有 Gist 里。</p>';
+  }
+  body.innerHTML = html;
+}
+function openAccountModal(){
+  renderAccountModal();
+  showEl($('accountModal'));
+  setTimeout(() => { const b = $('accountModal').querySelector('.modal-close'); if(b) b.focus({ preventScroll: true }); }, 70);
 }
 
 /* ===== 4. 关卡数据 ===== */
@@ -10383,7 +10892,7 @@ function openAchModal(){
 }
 function openHowModal(){ showEl($('howModal')); setTimeout(() => { const b = $('howModal').querySelector('.modal-close'); if(b) b.focus({ preventScroll: true }); }, 70); }
 function closeModals(){
-  ['levelModal','howModal','achModal','squadModal','growModal','storyModal','endingModal','gachaModal','eventsModal','mailModal'].forEach(id => hideEl($(id)));
+  ['levelModal','howModal','achModal','squadModal','growModal','storyModal','endingModal','gachaModal','eventsModal','mailModal','accountModal'].forEach(id => hideEl($(id)));
   stopGachaAnimation();
   const cgv = $('cgViewer'); if(cgv) hideEl(cgv);
 }
@@ -11189,6 +11698,20 @@ function bindUI(){
   if($('navGacha')) $('navGacha').addEventListener('click', openGachaModal);
   if($('navEvents')) $('navEvents').addEventListener('click', openEventsModal);
   if($('navMail')) $('navMail').addEventListener('click', openMailModal);
+  if($('navAccount')) $('navAccount').addEventListener('click', openAccountModal);
+  if($('accountModal')) $('accountModal').addEventListener('click', (e) => {
+    const t = e.target;
+    if(!t || !t.closest) return;
+    if(t.closest('[data-account-login]')){
+      const input = $('accountTokenInput');
+      cloudLogin(input ? input.value : '');
+      return;
+    }
+    if(t.closest('[data-account-sync]')){ cloudManualSync(); return; }
+    if(t.closest('[data-account-logout]')){ cloudLogout(); return; }
+  });
+  window.addEventListener('pagehide', cloudFlushOnHide);
+  document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'hidden') cloudFlushOnHide(); });
   if($('eventsModal')) $('eventsModal').addEventListener('click', (e) => {
     const tab = e.target && e.target.closest && e.target.closest('[data-event-tab]');
     if(tab){ if(!tab.disabled) selectEventTab(tab.getAttribute('data-event-tab')); return; }
@@ -11247,7 +11770,7 @@ function bindUI(){
   if($('xmasEndingHomeBtn')) $('xmasEndingHomeBtn').addEventListener('click', showTitle);
   if($('xmasEndingHomeTopBtn')) $('xmasEndingHomeTopBtn').addEventListener('click', showTitle);
   document.querySelectorAll('[data-close-modal]').forEach(btn => btn.addEventListener('click', closeModals));
-  [$('levelModal'), $('howModal'), $('achModal'), $('squadModal'), $('growModal'), $('gachaModal'), $('storyModal'), $('endingModal'), $('eventsModal'), $('mailModal')].forEach(modal => {
+  [$('levelModal'), $('howModal'), $('achModal'), $('squadModal'), $('growModal'), $('gachaModal'), $('storyModal'), $('endingModal'), $('eventsModal'), $('mailModal'), $('accountModal')].forEach(modal => {
     if(!modal) return;
     modal.addEventListener('click', (e) => { if(e.target === modal) closeModals(); });
   });
@@ -11291,6 +11814,7 @@ function init(){
   syncEndingArchive(); // 旧存档迁移：章节已全通的自动补录结局 CG
   const signFix = migrateSignMails(); // 旧存档：签到邮件未领的奖励补进钱包，并清掉签到邮件
   syncSystemMails(); // 系统邮件（欢迎礼 / 公告 / 补偿）每个存档只补发一次
+  cloudBoot(); // 云存档：读取本机登录状态，已登录则后台比对云端存档
   writeSave();
   updateTitle();
   if(signFix.credited > 0) showToast('已把 ' + signFix.credited + ' 封签到邮件的奖励直接补进钱包。');
@@ -11491,6 +12015,49 @@ function init(){
           hint: $('heroBubbleHint') ? $('heroBubbleHint').textContent : '',
           tagHidden: !!(tag && tag.classList.contains('hidden')),
           live: $('heroPokeLive') ? $('heroPokeLive').textContent : ''
+        };
+      }
+    },
+    /* 云存档 / 账号（GitHub Gist） */
+    account: {
+      marker: CLOUD_MARK,
+      gistFile: CLOUD_FILE,
+      hash(){ return cloudLocalHash(); },
+      state(){
+        return {
+          loggedIn: cloudIsLoggedIn(), status: cloud.status, message: cloud.message,
+          login: cloud.login, avatar: cloud.avatar, gistId: cloud.gistId,
+          lastSyncAt: cloud.lastSyncAt, lastRemoteAt: cloud.lastRemoteAt,
+          localUpdatedAt: cloud.localUpdatedAt, busy: cloud.busy, pushing: cloud.pushing,
+          tokenStored: !!cloud.token, booted: cloud.booted
+        };
+      },
+      login(token){ return cloudLogin(token); },
+      logout(){ cloudLogout(); },
+      syncNow(){ return cloudManualSync(); },
+      push(){ return cloudPushSafe(); },
+      pull(){
+        if(!cloudIsLoggedIn()) return Promise.resolve({ ok: false, error: 'not logged in' });
+        return cloudFetchGist(cloud.gistId || '').then(g => {
+          const r = cloudParseEnvelope(g);
+          if(!r) return { ok: false, error: 'no remote save' };
+          return { ok: true, updatedAt: r.updatedAt, summary: cloudSummaryText(r.save), hash: r.hash };
+        }).catch(err => ({ ok: false, error: (err && err.message) || 'pull failed' }));
+      },
+      reconcile(){ return cloudReconcile(); },
+      adoptRemote(remoteLike){ return cloudAdoptRemote(remoteLike); },
+      pristine(s){ return cloudSaveIsPristine(s || save); },
+      summary(){ return cloudSummaryText(save); },
+      openModal: openAccountModal,
+      renderModal: renderAccountModal,
+      getState(){
+        const m = $('accountModal');
+        return {
+          open: !!(m && !m.classList.contains('hidden')),
+          badge: $('navAccountCount') ? $('navAccountCount').textContent : '',
+          bodyText: $('accountBody') ? $('accountBody').textContent.slice(0, 400) : '',
+          hasTokenInput: !!$('accountTokenInput'),
+          loggedIn: cloudIsLoggedIn()
         };
       }
     },
