@@ -1383,6 +1383,61 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
   .account-actions .btn{flex:1 1 100%}
 }
 </style>
+<style id="coopStyle">
+/* ===== 本地双人同屏 · 合作模式 ===== */
+#coopHud{display:none}
+#gameScreen.coop .hud:not(#coopHud){display:none!important}
+#gameScreen.coop #coopHud{display:flex}
+#gameScreen.coop .touch-controls,#gameScreen.coop .mobile-note{display:none!important}
+#gameScreen.coop #noHitStamp{display:none!important}
+.coop-hud .coop-players{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.coop-pchip{display:flex;align-items:center;gap:8px;padding:5px 11px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);background:#fff8e6;font-size:11.5px;font-weight:800;color:var(--ink);white-space:nowrap}
+.coop-pchip.p1{background:#fff1c2}
+.coop-pchip.p2{background:#d7f7ef}
+.coop-pchip b{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em}
+.coop-pchip small{font-size:10px;font-weight:700;color:#5a6b78}
+.coop-belly{display:inline-flex;gap:3px}
+.coop-belly .pip{width:11px;height:11px;border-radius:50%;border:1.6px solid var(--ink);background:#e8dcc0;display:inline-block}
+.coop-belly .pip.on{background:var(--yellow)}
+.coop-hud .hud-stats{display:flex;gap:12px;align-items:center;font-size:11.5px;font-weight:800}
+.coop-hud .stat b{font-family:var(--font-mono);font-size:12px}
+.coop-panel{width:min(100%,720px)}
+.coop-panel h2{margin:0;font-family:var(--font-display);font-weight:400;font-size:clamp(34px,4.2vw,54px);line-height:.98;letter-spacing:.025em}
+.coop-keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 4px}
+.coop-keycard{padding:10px 12px;border:2px solid var(--ink);background:#fff8e6;box-shadow:4px 4px 0 var(--ink)}
+.coop-keycard.p2{background:#e4fbf5}
+.coop-keycard h4{margin:0 0 6px;font-family:var(--font-display);font-size:20px;font-weight:400;display:flex;align-items:center;gap:8px}
+.coop-keycard h4 i{display:inline-grid;place-items:center;width:30px;height:22px;border:2px solid var(--ink);font-style:normal;font-family:var(--font-mono);font-size:11px;font-weight:800}
+.coop-keycard.p1 h4 i{background:var(--yellow)}
+.coop-keycard.p2 h4 i{background:#7fe3d2}
+.coop-keycard .keys{margin-top:0}
+.coop-howto{display:flex;flex-direction:column;gap:5px;margin-top:10px;font-size:12px;font-weight:600;line-height:1.55;color:#3d505f}
+.coop-howto span{position:relative;padding-left:16px}
+.coop-howto span::before{content:"";position:absolute;left:2px;top:7px;width:6px;height:6px;background:var(--coral);border:1.5px solid var(--ink);transform:rotate(45deg)}
+.coop-clear-stats{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0 2px}
+.coop-clear-stats .cc-stat{display:flex;align-items:center;gap:7px;padding:7px 12px;border:2px solid var(--ink);background:#fff8e6;font-size:12.5px;font-weight:800}
+.coop-clear-stats .cc-stat b{font-family:var(--font-display);font-size:26px;font-weight:400;line-height:1;color:var(--coral-dark)}
+.coop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.coop-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:13px 13px 11px;text-align:left;border:2px solid var(--ink);background:#fff8e6;color:var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .15s ease, box-shadow .15s ease;overflow:hidden;cursor:pointer}
+.coop-card::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:var(--sw);border-bottom:2px solid var(--ink)}
+.coop-card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.coop-card-top{display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px;padding-top:4px}
+.coop-card-num{font-family:var(--font-mono);font-size:10px;font-weight:800;letter-spacing:.08em;color:#b3342b}
+.coop-card-tag{padding:2px 7px;background:var(--ink);color:var(--cream);font-size:10px;font-weight:800}
+.coop-card-done{font-size:10px;font-weight:800;color:#215c38}
+.coop-card.is-clear{background:#f2fbe9}
+.coop-card-name{font-family:var(--font-display);font-size:clamp(23px,2.2vw,30px);line-height:1.05}
+.coop-card-en{font-family:var(--font-mono);font-size:8.5px;font-weight:700;letter-spacing:.05em;color:#61717c}
+.coop-card-desc{margin-top:3px;font-size:11.5px;line-height:1.55;color:#4b5e6b;font-weight:600}
+.coop-card-foot{margin-top:6px;width:100%;display:flex;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:800}
+.coop-card-swatch{width:38px;height:6px;background:var(--sw);border:1.5px solid var(--ink)}
+.coop-note{margin-top:12px;padding:9px 12px;border:1.5px dashed var(--coral-dark);background:#fff1e4;font-size:11.5px;line-height:1.6;font-weight:600;color:#7b2e27}
+@media (max-width: 560px){
+  .coop-grid{grid-template-columns:1fr}
+  .coop-keys{grid-template-columns:1fr}
+  .coop-pchip small{display:none}
+}
+</style>
 </head>
 <body>
 <div class="page-grain" aria-hidden="true"></div>
@@ -1397,6 +1452,7 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
         </a>
         <nav class="nav-actions" aria-label="首页导航">
           <button class="nav-link" id="navLevels" type="button">章节选择</button>
+          <button class="nav-link" id="navCoop" type="button">双人同屏</button>
           <button class="nav-link" id="navGacha" type="button">奶滴祈愿<span class="nav-count" id="navGachaCount">0券</span></button>
           <button class="nav-link" id="navEvents" type="button">活动<span class="nav-count nav-claim hidden" id="navEventCount">可签</span></button>
           <button class="nav-link" id="navEndings" type="button">结局收录<span class="nav-count" id="navEndingCount">0/2</span></button>
@@ -1418,6 +1474,7 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
           <div class="hero-actions">
             <button class="btn btn-primary btn-xl" id="startBtn" type="button"><span id="startBtnLabel">开闹</span><span class="btn-arrow" aria-hidden="true">→</span></button>
             <button class="btn btn-ghost btn-xl" id="levelsBtn" type="button">章节选择</button>
+            <button class="btn btn-coral btn-lg" id="coopBtn" type="button">双人同屏 · 本地合作</button>
             <button class="btn btn-ghost btn-lg" id="squadBtn" type="button">助战小队</button>
             <button class="btn btn-ghost btn-lg" id="gachaBtn" type="button">奶滴祈愿</button>
             <button class="btn btn-ghost btn-lg" id="growBtn" type="button">奶蛙养成</button>
@@ -1485,6 +1542,20 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
   <!-- ===== 视图：游戏 ===== -->
   <section id="gameScreen" class="screen game-screen" aria-label="闯关游戏">
     <div class="game-shell">
+      <header class="hud coop-hud" id="coopHud" aria-label="双人合作状态">
+        <div class="hud-stage">
+          <span class="hud-kicker">双人合作 · <span id="coopStageNum">01</span> / <span id="coopStageTotal">04</span></span>
+          <span class="hud-title" id="coopStageName">两只奶蛙</span>
+        </div>
+        <div class="coop-players">
+          <div class="coop-pchip p1"><b>P1</b><span>肚肚</span><span class="coop-belly" id="coopBelly1"></span><small>A D 走 · W 跳 · S 肚跳</small></div>
+          <div class="coop-pchip p2"><b>P2</b><span>肚肚</span><span class="coop-belly" id="coopBelly2"></span><small>← → 走 · ↑ 跳 · ↓ 肚跳</small></div>
+        </div>
+        <div class="hud-stats"><span class="stat">失误 <b id="coopMistakes">0</b></span><span class="stat">用时 <b id="coopTimer">0.0s</b></span></div>
+        <button class="icon-btn" id="coopPauseBtn" type="button" aria-label="暂停双人合作">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" fill="currentColor"/><rect x="14" y="4.5" width="4" height="15" fill="currentColor"/></svg>
+        </button>
+      </header>
       <header class="hud" aria-label="游戏状态">
         <div class="hud-stage">
           <span class="hud-kicker"><span id="hudChapter">序章</span> · <span id="hudStageNum">01</span> / <span id="hudStageTotal">05</span></span>
@@ -1520,6 +1591,61 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
         <canvas id="gameCanvas" width="1280" height="720" aria-label="奶蛙闯关游戏画面"></canvas>
         <div class="no-hit-stamp" id="noHitStamp" aria-hidden="true">无伤</div>
         <div class="corner-tag" aria-hidden="true">NAIWA / OUT OF TEMPLATE</div>
+
+        <!-- 双人合作：开场 -->
+        <div id="coopIntroOverlay" class="stage-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="coopIntroTitle">
+          <div class="panel coop-panel">
+            <div class="intro-top">
+              <span class="panel-kicker" id="coopIntroKicker">CO-OP 01 / 04</span>
+              <span class="intro-tag">本地双人 · 两只奶蛙</span>
+            </div>
+            <h2 id="coopIntroTitle">两只奶蛙</h2>
+            <p class="intro-quote" id="coopIntroDesc"></p>
+            <div class="coop-keys">
+              <div class="coop-keycard p1"><h4><i>P1</i>奶蛙一号</h4><div class="keys"><span class="keycap">A</span><span class="keycap">D</span><span>走</span><span class="keycap">W</span><span>跳</span><span class="keycap">S</span><span>肚跳（耗 1 格）</span></div></div>
+              <div class="coop-keycard p2"><h4><i>P2</i>奶蛙二号</h4><div class="keys"><span class="keycap">←</span><span class="keycap">→</span><span>走</span><span class="keycap">↑</span><span>跳</span><span class="keycap">↓</span><span>肚跳（耗 1 格）</span></div></div>
+            </div>
+            <div class="coop-howto" id="coopIntroHowto"></div>
+            <div class="panel-actions">
+              <button class="btn btn-primary btn-lg" id="coopStartBtn" type="button">开跳！ <span class="btn-arrow" aria-hidden="true">→</span></button>
+              <button class="btn btn-outline btn-lg" id="coopBackPickBtn" type="button">返回选关</button>
+              <span class="panel-note">Esc / P 暂停 · R 重开本关 · 肚肚会自己慢慢回气</span>
+            </div>
+          </div>
+        </div>
+        <!-- 双人合作：暂停 -->
+        <div id="coopPauseOverlay" class="stage-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="coopPauseTitle">
+          <div class="panel pause-panel">
+            <span class="panel-kicker">CO-OP PAUSED / 先歇一口</span>
+            <h2 id="coopPauseTitle">两只都歇会儿。</h2>
+            <p>不着急，肚肚先回一回气。</p>
+            <div class="panel-actions">
+              <button class="btn btn-primary btn-lg" id="coopResumeBtn" type="button">继续合作</button>
+              <button class="btn btn-ghost btn-lg" id="coopRestartBtn" type="button">重开本关</button>
+              <button class="btn btn-ghost btn-lg" id="coopChangeBtn" type="button">换一关</button>
+              <button class="btn btn-ghost btn-lg" id="coopPauseHomeBtn" type="button">回主页</button>
+            </div>
+          </div>
+        </div>
+        <!-- 双人合作：通关 -->
+        <div id="coopClearOverlay" class="stage-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="coopClearTitle">
+          <div class="panel clear-panel coop-panel">
+            <span class="panel-kicker" id="coopClearKicker">CO-OP CLEAR / 合作通关</span>
+            <h2 id="coopClearTitle">这一关，俩蛙都过了。</h2>
+            <p class="clear-sub" id="coopClearSub">配合得不错，标准答案机又卡壳了一次。</p>
+            <div class="coop-clear-stats">
+              <span class="cc-stat">用时 <b id="coopClearTime">0.0s</b></span>
+              <span class="cc-stat">失误 <b id="coopClearMistakes">0</b></span>
+              <span class="cc-stat">合作关卡 <b id="coopClearNum">01</b></span>
+            </div>
+            <div class="panel-actions">
+              <button class="btn btn-primary btn-lg" id="coopNextBtn" type="button">下一关 <span class="btn-arrow" aria-hidden="true">→</span></button>
+              <button class="btn btn-outline btn-lg" id="coopReplayBtn" type="button">再来一次</button>
+              <button class="btn btn-outline btn-lg" id="coopClearPickBtn" type="button">换一关</button>
+              <button class="btn btn-outline btn-lg" id="coopHomeBtn" type="button">回主页</button>
+            </div>
+          </div>
+        </div>
 
         <!-- 关卡开场 -->
         <div id="introOverlay" class="stage-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="introTitle">
@@ -1779,6 +1905,26 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
 </main>
 
 <!-- ===== 章节选择弹窗 ===== -->
+<!-- ===== 本地双人同屏 · 选关弹窗 ===== -->
+<div id="coopModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="coopModalTitle">
+  <div class="modal-card narrow">
+    <div class="modal-head">
+      <div>
+        <span class="panel-kicker">CO-OP / 本地双人同屏</span>
+        <h2 id="coopModalTitle">两只奶蛙，一台键盘。</h2>
+        <p>同一块屏幕上的双人合作闯关：一只踩住压力板、另一只先过去；踩着队友脑袋弹上高台；两只都站进出口门才算过关。进度单独记录，不影响主线评级与云存档。</p>
+      </div>
+      <button class="modal-close" type="button" data-close-modal aria-label="关闭双人同屏">×</button>
+    </div>
+    <div class="coop-keys">
+      <div class="coop-keycard p1"><h4><i>P1</i>奶蛙一号</h4><div class="keys"><span class="keycap">A</span><span class="keycap">D</span><span>走</span><span class="keycap">W</span><span>跳</span><span class="keycap">S</span><span>肚跳（耗 1 格）</span></div></div>
+      <div class="coop-keycard p2"><h4><i>P2</i>奶蛙二号</h4><div class="keys"><span class="keycap">←</span><span class="keycap">→</span><span>走</span><span class="keycap">↑</span><span>跳</span><span class="keycap">↓</span><span>肚跳（耗 1 格）</span></div></div>
+    </div>
+    <div class="coop-grid" id="coopGrid"></div>
+    <p class="coop-note"><b>需要键盘：</b>本地双人同屏要两个人共用一台电脑的键盘，手机触屏暂时玩不了。局内 Esc / P 暂停，R 重开本关。<br><b>在线联机</b>（房间码、远程好友）排在后面几期，先用同屏合作把双人玩法定下来。</p>
+  </div>
+</div>
+
 <div id="levelModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="levelModalTitle">
   <div class="modal-card chapter-modal-card">
     <div class="modal-head">
@@ -6680,7 +6826,7 @@ function onKeyDown(e){
     if(code === 'ArrowLeft' || code === 'KeyA'){ e.preventDefault(); stepCg(-1); return; }
     if(code === 'ArrowRight' || code === 'KeyD'){ e.preventDefault(); stepCg(1); return; }
   }
-  const modalOpen = ['levelModal','howModal','achModal','squadModal','growModal','storyModal','endingModal','gachaModal','eventsModal','mailModal'].some(id => { const el = $(id); return el && !el.classList.contains('hidden'); });
+  const modalOpen = ['levelModal','howModal','achModal','squadModal','growModal','storyModal','endingModal','gachaModal','eventsModal','mailModal','coopModal'].some(id => { const el = $(id); return el && !el.classList.contains('hidden'); });
   if(code === 'Escape' && modalOpen){ closeModals(); return; }
   if(code === 'Escape' && state.mode === 'title'){
     const hb = $('heroBubble');
@@ -10439,7 +10585,7 @@ function updateHUD(){
   if(stamp) stamp.classList.toggle('hidden', state.noDamage === false);
 }
 function hideStageOverlays(){
-  ['introOverlay', 'pauseOverlay', 'clearOverlay', 'failOverlay', 'dialogueOverlay'].forEach(id => hideEl($(id)));
+  ['introOverlay', 'pauseOverlay', 'clearOverlay', 'failOverlay', 'dialogueOverlay', 'coopIntroOverlay', 'coopPauseOverlay', 'coopClearOverlay'].forEach(id => hideEl($(id)));
 }
 function setScreen(name){
   ['title', 'game', 'ending', 'mainEnding', 'xmasEnding'].forEach(key => {
@@ -11091,7 +11237,7 @@ function closeModals(){
     cloud.mode = 'guest'; cloud.status = 'local'; cloud.message = '';
     cloudPersist(); updateAccountBadge();
   }
-  ['levelModal','howModal','achModal','squadModal','growModal','storyModal','endingModal','gachaModal','eventsModal','mailModal','accountModal'].forEach(id => hideEl($(id)));
+  ['levelModal','howModal','achModal','squadModal','growModal','storyModal','endingModal','gachaModal','eventsModal','mailModal','accountModal','coopModal'].forEach(id => hideEl($(id)));
   stopGachaAnimation();
   const cgv = $('cgViewer'); if(cgv) hideEl(cgv);
 }
@@ -11992,10 +12138,28 @@ function bindUI(){
   if($('xmasEndingHomeBtn')) $('xmasEndingHomeBtn').addEventListener('click', showTitle);
   if($('xmasEndingHomeTopBtn')) $('xmasEndingHomeTopBtn').addEventListener('click', showTitle);
   document.querySelectorAll('[data-close-modal]').forEach(btn => btn.addEventListener('click', closeModals));
-  [$('levelModal'), $('howModal'), $('achModal'), $('squadModal'), $('growModal'), $('gachaModal'), $('storyModal'), $('endingModal'), $('eventsModal'), $('mailModal'), $('accountModal')].forEach(modal => {
+  [$('levelModal'), $('howModal'), $('achModal'), $('squadModal'), $('growModal'), $('gachaModal'), $('storyModal'), $('endingModal'), $('eventsModal'), $('mailModal'), $('accountModal'), $('coopModal')].forEach(modal => {
     if(!modal) return;
     modal.addEventListener('click', (e) => { if(e.target === modal) closeModals(); });
   });
+  /* 本地双人同屏 · 入口与按钮 */
+  if($('coopBtn')) $('coopBtn').addEventListener('click', openCoopModal);
+  if($('navCoop')) $('navCoop').addEventListener('click', openCoopModal);
+  if($('coopModal')) $('coopModal').addEventListener('click', (e) => {
+    const card = e.target && e.target.closest && e.target.closest('[data-coop-level]');
+    if(card){ e.stopPropagation(); coopEnter(parseInt(card.getAttribute('data-coop-level'), 10), false); }
+  });
+  if($('coopPauseBtn')) $('coopPauseBtn').addEventListener('click', coopPause);
+  if($('coopStartBtn')) $('coopStartBtn').addEventListener('click', coopBegin);
+  if($('coopBackPickBtn')) $('coopBackPickBtn').addEventListener('click', () => { coopExitToTitle(); openCoopModal(); });
+  if($('coopResumeBtn')) $('coopResumeBtn').addEventListener('click', coopResume);
+  if($('coopRestartBtn')) $('coopRestartBtn').addEventListener('click', () => coopEnter(coop.idx, true));
+  if($('coopChangeBtn')) $('coopChangeBtn').addEventListener('click', () => { coopExitToTitle(); openCoopModal(); });
+  if($('coopPauseHomeBtn')) $('coopPauseHomeBtn').addEventListener('click', coopExitToTitle);
+  if($('coopNextBtn')) $('coopNextBtn').addEventListener('click', coopNext);
+  if($('coopReplayBtn')) $('coopReplayBtn').addEventListener('click', () => coopEnter(coop.idx, true));
+  if($('coopClearPickBtn')) $('coopClearPickBtn').addEventListener('click', () => { coopExitToTitle(); openCoopModal(); });
+  if($('coopHomeBtn')) $('coopHomeBtn').addEventListener('click', coopExitToTitle);
   const hero = $('heroNaiwa');
   if(hero){
     hero.addEventListener('error', () => { hero.style.display = 'none'; const fb = $('heroFallback'); if(fb) fb.classList.add('show'); });
@@ -12009,6 +12173,699 @@ function bindUI(){
     hideHeroBubble();
   });
 }
+/* ===== 16.5 本地双人同屏 · 合作关卡（联机打底：先同屏，再在线） ===== */
+const COOP_KEY = 'naiwa_coop_progress_v1';
+const COOP_GRAVITY = 2250, COOP_SPEED = 330, COOP_ACC = 2800, COOP_AIR_ACC = 1900, COOP_FRIC = 2800;
+const COOP_JUMP_V = 790, COOP_BELLY_V = 1010, COOP_BOUNCE_V = 920;
+const COOP_LEVELS = [
+  {
+    id: 'coop-01', num: '01', name: '两只奶蛙', en: 'TWO OF A KIND', theme: 'draft', accent: '#f7c948', tag: '教学',
+    desc: '一只踩住压力板，另一只先过去按下记住开关；按过的开关，闸门就一直开着。',
+    howto: [
+      '橙色压力板：要有人一直踩住，对应的红色闸门才开着',
+      '红色「踩一下」开关：踩过就永久记住，闸门一直开',
+      '中间的坑跳过去就行，掉下去会回到起点，不算失败',
+      '两只奶蛙都站进出口门，才算过关'
+    ],
+    spawn: { p1: { x: 110, y: 660 }, p2: { x: 236, y: 660 } },
+    solids: [ { x: 0, y: 660, w: 520, h: 60 }, { x: 660, y: 660, w: 620, h: 60 } ],
+    plates: [
+      { id: 'a', x: 190, y: 660, w: 92, mode: 'hold' },
+      { id: 'b', x: 770, y: 660, w: 92, mode: 'latch' },
+      { id: 'c', x: 900, y: 660, w: 92, mode: 'latch' }
+    ],
+    gates: [
+      { id: 'g1', x: 360, y: 500, w: 26, h: 160, by: ['a', 'b'] },
+      { id: 'g2', x: 1030, y: 500, w: 26, h: 160, by: ['c'] }
+    ],
+    hazards: [],
+    door: { x: 1140, y: 550, w: 96, h: 110 }
+  },
+  {
+    id: 'coop-02', num: '02', name: '踩头向上', en: 'BOUNCE OFF ME', theme: 'factory', accent: '#38caa3', tag: '踩头弹跳',
+    desc: '站到队友脑袋上会被高高弹起——踩着它，够到高台上的记住开关。',
+    howto: [
+      '从高处落到队友头上，会被弹得比肚跳还高，弹起时按方向键挪到高台',
+      '高台上的开关踩一下就会永久打开闸门',
+      '地上的尖刺碰到会回到起点，不算失败；用跳或肚跳越过去',
+      '两只奶蛙都站进出口门，才算过关'
+    ],
+    spawn: { p1: { x: 150, y: 660 }, p2: { x: 520, y: 660 } },
+    solids: [ { x: 0, y: 660, w: 1280, h: 60 }, { x: 560, y: 440, w: 360, h: 34 } ],
+    plates: [ { id: 'b', x: 780, y: 440, w: 92, mode: 'latch' } ],
+    gates: [ { id: 'g1', x: 945, y: 500, w: 26, h: 160, by: ['b'] } ],
+    hazards: [ { x: 1010, y: 638, w: 100, h: 22, type: 'spike' } ],
+    door: { x: 1160, y: 550, w: 96, h: 110 }
+  },
+  {
+    id: 'coop-03', num: '03', name: '你踩我过桥', en: 'BRIDGE FOR TWO', theme: 'xmas', accent: '#7fe3d2', tag: '升降桥',
+    desc: '踩住压力板，坑里的升降桥会升到和地面一样平；先送队友过去，再让他按下记住开关，桥就一直架着。',
+    howto: [
+      '踩住橙色压力板，坑里的升降桥就会慢慢升起来，等它和地面齐平再走',
+      '桥那头有「踩一下」开关，踩过之后桥会一直保持升起',
+      '坑底有尖刺，掉下去会回到起点，不算失败',
+      '两只奶蛙都站进出口门，才算过关'
+    ],
+    spawn: { p1: { x: 120, y: 660 }, p2: { x: 300, y: 660 } },
+    solids: [
+      { x: 0, y: 660, w: 520, h: 60 },
+      { x: 820, y: 660, w: 460, h: 60 },
+      { id: 'bridge', x: 520, y: 780, w: 300, h: 26, lift: { fromY: 780, toY: 660, by: ['a', 'b'], speed: 170 } }
+    ],
+    plates: [
+      { id: 'a', x: 420, y: 660, w: 92, mode: 'hold' },
+      { id: 'b', x: 870, y: 660, w: 92, mode: 'latch' }
+    ],
+    gates: [ { id: 'g1', x: 1030, y: 500, w: 26, h: 160, by: ['b'] } ],
+    hazards: [ { x: 524, y: 690, w: 292, h: 26, type: 'spike' } ],
+    door: { x: 1140, y: 550, w: 96, h: 110 }
+  },
+  {
+    id: 'coop-04', num: '04', name: '肚肚接力', en: 'RELAY OF FROGS', theme: 'rooftop', accent: '#ff9a58', tag: '综合',
+    desc: '升降桥、踩头弹跳、两个记住开关、尖刺一起上——把前面学的全用一遍。',
+    howto: [
+      '一只踩住压力板把桥升起来，送队友过坑；队友在右边按下第一个记住开关，桥就一直架着',
+      '右边高台下面站一只当弹板，另一只从它头上弹上去，踩第二个记住开关开闸门',
+      '闸门后面的尖刺要跳过去，进门就过关',
+      '两只奶蛙都站进出口门，才算过关'
+    ],
+    spawn: { p1: { x: 120, y: 660 }, p2: { x: 300, y: 660 } },
+    solids: [
+      { x: 0, y: 660, w: 420, h: 60 },
+      { x: 700, y: 660, w: 580, h: 60 },
+      { id: 'bridge', x: 420, y: 780, w: 280, h: 26, lift: { fromY: 780, toY: 660, by: ['a', 'b1'], speed: 180 } },
+      { x: 800, y: 440, w: 280, h: 34 }
+    ],
+    plates: [
+      { id: 'a', x: 300, y: 660, w: 92, mode: 'hold' },
+      { id: 'b1', x: 720, y: 660, w: 92, mode: 'latch' },
+      { id: 'c', x: 880, y: 440, w: 92, mode: 'latch' }
+    ],
+    gates: [ { id: 'g1', x: 1090, y: 500, w: 26, h: 160, by: ['c'] } ],
+    hazards: [ { x: 424, y: 690, w: 272, h: 26, type: 'spike' }, { x: 1124, y: 638, w: 70, h: 22, type: 'spike' } ],
+    door: { x: 1198, y: 550, w: 82, h: 110 }
+  }
+];
+const coop = { idx: 0, level: null, players: [], time: 0, mistakes: 0, t: 0, cleared: false };
+const coopKeys = { p1: { left: false, right: false }, p2: { left: false, right: false } };
+let coopRaf = null, coopLastTs = 0;
+
+function fmtCoopTime(t){ return Math.max(0, t || 0).toFixed(1) + 's'; }
+function coopProgress(){
+  try{
+    const raw = JSON.parse(localStorage.getItem(COOP_KEY) || '{}');
+    if(raw && typeof raw === 'object' && raw.cleared && typeof raw.cleared === 'object') return raw;
+  }catch(e){}
+  return { cleared: {} };
+}
+function coopRecordClear(id, time, mistakes){
+  const pr = coopProgress();
+  const prev = pr.cleared[id];
+  if(!prev || time < prev.bestTime) pr.cleared[id] = { bestTime: +(time.toFixed(2)), bestMistakes: mistakes || 0 };
+  try{ localStorage.setItem(COOP_KEY, JSON.stringify(pr)); }catch(e){}
+}
+function coopHideOverlays(){
+  ['coopIntroOverlay', 'coopPauseOverlay', 'coopClearOverlay'].forEach(id => hideEl($(id)));
+}
+function coopDeepLevel(idx){
+  const lv = JSON.parse(JSON.stringify(COOP_LEVELS[clamp(idx, 0, COOP_LEVELS.length - 1)]));
+  for(const p of lv.plates){ p.pressed = false; p.latched = false; p.active = false; }
+  for(const g of lv.gates){ g.open = false; g.openAmt = 0; }
+  for(const s of lv.solids){ if(s.lift) s.y = s.lift.fromY; }
+  return lv;
+}
+function coopMakePlayer(x, y, tag, facing){
+  return { tag, x, y, w: 42, h: 78, vx: 0, vy: 0, onGround: false, groundRef: null, facing, coyote: 0, jumpBuf: 0, bellyReq: false,
+    belly: 1, maxBelly: 3, bellyT: 0, invuln: 0, anim: 0, spawnX: x, spawnY: y, squashT: 0, bounceT: 0, inDoor: false };
+}
+function openCoopModal(){
+  renderCoopModal();
+  showEl($('coopModal'));
+  setTimeout(() => { const b = $('coopModal').querySelector('.modal-close'); if(b) b.focus({ preventScroll: true }); }, 70);
+}
+function renderCoopModal(){
+  const grid = $('coopGrid'); if(!grid) return;
+  const pr = coopProgress();
+  grid.innerHTML = COOP_LEVELS.map((lv, i) => {
+    const rec = pr.cleared[lv.id];
+    return '<button class="coop-card' + (rec ? ' is-clear' : '') + '" type="button" data-coop-level="' + i + '" style="--sw:' + lv.accent + '">' +
+      '<span class="coop-card-top"><span class="coop-card-num">合作 ' + lv.num + '</span>' +
+      (rec ? '<span class="coop-card-done">已通关 · 最快 ' + fmtCoopTime(rec.bestTime) + '</span>' : '<span class="coop-card-tag">' + lv.tag + '</span>') + '</span>' +
+      '<b class="coop-card-name">' + lv.name + '</b><span class="coop-card-en">' + lv.en + '</span>' +
+      '<span class="coop-card-desc">' + lv.desc + '</span>' +
+      '<span class="coop-card-foot"><span class="coop-card-swatch"></span>' + (rec ? '再玩一次 →' : '进去看看 →') + '</span></button>';
+  }).join('');
+}
+function updateCoopHud(){
+  const lv = coop.level; if(!lv) return;
+  setText('coopStageNum', lv.num || pad2(coop.idx + 1));
+  setText('coopStageTotal', pad2(COOP_LEVELS.length));
+  setText('coopStageName', lv.name);
+  setText('coopMistakes', String(coop.mistakes));
+  setText('coopTimer', fmtCoopTime(coop.time));
+  for(let i = 0; i < 2; i++){
+    const el = $(i === 0 ? 'coopBelly1' : 'coopBelly2'), p = coop.players[i];
+    if(!el || !p) continue;
+    let html = '';
+    for(let b = 0; b < p.maxBelly; b++) html += '<span class="pip' + (b < p.belly ? ' on' : '') + '"></span>';
+    if(el.dataset.v !== html){ el.innerHTML = html; el.dataset.v = html; }
+  }
+}
+function populateCoopIntro(lv){
+  setText('coopIntroKicker', 'CO-OP ' + lv.num + ' / ' + pad2(COOP_LEVELS.length));
+  setText('coopIntroTitle', lv.name);
+  setText('coopIntroDesc', lv.desc);
+  const box = $('coopIntroHowto');
+  if(box) box.innerHTML = (lv.howto || []).map(t => '<span>' + t + '</span>').join('');
+}
+function coopEnter(idx, skipIntro){
+  idx = clamp(parseInt(idx, 10) || 0, 0, COOP_LEVELS.length - 1);
+  closeModals(); stopLoop(); resetInput();
+  coopStopLoop(); coopResetKeys();
+  hideStageOverlays(); coopHideOverlays();
+  const lv = coopDeepLevel(idx);
+  state.mode = skipIntro ? 'coop' : 'coopIntro';
+  state.level = null; state.player = null; state.story = null;
+  state.time = 0; state.shake = 0; state.flash = 0;
+  state.particles = []; state.floats = []; state.bullets = []; state.waves = []; state.markers = [];
+  coop.idx = idx; coop.level = lv; coop.time = 0; coop.mistakes = 0; coop.t = 0; coop.cleared = false;
+  coop.players = [
+    coopMakePlayer(lv.spawn.p1.x, lv.spawn.p1.y, 'P1', 1),
+    coopMakePlayer(lv.spawn.p2.x, lv.spawn.p2.y, 'P2', -1)
+  ];
+  setScreen('game');
+  const gs = $('gameScreen'); if(gs) gs.classList.add('coop');
+  updateCoopHud();
+  setupCanvas();
+  populateCoopIntro(lv);
+  coopRender();
+  if(skipIntro){
+    coopLastTs = 0; blurActive(); coopStartLoop();
+  } else {
+    showEl($('coopIntroOverlay'));
+    setTimeout(() => { if(state.mode === 'coopIntro'){ const b = $('coopStartBtn'); if(b) b.focus({ preventScroll: true }); } }, 80);
+  }
+}
+function coopBegin(){
+  if(state.mode !== 'coopIntro') return;
+  coopHideOverlays(); blurActive();
+  state.mode = 'coop'; coopLastTs = 0; coopStartLoop();
+}
+function coopPause(){
+  if(state.mode !== 'coop') return;
+  state.mode = 'coopPause';
+  coopStopLoop(); coopResetKeys();
+  for(const p of coop.players){ p.vx = 0; }
+  showEl($('coopPauseOverlay'));
+  coopRender();
+  setTimeout(() => { if(state.mode === 'coopPause'){ const b = $('coopResumeBtn'); if(b) b.focus({ preventScroll: true }); } }, 70);
+}
+function coopResume(){
+  if(state.mode !== 'coopPause') return;
+  coopHideOverlays(); blurActive();
+  state.mode = 'coop'; coopLastTs = 0; coopStartLoop();
+}
+function coopExitToTitle(){
+  coopStopLoop(); coopResetKeys(); coopHideOverlays(); hideStageOverlays();
+  const gs = $('gameScreen'); if(gs) gs.classList.remove('coop');
+  state.level = null; state.player = null; state.mode = 'title';
+  coop.level = null; coop.players = [];
+  state.particles = []; state.floats = []; state.waves = []; state.shake = 0; state.flash = 0;
+  showTitle();
+}
+function coopNext(){
+  if(state.mode !== 'coopClear') return;
+  if(coop.idx < COOP_LEVELS.length - 1) coopEnter(coop.idx + 1, true);
+  else { coopExitToTitle(); openCoopModal(); }
+}
+function coopStartLoop(){ coopStopLoop(); coopLastTs = 0; coopRaf = requestAnimationFrame(coopTick); }
+function coopStopLoop(){ if(coopRaf !== null){ cancelAnimationFrame(coopRaf); coopRaf = null; } }
+function coopResetKeys(){
+  coopKeys.p1.left = false; coopKeys.p1.right = false; coopKeys.p2.left = false; coopKeys.p2.right = false;
+  for(const p of coop.players){ if(p){ p.jumpBuf = 0; p.bellyReq = false; } }
+}
+function coopTick(ts){
+  if(state.mode !== 'coop'){ coopRaf = null; return; }
+  if(!coopLastTs) coopLastTs = ts;
+  let dt = (ts - coopLastTs) / 1000; coopLastTs = ts;
+  dt = Math.min(dt, .034);
+  coopStep(dt);
+  if(state.mode === 'coop'){ coopRender(); coopRaf = requestAnimationFrame(coopTick); }
+  else coopRaf = null;
+}
+function coopSolids(lv){
+  const out = [];
+  for(const s of lv.solids) out.push(s);
+  for(const g of lv.gates){ if(!g.open) out.push(g); }
+  return out;
+}
+function coopPhysics(p, o, lv, dt){
+  const k = coopKeys[p.tag === 'P1' ? 'p1' : 'p2'];
+  const ax = (k.right ? 1 : 0) - (k.left ? 1 : 0);
+  if(ax !== 0){
+    p.vx += ax * (p.onGround ? COOP_ACC : COOP_AIR_ACC) * dt;
+    if(Math.abs(p.vx) > COOP_SPEED) p.vx = Math.sign(p.vx) * COOP_SPEED;
+    p.facing = ax;
+  } else {
+    const fr = (p.onGround ? COOP_FRIC : COOP_FRIC * .4) * dt;
+    if(Math.abs(p.vx) <= fr) p.vx = 0; else p.vx -= Math.sign(p.vx) * fr;
+  }
+  if(p.invuln > 0) p.invuln = Math.max(0, p.invuln - dt);
+  if(p.squashT > 0) p.squashT = Math.max(0, p.squashT - dt);
+  if(p.bounceT > 0) p.bounceT = Math.max(0, p.bounceT - dt);
+  // 肚肚回气：没满时每 2.4 秒回 1 格
+  if(p.belly < p.maxBelly){
+    p.bellyT += dt;
+    if(p.bellyT >= 2.4){ p.bellyT = 0; p.belly++; addFloat(p.x, p.y - p.h - 20, '肚肚 +1', '#ffe27a', 15); }
+  } else p.bellyT = 0;
+  // 土狼时间 + 跳跃缓冲
+  p.coyote = p.onGround ? .1 : Math.max(0, p.coyote - dt);
+  if(p.jumpBuf > 0){
+    p.jumpBuf = Math.max(0, p.jumpBuf - dt);
+    if(p.coyote > 0){
+      if(p.bellyReq && p.belly > 0){
+        p.belly--; p.vy = -COOP_BELLY_V;
+        burst(p.x, p.y - 12, 10, ['#ffe27a', '#fff2d0', '#ff9a58'], { speed: 200, life: .42 });
+        addFloat(p.x, p.y - p.h - 18, '肚跳！', '#ffe27a', 17);
+      } else {
+        p.vy = -COOP_JUMP_V;
+      }
+      p.jumpBuf = 0; p.bellyReq = false; p.coyote = 0; p.onGround = false; p.groundRef = null;
+    }
+  }
+  p.vy += COOP_GRAVITY * dt; if(p.vy > 1500) p.vy = 1500;
+  const solids = coopSolids(lv);
+  // 水平移动 + 侧向碰撞
+  p.x += p.vx * dt;
+  p.x = clamp(p.x, p.w / 2 + 2, VIEW_W - p.w / 2 - 2);
+  for(const s of solids){
+    if(p.x + p.w / 2 <= s.x || p.x - p.w / 2 >= s.x + s.w) continue;
+    if(p.y <= s.y + 2 || p.y - p.h >= s.y + s.h - 2) continue;
+    const half = p.w / 2;
+    if((p.x + half) - s.x < (s.x + s.w) - (p.x - half)) p.x = s.x - half; else p.x = s.x + s.w + half;
+    p.vx = 0;
+  }
+  // 垂直移动 + 落地 / 顶头
+  const prevBottom = p.y;
+  p.y += p.vy * dt;
+  p.onGround = false; p.groundRef = null;
+  let landed = false;
+  for(const s of solids){
+    if(p.x + p.w / 2 - 3 <= s.x || p.x - p.w / 2 + 3 >= s.x + s.w) continue;
+    const prevTop = prevBottom - p.h, newTop = p.y - p.h;
+    if(p.vy >= 0 && prevBottom <= s.y + 6 && p.y >= s.y){
+      p.y = s.y; p.vy = 0; p.onGround = true; p.groundRef = s; landed = true;
+    } else if(p.vy < 0 && newTop < s.y + s.h && prevTop >= s.y + s.h - 4){
+      p.y = s.y + s.h + p.h; p.vy = 0;
+    }
+  }
+  // 踩头弹跳：从上方落到队友脑袋上，被高高弹起
+  if(!landed && p.vy >= 0 && o){
+    const oTop = o.y - o.h;
+    if(Math.abs(p.x - o.x) < (p.w + o.w) / 2 - 10 && prevBottom <= oTop + 10 && p.y >= oTop){
+      p.y = oTop; p.vy = -COOP_BOUNCE_V; p.bounceT = .25; p.groundRef = null;
+      o.squashT = .25;
+      addFloat(o.x, oTop - 24, '弹！', '#7fe3d2', 22);
+      burst(o.x, oTop, 9, ['#7fe3d2', '#fff2d0', '#ffe27a'], { speed: 230, life: .42, up: 70 });
+      state.shake = Math.max(state.shake, 3.5);
+    }
+  }
+  if(p.onGround && Math.abs(p.vx) > 20) p.anim += dt * Math.abs(p.vx) / 60;
+}
+function coopStep(dt){
+  const lv = coop.level; if(!lv) return;
+  coop.t += dt; coop.time += dt;
+  if(state.shake > 0) state.shake = Math.max(0, state.shake - dt * 30);
+  const p1 = coop.players[0], p2 = coop.players[1];
+  coopPhysics(p1, p2, lv, dt);
+  coopPhysics(p2, p1, lv, dt);
+  // 压力板
+  for(const pl of lv.plates){
+    let pressed = false;
+    for(const p of coop.players){
+      if(p.onGround && Math.abs(p.y - pl.y) < 6 && p.x > pl.x - 8 && p.x < pl.x + pl.w + 8){ pressed = true; break; }
+    }
+    if(pressed && !pl.pressed && pl.mode === 'latch' && !pl.latched){
+      pl.latched = true;
+      addFloat(pl.x + pl.w / 2, pl.y - 54, '咔！记住啦', '#7fe3d2', 18);
+      burst(pl.x + pl.w / 2, pl.y - 8, 12, ['#7fe3d2', '#fff2d0', '#ffe27a'], { speed: 230, life: .5 });
+      state.shake = Math.max(state.shake, 5);
+    }
+    pl.pressed = pressed;
+    pl.active = pl.mode === 'latch' ? pl.latched : pressed;
+  }
+  // 闸门
+  for(const g of lv.gates){
+    const open = (g.by || []).some(id => { const pl = lv.plates.find(q => q.id === id); return pl && pl.active; });
+    g.open = open;
+    g.openAmt += ((open ? 1 : 0) - g.openAmt) * Math.min(1, dt * 11);
+    if(!open){
+      for(const p of coop.players){
+        if(p.x + p.w / 2 > g.x && p.x - p.w / 2 < g.x + g.w && p.y > g.y + 4 && p.y - p.h < g.y + g.h){
+          p.x = (p.x < g.x + g.w / 2) ? (g.x - p.w / 2 - 1) : (g.x + g.w + p.w / 2 + 1); p.vx = 0;
+        }
+      }
+    }
+  }
+  // 升降桥 / 升降台
+  for(const s of lv.solids){
+    if(!s.lift) continue;
+    const active = (s.lift.by || []).some(id => { const pl = lv.plates.find(q => q.id === id); return pl && pl.active; });
+    const target = active ? s.lift.toY : s.lift.fromY;
+    const oldY = s.y;
+    if(s.y !== target){
+      const sp = (s.lift.speed || 170) * dt;
+      if(Math.abs(target - s.y) <= sp) s.y = target; else s.y += Math.sign(target - s.y) * sp;
+    }
+    const dy = s.y - oldY;
+    if(dy !== 0){
+      for(const p of coop.players){ if(p.onGround && p.groundRef === s) p.y += dy; }
+    }
+  }
+  // 尖刺 / 掉坑
+  for(const p of coop.players){
+    for(const h of lv.hazards){
+      if(p.x + p.w / 2 - 6 > h.x && p.x - p.w / 2 + 6 < h.x + h.w && p.y > h.y + 4 && p.y - p.h < h.y + h.h){
+        coopHurt(p, 'spike'); break;
+      }
+    }
+    if(p.y > 830) coopHurt(p, 'fall');
+  }
+  // 双人出口：两只都站进去才算过关
+  const door = lv.door;
+  let allIn = true;
+  for(const p of coop.players){
+    const inZone = p.onGround && Math.abs(p.y - (door.y + door.h)) < 8 && p.x > door.x - 2 && p.x < door.x + door.w + 2;
+    p.inDoor = inZone;
+    if(!inZone) allIn = false;
+  }
+  updateFx(dt);
+  updateCoopHud();
+  if(allIn && !coop.cleared) coopFinish();
+}
+function coopHurt(p, kind){
+  if(p.invuln > 0) return;
+  p.x = p.spawnX; p.y = p.spawnY; p.vx = 0; p.vy = 0; p.onGround = false; p.groundRef = null;
+  p.invuln = 1.3; p.jumpBuf = 0; p.bellyReq = false; p.squashT = 0; p.bounceT = 0;
+  coop.mistakes++;
+  state.flash = .6; state.shake = Math.max(state.shake, 8);
+  addFloat(p.x, p.y - p.h - 16, kind === 'fall' ? '掉坑啦！回起点' : '哎哟！回起点', '#ff8a6a', 18);
+  burst(p.x, p.y - 40, 12, ['#ff8a6a', '#ffe27a', '#fff2d0'], { speed: 240, life: .5 });
+}
+function coopFinish(){
+  if(state.mode !== 'coop') return;
+  coop.cleared = true;
+  const lv = coop.level;
+  coopRecordClear(lv.id, coop.time, coop.mistakes);
+  state.mode = 'coopClear';
+  coopStopLoop(); coopResetKeys();
+  for(const p of coop.players){ p.vx = 0; p.vy = 0; }
+  burst(lv.door.x + lv.door.w / 2, lv.door.y + 30, 26, ['#ffe27a', '#7fe3d2', '#ff9a58', '#fff2d0'], { speed: 340, life: .9, up: 160 });
+  const last = coop.idx >= COOP_LEVELS.length - 1;
+  setText('coopClearKicker', last ? 'ALL CLEAR / 四关全通' : 'CO-OP CLEAR / 合作通关');
+  setText('coopClearTitle', last ? '四关全通，双蛙合拍。' : '这一关，俩蛙都过了。');
+  setText('coopClearSub', coop.mistakes === 0 ? '零失误配合，默契得像照镜子。' : '配合得不错，标准答案机又卡壳了一次。');
+  setText('coopClearTime', fmtCoopTime(coop.time));
+  setText('coopClearMistakes', String(coop.mistakes));
+  setText('coopClearNum', lv.num + ' / ' + pad2(COOP_LEVELS.length));
+  const nextBtn = $('coopNextBtn'); if(nextBtn) nextBtn.classList.toggle('hidden', last);
+  coopHideOverlays();
+  showEl($('coopClearOverlay'));
+  coopRender();
+  setTimeout(() => { if(state.mode === 'coopClear'){ const b = last ? $('coopReplayBtn') : $('coopNextBtn'); if(b) b.focus({ preventScroll: true }); } }, 80);
+}
+function coopKeyTarget(code){
+  if(code === 'KeyA') return { k: coopKeys.p1, prop: 'left' };
+  if(code === 'KeyD') return { k: coopKeys.p1, prop: 'right' };
+  if(code === 'KeyW' || code === 'Space') return { k: coopKeys.p1, prop: 'jump' };
+  if(code === 'KeyS' || code === 'ShiftLeft') return { k: coopKeys.p1, prop: 'belly' };
+  if(code === 'ArrowLeft') return { k: coopKeys.p2, prop: 'left' };
+  if(code === 'ArrowRight') return { k: coopKeys.p2, prop: 'right' };
+  if(code === 'ArrowUp') return { k: coopKeys.p2, prop: 'jump' };
+  if(code === 'ArrowDown' || code === 'ShiftRight') return { k: coopKeys.p2, prop: 'belly' };
+  return null;
+}
+function coopOnKeyDown(e){
+  const code = e.code;
+  if(state.mode === 'coopPause'){
+    if(code === 'Escape' || code === 'KeyP'){ e.preventDefault(); coopResume(); }
+    else if(code === 'KeyR'){ e.preventDefault(); coopEnter(coop.idx, true); }
+    return;
+  }
+  if(state.mode === 'coopIntro'){
+    if(code === 'Enter' || code === 'Space'){ e.preventDefault(); coopBegin(); }
+    else if(code === 'Escape'){ e.preventDefault(); coopExitToTitle(); }
+    return;
+  }
+  if(state.mode === 'coopClear'){
+    if(code === 'Enter'){ e.preventDefault(); coopNext(); }
+    return;
+  }
+  if(state.mode !== 'coop') return;
+  if(code === 'Escape' || code === 'KeyP'){ e.preventDefault(); coopPause(); return; }
+  if(code === 'KeyR'){ e.preventDefault(); coopEnter(coop.idx, true); return; }
+  const t = coopKeyTarget(code);
+  if(!t) return;
+  e.preventDefault();
+  if(e.repeat) return;
+  const p = coop.players[t.k === coopKeys.p1 ? 0 : 1];
+  if(t.prop === 'jump'){
+    if(p){ p.jumpBuf = .13; p.bellyReq = false; }
+  } else if(t.prop === 'belly'){
+    if(p){ p.jumpBuf = .13; p.bellyReq = true; }
+  } else {
+    t.k[t.prop] = true;
+  }
+}
+function coopOnKeyUp(e){
+  if(state.mode !== 'coop' && state.mode !== 'coopPause') return;
+  const t = coopKeyTarget(e.code);
+  if(!t) return;
+  if(t.prop === 'jump'){
+    const p = coop.players[t.k === coopKeys.p1 ? 0 : 1];
+    if(p && p.vy < -420) p.vy = -420;
+    return;
+  }
+  if(t.prop === 'belly') return;
+  t.k[t.prop] = false;
+}
+/* ----- 双人合作渲染 ----- */
+function drawCoopSpikes(g, h, t){
+  g.save();
+  g.globalAlpha = .16 + .08 * Math.sin(t * 4 + h.x * .01);
+  g.fillStyle = '#ff8a6a'; g.fillRect(h.x, h.y, h.w, h.h);
+  g.globalAlpha = 1;
+  const baseH = 8;
+  g.fillStyle = '#0e2338'; g.fillRect(h.x - 2, h.y + h.h - baseH, h.w + 4, baseH + 2);
+  const step = 22, n = Math.max(1, Math.round(h.w / step)), tw = h.w / n;
+  for(let i = 0; i < n; i++){
+    const sx = h.x + i * tw;
+    g.beginPath(); g.moveTo(sx + 1, h.y + h.h - baseH + 1); g.lineTo(sx + tw / 2, h.y); g.lineTo(sx + tw - 1, h.y + h.h - baseH + 1); g.closePath();
+    const gr = g.createLinearGradient(0, h.y, 0, h.y + h.h);
+    gr.addColorStop(0, '#fff2d0'); gr.addColorStop(.45, '#e8eef2'); gr.addColorStop(1, '#9fb4c3');
+    g.fillStyle = gr; g.fill(); g.strokeStyle = '#0e2338'; g.lineWidth = 2.4; g.lineJoin = 'round'; g.stroke();
+  }
+  g.restore();
+}
+function drawCoopPlate(g, pl, t){
+  const active = pl.active, latched = pl.latched, isLatch = pl.mode === 'latch';
+  const h = active ? 7 : 13, top = pl.y - h;
+  g.save();
+  fillRR(g, pl.x - 5, pl.y - 4, pl.w + 10, 8, 4, '#0e2338', '#0e2338', 2);
+  if(active){
+    g.fillStyle = 'rgba(127,227,210,.22)';
+    g.beginPath(); g.ellipse(pl.x + pl.w / 2, pl.y - 4, pl.w * .62, 20, 0, 0, TAU); g.fill();
+  }
+  const col = active ? '#7fe3d2' : (isLatch ? '#ff8a6a' : '#ffb24a');
+  fillRR(g, pl.x, top, pl.w, h + 4, 5, col, '#0e2338', 3);
+  g.fillStyle = 'rgba(255,255,255,.4)'; g.fillRect(pl.x + 7, top + 3, pl.w - 14, 3);
+  const bob = active ? 0 : Math.sin(t * 4 + pl.x * .02) * 3;
+  setFont(g, 13, 'body', 900); g.textAlign = 'center'; g.lineJoin = 'round';
+  const label = active ? (isLatch ? '✓ 已记住' : '踩住了！') : (isLatch ? '踩一下' : '踩住别动');
+  g.strokeStyle = '#0e2338'; g.lineWidth = 4.5; g.strokeText(label, pl.x + pl.w / 2, pl.y - 36 + bob);
+  g.fillStyle = active ? '#7fe3d2' : (isLatch ? '#ffb9a4' : '#ffe27a'); g.fillText(label, pl.x + pl.w / 2, pl.y - 36 + bob);
+  if(!active){
+    g.fillStyle = '#fff2d0'; g.strokeStyle = '#0e2338'; g.lineWidth = 3; g.lineJoin = 'round';
+    const ax = pl.x + pl.w / 2, ay = pl.y - 24 + bob + 2;
+    g.beginPath(); g.moveTo(ax - 7, ay - 5); g.lineTo(ax, ay + 3); g.lineTo(ax + 7, ay - 5); g.closePath(); g.fill(); g.stroke();
+  }
+  g.restore();
+}
+function drawCoopGate(g, gt, t){
+  const x = gt.x, y = gt.y, w = gt.w, h = gt.h;
+  const amt = clamp(gt.openAmt || 0, 0, 1);
+  g.save();
+  fillRR(g, x - 6, y - 8, w + 12, 10, 4, '#0e2338', '#0e2338', 2);
+  fillRR(g, x - 6, y + h - 4, w + 12, 10, 4, '#0e2338', '#0e2338', 2);
+  const closeH = Math.max(0, h * (1 - amt));
+  if(closeH > 6){
+    g.save(); rr(g, x, y, w, closeH, 5); g.clip();
+    g.fillStyle = '#ff5b4e'; g.fillRect(x, y, w, closeH);
+    g.fillStyle = 'rgba(255,226,122,.92)';
+    for(let k = -w - 44 + ((closeH % 44) + 44) % 44; k < closeH; k += 44){
+      g.beginPath(); g.moveTo(x, y + k); g.lineTo(x + w, y + k - w); g.lineTo(x + w, y + k - w + 14); g.lineTo(x, y + k + 14); g.closePath(); g.fill();
+    }
+    g.restore();
+    rr(g, x, y, w, closeH, 5); g.strokeStyle = '#0e2338'; g.lineWidth = 3.5; g.stroke();
+    if(closeH > 44){
+      const cy = y + closeH - 22;
+      fillRR(g, x + w / 2 - 9, cy - 8, 18, 16, 4, '#0e2338', '#0e2338', 2);
+      g.strokeStyle = '#ffb24a'; g.lineWidth = 3; g.beginPath(); g.arc(x + w / 2, cy - 9, 6, Math.PI, 0); g.stroke();
+    }
+  } else {
+    g.save(); g.globalAlpha = .42 + Math.sin(t * 5) * .12;
+    rr(g, x, y, w, h, 6); g.strokeStyle = '#7fe3d2'; g.lineWidth = 3; g.setLineDash([8, 8]); g.stroke(); g.setLineDash([]);
+    g.restore();
+    setFont(g, 12, 'body', 900); g.textAlign = 'center'; g.lineJoin = 'round';
+    g.strokeStyle = '#0e2338'; g.lineWidth = 4; g.strokeText('通行', x + w / 2, y - 16);
+    g.fillStyle = '#7fe3d2'; g.fillText('通行', x + w / 2, y - 16);
+  }
+  g.restore();
+}
+function drawCoopLift(g, s, t){
+  const x = s.x, y = s.y, w = s.w, h = s.h;
+  g.save();
+  g.strokeStyle = 'rgba(255,226,122,.35)'; g.lineWidth = 3; g.setLineDash([8, 10]);
+  g.beginPath(); g.moveTo(x + w / 2, s.lift.fromY + 4); g.lineTo(x + w / 2, s.lift.toY - 6); g.stroke(); g.setLineDash([]);
+  if(y > VIEW_H + 40){ g.restore(); return; }
+  g.fillStyle = 'rgba(4,13,23,.3)'; g.fillRect(x + 5, y + 7, w, 10);
+  fillRR(g, x, y, w, h, 7, '#ffd65a', '#0e2338', 3.5);
+  g.fillStyle = '#ffb24a'; g.fillRect(x + 3, y + 3, w - 6, 6);
+  g.fillStyle = 'rgba(255,255,255,.4)'; g.fillRect(x + 6, y + 4, w - 12, 3);
+  g.fillStyle = 'rgba(14,35,56,.6)';
+  for(let rx = x + 14; rx < x + w - 8; rx += 28){ g.beginPath(); g.arc(rx, y + h - 7, 2.4, 0, TAU); g.fill(); }
+  fillRR(g, x + w / 2 - 22, y - 24, 44, 20, 6, '#0e2338', '#0e2338', 2);
+  setFont(g, 11, 'body', 900); g.fillStyle = '#ffe27a'; g.textAlign = 'center'; g.fillText('升降桥', x + w / 2, y - 10);
+  g.restore();
+}
+function drawCoopDoor(g, door, t){
+  const x = door.x, y = door.y, w = door.w, h = door.h;
+  const inside = coop.players.map(p => !!(p && p.inDoor));
+  const both = inside[0] && inside[1];
+  g.save();
+  g.fillStyle = 'rgba(4,13,23,.3)'; g.fillRect(x + 6, y + 6, w, h);
+  fillRR(g, x, y, w, h, 10, both ? '#f7c948' : '#9fb4c3', '#0e2338', 4);
+  fillRR(g, x + 9, y + 14, w - 18, h - 22, 6, both ? '#fff0bf' : '#e4edf2', '#0e2338', 2.5);
+  if(both){
+    const glow = g.createRadialGradient(x + w / 2, y + h / 2, 4, x + w / 2, y + h / 2, w * .9);
+    glow.addColorStop(0, 'rgba(255,255,255,.95)'); glow.addColorStop(1, 'rgba(255,221,110,0)');
+    g.fillStyle = glow; g.fillRect(x + 4, y + 8, w - 8, h - 16);
+  }
+  g.strokeStyle = '#0e2338'; g.lineWidth = 4; g.beginPath(); g.arc(x + w / 2, y + 46, w * .26, Math.PI, 0); g.stroke();
+  for(let i = 0; i < 2; i++){
+    const cx = x + w / 2 + (i === 0 ? -16 : 16), cy = y + 32;
+    const on = inside[i];
+    g.fillStyle = on ? (i === 0 ? '#f7c948' : '#7fe3d2') : '#5b6c77';
+    g.beginPath(); g.arc(cx, cy, 9, 0, TAU); g.fill();
+    g.strokeStyle = '#0e2338'; g.lineWidth = 2.6; g.stroke();
+    setFont(g, 10, 'body', 900); g.fillStyle = on ? '#0e2338' : '#eef6fa'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(i === 0 ? 'P1' : 'P2', cx, cy + 1); g.textBaseline = 'alphabetic';
+  }
+  const sw = w + 68, sx0 = Math.min(x - 34, VIEW_W - sw - 6);
+  fillRR(g, sx0, y - 36, sw, 26, 6, '#0e2338', '#0e2338', 2);
+  setFont(g, 13, 'body', 900); g.fillStyle = both ? '#ffe27a' : '#fff2d0'; g.textAlign = 'center';
+  g.fillText(both ? '两只都到啦 · 过关！' : '双人出口 · 两只都进来', sx0 + sw / 2, y - 18);
+  if(both){
+    for(let i = 0; i < 4; i++){
+      const a = t * 1.8 + i * 1.57, sx = x + w / 2 + Math.cos(a) * (w * .4), sy = y + h / 2 + Math.sin(a) * (h * .3);
+      g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(sx - 5, sy); g.lineTo(sx + 5, sy); g.moveTo(sx, sy - 5); g.lineTo(sx, sy + 5); g.stroke();
+    }
+  }
+  g.restore();
+}
+function drawCoopPlayer(g, p, idx, t){
+  if(!p) return;
+  const isP2 = idx === 1;
+  const tagCol = isP2 ? '#7fe3d2' : '#f7c948';
+  const blink = p.invuln > 0 && Math.floor(p.invuln * 16) % 2 === 0;
+  g.save();
+  g.globalAlpha = blink ? .42 : 1;
+  let groundY = null;
+  for(const s of coopSolids(coop.level)){
+    if(p.x > s.x - 4 && p.x < s.x + s.w + 4 && s.y >= p.y - 6 && s.y - p.y < 180){ groundY = s.y; break; }
+  }
+  if(groundY !== null){
+    const d = clamp(1 - (groundY - p.y) / 180, .35, 1);
+    g.fillStyle = 'rgba(4,13,23,' + (.24 * d) + ')'; g.beginPath(); g.ellipse(p.x, groundY + 5, 28 * d + 8, 7 * d + 2, 0, 0, TAU); g.fill();
+  }
+  if(p.belly > 0){
+    const cx = p.x + p.facing * 2, cy = p.y - 48;
+    const glow = g.createRadialGradient(cx, cy, 6, cx, cy, 34 + p.belly * 4);
+    glow.addColorStop(0, isP2 ? 'rgba(127,227,210,.22)' : 'rgba(255,221,110,.2)');
+    glow.addColorStop(1, isP2 ? 'rgba(127,227,210,0)' : 'rgba(255,221,110,0)');
+    g.fillStyle = glow; g.beginPath(); g.arc(cx, cy, 44 + p.belly * 4, 0, TAU); g.fill();
+  }
+  g.save();
+  g.translate(p.x, p.y);
+  let sx = 1, sy = 1;
+  if(p.squashT > 0){ const k = p.squashT / .25; sx = 1 + .22 * k; sy = 1 - .2 * k; }
+  else if(p.bounceT > 0){ const k = p.bounceT / .25; sx = 1 - .14 * k; sy = 1 + .2 * k; }
+  else if(!p.onGround){ sx = .95; sy = 1.06; }
+  else {
+    const bob = Math.abs(p.vx) > 30 ? Math.sin(p.anim * 15) * .016 : Math.sin(t * 2.2 + idx * 1.7) * .008;
+    sx = 1 - bob; sy = 1 + bob;
+  }
+  g.scale(-p.facing * sx, sy);
+  const im = IMG.naiwa;
+  if(im && im.complete && (im.naturalWidth || im.width) > 0){
+    if(isP2){ try{ g.filter = 'hue-rotate(150deg) saturate(1.25)'; }catch(e){} }
+    g.drawImage(im, -31, -114, 62, 114);
+    if(isP2){ try{ g.filter = 'none'; }catch(e){} }
+  } else {
+    drawFallbackNaiwa(g);
+  }
+  g.restore();
+  g.restore();
+  // 头顶 P1 / P2 标签
+  const ty = p.y - p.h - 30 + Math.sin(t * 3 + idx * 2) * 2;
+  g.save();
+  fillRR(g, p.x - 19, ty - 14, 38, 23, 11, tagCol, '#0e2338', 2.8);
+  g.fillStyle = '#0e2338'; g.beginPath(); g.moveTo(p.x - 5, ty + 8); g.lineTo(p.x + 5, ty + 8); g.lineTo(p.x, ty + 15); g.closePath(); g.fill();
+  setFont(g, 13, 'body', 900); g.fillStyle = '#0e2338'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(isP2 ? 'P2' : 'P1', p.x, ty - 2);
+  g.textBaseline = 'alphabetic';
+  g.restore();
+}
+function coopRender(){
+  const lv = coop.level; if(!ctx || !lv) return;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, VIEW_W, VIEW_H);
+  ctx.drawImage(getBackground(lv.theme), 0, 0, VIEW_W, VIEW_H);
+  drawBgFx(ctx, lv.theme, coop.t);
+  ctx.save();
+  if(state.shake > .2){
+    ctx.translate((Math.random() * 2 - 1) * state.shake, (Math.random() * 2 - 1) * state.shake);
+  }
+  for(const s of lv.solids){
+    if(s.lift) drawCoopLift(ctx, s, coop.t);
+    else drawSolid(ctx, s, lv.theme, coop.t);
+  }
+  for(const h of lv.hazards) drawCoopSpikes(ctx, h, coop.t);
+  for(const pl of lv.plates) drawCoopPlate(ctx, pl, coop.t);
+  for(const g of lv.gates) drawCoopGate(ctx, g, coop.t);
+  drawCoopDoor(ctx, lv.door, coop.t);
+  drawCoopPlayer(ctx, coop.players[1], 1, coop.t);
+  drawCoopPlayer(ctx, coop.players[0], 0, coop.t);
+  drawParticles(ctx, state.particles);
+  drawFloats(ctx, state.floats);
+  ctx.restore();
+  if(state.flash > 0){
+    ctx.fillStyle = 'rgba(255,91,77,' + Math.min(.34, state.flash * .72) + ')';
+    ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+  }
+  const vg = ctx.createRadialGradient(VIEW_W / 2, VIEW_H / 2, 260, VIEW_W / 2, VIEW_H / 2, 760);
+  vg.addColorStop(0, 'rgba(4,13,23,0)'); vg.addColorStop(1, 'rgba(4,13,23,.3)');
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+}
+document.addEventListener('keydown', coopOnKeyDown);
+document.addEventListener('keyup', coopOnKeyUp);
+window.addEventListener('blur', () => { if(state.mode === 'coop') coopPause(); });
+document.addEventListener('visibilitychange', () => { if(document.hidden && state.mode === 'coop') coopPause(); });
+window.addEventListener('resize', () => {
+  if(state.mode === 'coop' || state.mode === 'coopPause' || state.mode === 'coopIntro' || state.mode === 'coopClear'){
+    setupCanvas(); coopRender();
+  }
+});
 function loadArt(){
   for(const key in ASSETS){
     const im = new Image();
@@ -12292,6 +13149,50 @@ function init(){
           loggedIn: cloudIsLoggedIn()
         };
       }
+    },
+    /* 本地双人同屏 · 合作关卡 */
+    coop: {
+      levels: COOP_LEVELS,
+      key: COOP_KEY,
+      openModal: openCoopModal,
+      renderModal: renderCoopModal,
+      enter: coopEnter,
+      begin: coopBegin,
+      pause: coopPause,
+      resume: coopResume,
+      next: coopNext,
+      exit: coopExitToTitle,
+      progress: coopProgress,
+      get state(){
+        const lv = coop.level;
+        return {
+          mode: state.mode, idx: coop.idx, id: lv ? lv.id : null, time: coop.time, mistakes: coop.mistakes, cleared: coop.cleared,
+          players: coop.players.map(p => ({ tag: p.tag, x: p.x, y: p.y, vx: p.vx, vy: p.vy, onGround: p.onGround, belly: p.belly, facing: p.facing, inDoor: p.inDoor, invuln: p.invuln })),
+          plates: lv ? lv.plates.map(p => ({ id: p.id, pressed: p.pressed, latched: p.latched, active: p.active })) : [],
+          gates: lv ? lv.gates.map(g => ({ id: g.id, open: g.open, openAmt: g.openAmt })) : [],
+          lifts: lv ? lv.solids.filter(s => s.lift).map(s => ({ id: s.id, y: s.y })) : [],
+          door: lv ? { x: lv.door.x, y: lv.door.y, w: lv.door.w, h: lv.door.h, inside: coop.players.map(p => p.inDoor) } : null
+        };
+      },
+      setPos(i, x, y){ const p = coop.players[i]; if(p){ p.x = x; p.y = y; p.vx = 0; p.vy = 0; p.invuln = 0; } },
+      setVel(i, vx, vy){ const p = coop.players[i]; if(p){ p.vx = vx; p.vy = vy; } },
+      keyState(){ return { p1: { left: coopKeys.p1.left, right: coopKeys.p1.right }, p2: { left: coopKeys.p2.left, right: coopKeys.p2.right } }; },
+      hudText(){
+        return {
+          stage: $('coopStageName') ? $('coopStageName').textContent : '',
+          num: $('coopStageNum') ? $('coopStageNum').textContent : '',
+          timer: $('coopTimer') ? $('coopTimer').textContent : '',
+          mistakes: $('coopMistakes') ? $('coopMistakes').textContent : '',
+          belly1: $('coopBelly1') ? $('coopBelly1').querySelectorAll('.pip.on').length : 0,
+          belly2: $('coopBelly2') ? $('coopBelly2').querySelectorAll('.pip.on').length : 0
+        };
+      },
+      overlay(){
+        const ids = ['coopIntroOverlay', 'coopPauseOverlay', 'coopClearOverlay'];
+        for(const id of ids){ const el = $(id); if(el && !el.classList.contains('hidden')) return id; }
+        return null;
+      },
+      getBg(){ return { w: canvas ? canvas.width : 0, h: canvas ? canvas.height : 0 }; }
     },
     /* 兼容旧测试接口：现在没有局内救奶家人，直接返回空数组 */
     rescueAllBuddies(){ return []; }
