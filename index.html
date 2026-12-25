@@ -1804,8 +1804,8 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
       <div class="how-step">
         <span class="step-no">02</span>
         <h3>鼓</h3>
-        <p>普通起跳不会消耗肚肚。想要跳得更高时再用“肚肚弹跳”：键盘按住 Shift 起跳（或按住鼓肚再起跳），触屏点「肚跳」，消耗 1 格肚肚，跳高约六成。有些平台，只有鼓起来才够得着。</p>
-        <div class="keys"><span class="keycap">Shift + 跳</span><span class="keycap">按住鼓肚 + 跳</span><span class="keycap">触屏 肚跳</span></div>
+        <p>普通起跳不会消耗肚肚。想要跳得更高时再用“肚肚弹跳”：键盘按住 Shift 起跳，触屏点「肚跳」，消耗 1 格肚肚，跳高约六成。按住鼓肚吸气、蓄力或喷奶波的时候起跳，也还是普通跳，不会扣肚肚。有些平台，只有鼓起来才够得着。</p>
+        <div class="keys"><span class="keycap">Shift + 跳</span><span class="keycap">触屏 肚跳</span></div>
       </div>
       <div class="how-step">
         <span class="step-no">03</span>
@@ -3439,7 +3439,7 @@ const LEVELS = [
     ],
     signs: [
       { id: 'move', x: 54, y: 320, w: 264, title: '先走两步', lines: ['A / D 移动 · W / 空格 跳跃', '在空中松开跳跃键，会跳得更矮'], until: 'moved' },
-      { id: 'jump', x: 330, y: 242, w: 304, title: '肚肚弹跳', lines: ['按住 Shift 再起跳（或按住 K 再跳）', '耗 1 格肚肚，跳得更高'], until: 'bellyJumped' },
+      { id: 'jump', x: 330, y: 242, w: 304, title: '肚肚弹跳', lines: ['按住 Shift 再起跳（触屏点「肚跳」）', '耗 1 格肚肚，跳得更高'], until: 'bellyJumped' },
       { id: 'wave', x: 640, y: 268, w: 300, title: '吸一口，再喷出去', lines: ['按住 K 把班味罐吸进肚子', '松开 K 喷出奶波，冲开标准封条'], until: 'waveUsed' }
     ],
     clearTitle: '草稿箱，拜拜。', clearSub: '回收站没能回收你，还赔了一扇门。',
@@ -9063,10 +9063,10 @@ function updatePlayer(dt){
     else p.vx = approach(p.vx, 0, (onIce ? 400 : (p.onGround ? 3200 : 760)) * dt);
   }
 
-  // 起跳 / 肚肚弹跳（肚肚弹跳只在主动要求时触发：Shift+跳 / 按住鼓肚再跳 / 触屏「肚跳」）
+  // 起跳 / 肚肚弹跳（肚肚弹跳只在主动要求时触发：Shift+跳 / 触屏「肚跳」；按住鼓肚吸气或蓄力时起跳仍是普通跳，不扣肚肚）
   if(p.jumpBuf > 0){
     if(p.onGround || p.coyote > 0){
-      const wantBelly = input.bellyJump || input.charge;
+      const wantBelly = input.bellyJump;
       const strong = wantBelly && p.belly >= 1;
       const jumpForce = (p.jumpMul || 1) * (1 + upgradeLevel('jump') * 0.04);
       if(strong){
