@@ -3108,7 +3108,7 @@ async function cloudLogin(rawToken){
     return { ok: false, error: cloud.message };
   }
   if(!/^(gh[pousr]_[A-Za-z0-9_]+|github_pat_[A-Za-z0-9_]+|[0-9a-f]{40})$/i.test(token)){
-    cloud.message = '令牌格式看起来不对，应该是 ghp_… 或 github_pat_… 开头';
+    cloud.message = '令牌格式看起来不对，应该是 ghp_ 开头的经典令牌';
     if(accountModalOpen()) renderAccountModal();
     return { ok: false, error: cloud.message };
   }
@@ -3280,11 +3280,11 @@ function renderAccountModal(){
     }
     html += '<ol class="account-steps">' +
       '<li>点下面「去 GitHub 生成令牌」，页面会自动勾好 <code>gist</code> 权限（别的不需要）。</li>' +
-      '<li>滑到最底点 <code>Generate token</code>，复制生成的令牌（<code>ghp_…</code> 或 <code>github_pat_…</code> 开头）。</li>' +
+      '<li>滑到最底点 <code>Generate token</code>，复制生成的令牌（<code>ghp_</code> 开头；请用上面这个链接生成的经典令牌，不要用 Fine-grained token）。</li>' +
       '<li>回到这里粘贴令牌，点「登录并同步」。换设备时重复这一步即可接着玩。</li>' +
       '</ol>' +
       '<div class="account-actions"><a class="btn btn-primary btn-lg" href="' + CLOUD_TOKEN_URL + '" target="_blank" rel="noopener">去 GitHub 生成令牌</a></div>' +
-      '<div class="account-token-row"><input class="account-token-input" id="accountTokenInput" type="password" autocomplete="off" spellcheck="false" placeholder="粘贴 GitHub 令牌 ghp_… / github_pat_…" aria-label="GitHub 令牌"><button class="btn btn-coral btn-lg" type="button" data-account-login' + (cloud.busy ? ' disabled' : '') + '>' + (cloud.busy ? '登录中…' : '登录并同步') + '</button></div>' +
+      '<div class="account-token-row"><input class="account-token-input" id="accountTokenInput" type="password" autocomplete="off" spellcheck="false" placeholder="粘贴 GitHub 令牌（ghp_… 开头）" aria-label="GitHub 令牌"><button class="btn btn-coral btn-lg" type="button" data-account-login' + (cloud.busy ? ' disabled' : '') + '>' + (cloud.busy ? '登录中…' : '登录并同步') + '</button></div>' +
       '<p class="account-note">令牌只保存在这台设备的浏览器里，不会发到别的地方；它只申请了 gist 权限（只能读写你自己的 Gist），如果泄露可以随时到 GitHub → Settings → Developer settings 里撤销。不登录也能正常玩，存档照旧保存在本机。</p>';
   } else {
     const avatar = cloud.avatar
