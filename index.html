@@ -1432,10 +1432,65 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
 .coop-card-foot{margin-top:6px;width:100%;display:flex;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:800}
 .coop-card-swatch{width:38px;height:6px;background:var(--sw);border:1.5px solid var(--ink)}
 .coop-note{margin-top:12px;padding:9px 12px;border:1.5px dashed var(--coral-dark);background:#fff1e4;font-size:11.5px;line-height:1.6;font-weight:600;color:#7b2e27}
+/* ----- 在线联机 ----- */
+.online-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;padding:11px 14px;border:2px solid var(--ink);background:#122d47;color:var(--cream);box-shadow:5px 5px 0 var(--coral)}
+.online-banner div{display:flex;flex-direction:column;gap:3px;font-size:12px;line-height:1.55;flex:1;min-width:200px}
+.online-banner b{color:var(--yellow);font-family:var(--font-mono);font-size:11px;letter-spacing:.06em}
+.online-banner .btn{flex:none;box-shadow:4px 4px 0 rgba(0,0,0,.35)}
+.online-enter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.online-pane{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px;border:2px solid var(--ink);background:#fff8e6;box-shadow:4px 4px 0 var(--ink)}
+.online-pane.alt{background:#e4fbf5}
+.online-step{font-family:var(--font-mono);font-size:10px;font-weight:800;letter-spacing:.08em;color:#b3342b}
+.online-pane h3{margin:0;font-family:var(--font-display);font-weight:400;font-size:28px;line-height:1.05}
+.online-pane p{margin:0;font-size:12px;line-height:1.6;color:#4b5e6b;font-weight:600}
+.online-pane .btn{margin-top:8px}
+.online-join-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.online-code-input{width:140px;height:46px;padding:8px 10px;border:2px solid var(--ink);background:#fff2d0;color:var(--ink);font-family:var(--font-mono);font-size:22px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;box-shadow:3px 3px 0 var(--ink);outline:none}
+.online-code-input::placeholder{font-size:12px;letter-spacing:.04em;font-weight:700;color:#8b7f66}
+.online-code-input:focus{background:#fffbe9;box-shadow:4px 4px 0 var(--coral)}
+.online-msg{margin-top:10px;font-size:12px;font-weight:800;color:#b3342b;min-height:18px}
+.online-msg.ok{color:#215c38}
+.online-wait{margin-top:12px;padding:14px;border:2px dashed var(--ink);background:#fff8e6;font-size:13px;font-weight:700;color:#3d505f;display:flex;align-items:center;gap:10px}
+.online-wait i{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:var(--yellow);animation:pulseDot 1.1s ease-in-out infinite;flex:none}
+.online-codebox{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px;padding:12px 14px;border:2px solid var(--ink);background:#122d47;color:var(--cream);box-shadow:5px 5px 0 var(--coral)}
+.online-codebox .online-codelabel{font-family:var(--font-mono);font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--yellow)}
+.online-codeval{font-family:var(--font-mono);font-size:42px;font-weight:800;letter-spacing:.2em;line-height:1;color:var(--yellow)}
+.online-copybtns{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.online-copybtns .btn{box-shadow:3px 3px 0 rgba(0,0,0,.35)}
+.online-seats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.online-seat{display:flex;align-items:center;gap:10px;padding:9px 11px;border:2px solid var(--ink);background:#fff8e6;box-shadow:3px 3px 0 var(--ink)}
+.online-seat.p1{background:#fff1c2}
+.online-seat.p2{background:#d7f7ef}
+.online-seat.wait{border-style:dashed;background:#f3ead2;box-shadow:none;opacity:.78}
+.online-seat i{display:inline-grid;place-items:center;width:32px;height:24px;border:2px solid var(--ink);font-style:normal;font-family:var(--font-mono);font-size:11px;font-weight:800;flex:none;background:#fff8e6}
+.online-seat.p1 i{background:var(--yellow)}
+.online-seat.p2 i{background:#7fe3d2}
+.online-seat div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.online-seat b{font-size:12.5px;font-weight:800}
+.online-seat small{font-size:10.5px;font-weight:700;color:#5a6b78}
+.online-seat em{margin-left:auto;font-style:normal;font-size:10px;font-weight:800;padding:2px 7px;border:1.5px solid var(--ink);background:#7fe3d2;color:var(--ink);white-space:nowrap}
+.online-seat.wait em{background:#e8dcc0;color:#5a6b78}
+.online-levels{margin-top:14px}
+.online-levhead{display:block;font-size:12px;font-weight:800;color:var(--ink);margin-bottom:8px}
+.online-levgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.online-lev{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:2px solid var(--ink);background:#fff8e6;color:var(--ink);box-shadow:3px 3px 0 var(--ink);text-align:left;cursor:pointer;transition:transform .12s ease, box-shadow .12s ease}
+.online-lev b{font-size:13px;font-weight:800}
+.online-lev small{font-size:10px;font-weight:700;color:#5a6b78;white-space:nowrap}
+.online-lev:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.online-lev.is-sel{background:var(--yellow);box-shadow:4px 4px 0 var(--coral)}
+.online-lev.is-sel small{color:var(--ink)}
+.online-lev.is-readonly{cursor:default}
+.online-lev.is-readonly:hover{transform:none;box-shadow:3px 3px 0 var(--ink)}
+.online-lev.is-readonly.is-sel{box-shadow:4px 4px 0 var(--coral)}
+.online-lev:disabled{opacity:.5;cursor:not-allowed}
+.online-room .panel-actions{margin-top:14px}
 @media (max-width: 560px){
   .coop-grid{grid-template-columns:1fr}
   .coop-keys{grid-template-columns:1fr}
   .coop-pchip small{display:none}
+  .online-enter,.online-seats,.online-levgrid{grid-template-columns:1fr}
+  .online-codeval{font-size:34px}
+  .online-copybtns{margin-left:0}
 }
 </style>
 </head>
@@ -1453,6 +1508,7 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
         <nav class="nav-actions" aria-label="首页导航">
           <button class="nav-link" id="navLevels" type="button">章节选择</button>
           <button class="nav-link" id="navCoop" type="button">双人同屏</button>
+          <button class="nav-link" id="navOnline" type="button">在线联机</button>
           <button class="nav-link" id="navGacha" type="button">奶滴祈愿<span class="nav-count" id="navGachaCount">0券</span></button>
           <button class="nav-link" id="navEvents" type="button">活动<span class="nav-count nav-claim hidden" id="navEventCount">可签</span></button>
           <button class="nav-link" id="navEndings" type="button">结局收录<span class="nav-count" id="navEndingCount">0/2</span></button>
@@ -1474,7 +1530,8 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
           <div class="hero-actions">
             <button class="btn btn-primary btn-xl" id="startBtn" type="button"><span id="startBtnLabel">开闹</span><span class="btn-arrow" aria-hidden="true">→</span></button>
             <button class="btn btn-ghost btn-xl" id="levelsBtn" type="button">章节选择</button>
-            <button class="btn btn-coral btn-lg" id="coopBtn" type="button">双人同屏 · 本地合作</button>
+            <button class="btn btn-coral btn-lg" id="onlineBtn" type="button">在线联机 · 房间码</button>
+            <button class="btn btn-ghost btn-lg" id="coopBtn" type="button">双人同屏 · 本地</button>
             <button class="btn btn-ghost btn-lg" id="squadBtn" type="button">助战小队</button>
             <button class="btn btn-ghost btn-lg" id="gachaBtn" type="button">奶滴祈愿</button>
             <button class="btn btn-ghost btn-lg" id="growBtn" type="button">奶蛙养成</button>
@@ -1544,14 +1601,14 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
     <div class="game-shell">
       <header class="hud coop-hud" id="coopHud" aria-label="双人合作状态">
         <div class="hud-stage">
-          <span class="hud-kicker">双人合作 · <span id="coopStageNum">01</span> / <span id="coopStageTotal">04</span></span>
+          <span class="hud-kicker"><span id="coopHudMode">双人合作</span> · <span id="coopStageNum">01</span> / <span id="coopStageTotal">04</span></span>
           <span class="hud-title" id="coopStageName">两只奶蛙</span>
         </div>
         <div class="coop-players">
           <div class="coop-pchip p1"><b>P1</b><span>肚肚</span><span class="coop-belly" id="coopBelly1"></span><small>A D 走 · W 跳 · S 肚跳</small></div>
           <div class="coop-pchip p2"><b>P2</b><span>肚肚</span><span class="coop-belly" id="coopBelly2"></span><small>← → 走 · ↑ 跳 · ↓ 肚跳</small></div>
         </div>
-        <div class="hud-stats"><span class="stat">失误 <b id="coopMistakes">0</b></span><span class="stat">用时 <b id="coopTimer">0.0s</b></span></div>
+        <div class="hud-stats"><span class="stat">失误 <b id="coopMistakes">0</b></span><span class="stat">用时 <b id="coopTimer">0.0s</b></span><span class="stat" id="coopPing" style="display:none">延迟 <b id="coopPingVal">--</b></span></div>
         <button class="icon-btn" id="coopPauseBtn" type="button" aria-label="暂停双人合作">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" fill="currentColor"/><rect x="14" y="4.5" width="4" height="15" fill="currentColor"/></svg>
         </button>
@@ -1597,7 +1654,7 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
           <div class="panel coop-panel">
             <div class="intro-top">
               <span class="panel-kicker" id="coopIntroKicker">CO-OP 01 / 04</span>
-              <span class="intro-tag">本地双人 · 两只奶蛙</span>
+              <span class="intro-tag" id="coopIntroTag">本地双人 · 两只奶蛙</span>
             </div>
             <h2 id="coopIntroTitle">两只奶蛙</h2>
             <p class="intro-quote" id="coopIntroDesc"></p>
@@ -1616,9 +1673,9 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
         <!-- 双人合作：暂停 -->
         <div id="coopPauseOverlay" class="stage-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="coopPauseTitle">
           <div class="panel pause-panel">
-            <span class="panel-kicker">CO-OP PAUSED / 先歇一口</span>
+            <span class="panel-kicker" id="coopPauseKicker">CO-OP PAUSED / 先歇一口</span>
             <h2 id="coopPauseTitle">两只都歇会儿。</h2>
-            <p>不着急，肚肚先回一回气。</p>
+            <p id="coopPauseSub">不着急，肚肚先回一回气。</p>
             <div class="panel-actions">
               <button class="btn btn-primary btn-lg" id="coopResumeBtn" type="button">继续合作</button>
               <button class="btn btn-ghost btn-lg" id="coopRestartBtn" type="button">重开本关</button>
@@ -1916,12 +1973,30 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
       </div>
       <button class="modal-close" type="button" data-close-modal aria-label="关闭双人同屏">×</button>
     </div>
+    <div class="online-banner">
+      <div><b>在线联机已上线：</b><span>和朋友各用一台电脑，用 4 位房间码组队，4 个合作关都能在线一起闯。</span></div>
+      <button class="btn btn-coral btn-lg" id="coopGoOnlineBtn" type="button">进入在线联机 →</button>
+    </div>
     <div class="coop-keys">
       <div class="coop-keycard p1"><h4><i>P1</i>奶蛙一号</h4><div class="keys"><span class="keycap">A</span><span class="keycap">D</span><span>走</span><span class="keycap">W</span><span>跳</span><span class="keycap">S</span><span>肚跳（耗 1 格）</span></div></div>
       <div class="coop-keycard p2"><h4><i>P2</i>奶蛙二号</h4><div class="keys"><span class="keycap">←</span><span class="keycap">→</span><span>走</span><span class="keycap">↑</span><span>跳</span><span class="keycap">↓</span><span>肚跳（耗 1 格）</span></div></div>
     </div>
     <div class="coop-grid" id="coopGrid"></div>
-    <p class="coop-note"><b>需要键盘：</b>本地双人同屏要两个人共用一台电脑的键盘，手机触屏暂时玩不了。局内 Esc / P 暂停，R 重开本关。<br><b>在线联机</b>（房间码、远程好友）排在后面几期，先用同屏合作把双人玩法定下来。</p>
+    <p class="coop-note"><b>需要键盘：</b>本地双人同屏要两个人共用一台电脑的键盘，手机触屏暂时玩不了。局内 Esc / P 暂停，R 重开本关。<br><b>在线联机：</b>点上方「进入在线联机」，创建房间拿到 4 位房间码，或输入队友的房间码即可远程组队。</p>
+  </div>
+</div>
+
+<!-- ===== 在线联机 · 房间码 ===== -->
+<div id="onlineModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="onlineModalTitle">
+  <div class="modal-card narrow">
+    <div class="modal-head">
+      <div>
+        <span class="panel-kicker">ONLINE CO-OP / 在线联机</span>
+        <h2 id="onlineModalTitle">各坐各的电脑，一起闯合作关。</h2>
+      </div>
+      <button class="modal-close" type="button" data-close-modal aria-label="关闭在线联机">×</button>
+    </div>
+    <div id="onlineBody"></div>
   </div>
 </div>
 
@@ -6826,7 +6901,7 @@ function onKeyDown(e){
     if(code === 'ArrowLeft' || code === 'KeyA'){ e.preventDefault(); stepCg(-1); return; }
     if(code === 'ArrowRight' || code === 'KeyD'){ e.preventDefault(); stepCg(1); return; }
   }
-  const modalOpen = ['levelModal','howModal','achModal','squadModal','growModal','storyModal','endingModal','gachaModal','eventsModal','mailModal','coopModal'].some(id => { const el = $(id); return el && !el.classList.contains('hidden'); });
+  const modalOpen = ['levelModal','howModal','achModal','squadModal','growModal','storyModal','endingModal','gachaModal','eventsModal','mailModal','coopModal','onlineModal'].some(id => { const el = $(id); return el && !el.classList.contains('hidden'); });
   if(code === 'Escape' && modalOpen){ closeModals(); return; }
   if(code === 'Escape' && state.mode === 'title'){
     const hb = $('heroBubble');
@@ -11237,7 +11312,7 @@ function closeModals(){
     cloud.mode = 'guest'; cloud.status = 'local'; cloud.message = '';
     cloudPersist(); updateAccountBadge();
   }
-  ['levelModal','howModal','achModal','squadModal','growModal','storyModal','endingModal','gachaModal','eventsModal','mailModal','accountModal','coopModal'].forEach(id => hideEl($(id)));
+  ['levelModal','howModal','achModal','squadModal','growModal','storyModal','endingModal','gachaModal','eventsModal','mailModal','accountModal','coopModal','onlineModal'].forEach(id => hideEl($(id)));
   stopGachaAnimation();
   const cgv = $('cgViewer'); if(cgv) hideEl(cgv);
 }
@@ -12138,7 +12213,7 @@ function bindUI(){
   if($('xmasEndingHomeBtn')) $('xmasEndingHomeBtn').addEventListener('click', showTitle);
   if($('xmasEndingHomeTopBtn')) $('xmasEndingHomeTopBtn').addEventListener('click', showTitle);
   document.querySelectorAll('[data-close-modal]').forEach(btn => btn.addEventListener('click', closeModals));
-  [$('levelModal'), $('howModal'), $('achModal'), $('squadModal'), $('growModal'), $('gachaModal'), $('storyModal'), $('endingModal'), $('eventsModal'), $('mailModal'), $('accountModal'), $('coopModal')].forEach(modal => {
+  [$('levelModal'), $('howModal'), $('achModal'), $('squadModal'), $('growModal'), $('gachaModal'), $('storyModal'), $('endingModal'), $('eventsModal'), $('mailModal'), $('accountModal'), $('coopModal'), $('onlineModal')].forEach(modal => {
     if(!modal) return;
     modal.addEventListener('click', (e) => { if(e.target === modal) closeModals(); });
   });
@@ -12151,15 +12226,26 @@ function bindUI(){
   });
   if($('coopPauseBtn')) $('coopPauseBtn').addEventListener('click', coopPause);
   if($('coopStartBtn')) $('coopStartBtn').addEventListener('click', coopBegin);
-  if($('coopBackPickBtn')) $('coopBackPickBtn').addEventListener('click', () => { coopExitToTitle(); openCoopModal(); });
+  if($('coopBackPickBtn')) $('coopBackPickBtn').addEventListener('click', coopBackPick);
   if($('coopResumeBtn')) $('coopResumeBtn').addEventListener('click', coopResume);
-  if($('coopRestartBtn')) $('coopRestartBtn').addEventListener('click', () => coopEnter(coop.idx, true));
-  if($('coopChangeBtn')) $('coopChangeBtn').addEventListener('click', () => { coopExitToTitle(); openCoopModal(); });
-  if($('coopPauseHomeBtn')) $('coopPauseHomeBtn').addEventListener('click', coopExitToTitle);
+  if($('coopRestartBtn')) $('coopRestartBtn').addEventListener('click', () => { if(online.mode === 'guest') return; coopEnter(coop.idx, true); });
+  if($('coopChangeBtn')) $('coopChangeBtn').addEventListener('click', coopPickAnother);
+  if($('coopPauseHomeBtn')) $('coopPauseHomeBtn').addEventListener('click', () => { if(online.mode === 'guest'){ onlineLeaveRoom(); return; } coopExitToTitle(); });
   if($('coopNextBtn')) $('coopNextBtn').addEventListener('click', coopNext);
-  if($('coopReplayBtn')) $('coopReplayBtn').addEventListener('click', () => coopEnter(coop.idx, true));
-  if($('coopClearPickBtn')) $('coopClearPickBtn').addEventListener('click', () => { coopExitToTitle(); openCoopModal(); });
-  if($('coopHomeBtn')) $('coopHomeBtn').addEventListener('click', coopExitToTitle);
+  if($('coopReplayBtn')) $('coopReplayBtn').addEventListener('click', () => { if(online.mode === 'guest') return; coopEnter(coop.idx, true); });
+  if($('coopClearPickBtn')) $('coopClearPickBtn').addEventListener('click', coopPickAnother);
+  if($('coopHomeBtn')) $('coopHomeBtn').addEventListener('click', () => { if(online.mode === 'guest'){ onlineLeaveRoom(); return; } coopExitToTitle(); });
+  /* 在线联机 · 入口与事件委托 */
+  if($('onlineBtn')) $('onlineBtn').addEventListener('click', () => openOnlineModal());
+  if($('navOnline')) $('navOnline').addEventListener('click', () => openOnlineModal());
+  if($('coopGoOnlineBtn')) $('coopGoOnlineBtn').addEventListener('click', () => openOnlineModal());
+  if($('onlineModal')) $('onlineModal').addEventListener('click', onlineModalClick);
+  if($('onlineModal')) $('onlineModal').addEventListener('keydown', (e) => {
+    if(e.code === 'Enter' && e.target && e.target.id === 'onlineCodeInput'){ e.preventDefault(); onlineJoinFromInput(); }
+  });
+  if($('onlineModal')) $('onlineModal').addEventListener('input', (e) => {
+    if(e.target && e.target.id === 'onlineCodeInput'){ e.target.value = onlineNormCode(e.target.value); }
+  });
   const hero = $('heroNaiwa');
   if(hero){
     hero.addEventListener('error', () => { hero.style.display = 'none'; const fb = $('heroFallback'); if(fb) fb.classList.add('show'); });
@@ -12339,7 +12425,9 @@ function populateCoopIntro(lv){
   if(box) box.innerHTML = (lv.howto || []).map(t => '<span>' + t + '</span>').join('');
 }
 function coopEnter(idx, skipIntro){
+  if(online.mode === 'guest') return;
   idx = clamp(parseInt(idx, 10) || 0, 0, COOP_LEVELS.length - 1);
+  if(online.mode === 'host' && online.status === 'playing'){ onlineHostStopSync(); onlineSend('start', { idx, run: skipIntro ? 1 : 0 }); }
   closeModals(); stopLoop(); resetInput();
   coopStopLoop(); coopResetKeys();
   hideStageOverlays(); coopHideOverlays();
@@ -12358,34 +12446,46 @@ function coopEnter(idx, skipIntro){
   updateCoopHud();
   setupCanvas();
   populateCoopIntro(lv);
+  coopSyncOnlineUI();
   coopRender();
   if(skipIntro){
     coopLastTs = 0; blurActive(); coopStartLoop();
+    if(online.mode === 'host'){ onlineSend('go', {}); onlineHostOnGo(); }
   } else {
     showEl($('coopIntroOverlay'));
     setTimeout(() => { if(state.mode === 'coopIntro'){ const b = $('coopStartBtn'); if(b) b.focus({ preventScroll: true }); } }, 80);
   }
 }
 function coopBegin(){
+  if(online.mode === 'guest') return;
   if(state.mode !== 'coopIntro') return;
   coopHideOverlays(); blurActive();
   state.mode = 'coop'; coopLastTs = 0; coopStartLoop();
+  if(online.mode === 'host'){ onlineSend('go', {}); onlineHostOnGo(); }
 }
 function coopPause(){
+  if(online.mode === 'guest'){ onlineGuestPauseSelf(true); return; }
   if(state.mode !== 'coop') return;
+  if(online.mode === 'host'){ onlineHostStopSync(); onlineSend('pause', { on: 1 }); }
   state.mode = 'coopPause';
   coopStopLoop(); coopResetKeys();
   for(const p of coop.players){ p.vx = 0; }
+  coopSetPauseOverlay(online.mode === 'host' ? 'host' : 'local');
   showEl($('coopPauseOverlay'));
   coopRender();
-  setTimeout(() => { if(state.mode === 'coopPause'){ const b = $('coopResumeBtn'); if(b) b.focus({ preventScroll: true }); } }, 70);
+  setTimeout(() => { if(state.mode === 'coopPause'){ const b = $('coopResumeBtn'); if(b && !b.classList.contains('hidden')) b.focus({ preventScroll: true }); } }, 70);
 }
 function coopResume(){
+  if(online.mode === 'guest'){ onlineGuestPauseSelf(false); return; }
   if(state.mode !== 'coopPause') return;
   coopHideOverlays(); blurActive();
+  coopSetPauseOverlay('local');
   state.mode = 'coop'; coopLastTs = 0; coopStartLoop();
+  if(online.mode === 'host'){ onlineSend('pause', { on: 0 }); onlineHostOnGo(); }
 }
 function coopExitToTitle(){
+  if(online.mode === 'host') onlineSend('bye', {});
+  if(online.mode !== 'off') onlineTeardown();
   coopStopLoop(); coopResetKeys(); coopHideOverlays(); hideStageOverlays();
   const gs = $('gameScreen'); if(gs) gs.classList.remove('coop');
   state.level = null; state.player = null; state.mode = 'title';
@@ -12395,6 +12495,12 @@ function coopExitToTitle(){
 }
 function coopNext(){
   if(state.mode !== 'coopClear') return;
+  if(online.mode === 'guest') return;
+  if(online.mode === 'host'){
+    if(coop.idx < COOP_LEVELS.length - 1) coopEnter(coop.idx + 1, false);
+    else onlineHostBackToLobby('四关全通！还能换个关卡继续刷。');
+    return;
+  }
   if(coop.idx < COOP_LEVELS.length - 1) coopEnter(coop.idx + 1, true);
   else { coopExitToTitle(); openCoopModal(); }
 }
@@ -12420,7 +12526,7 @@ function coopSolids(lv){
   return out;
 }
 function coopPhysics(p, o, lv, dt){
-  const k = coopKeys[p.tag === 'P1' ? 'p1' : 'p2'];
+  const k = coopInputFor(p);
   const ax = (k.right ? 1 : 0) - (k.left ? 1 : 0);
   if(ax !== 0){
     p.vx += ax * (p.onGround ? COOP_ACC : COOP_AIR_ACC) * dt;
@@ -12577,36 +12683,47 @@ function coopFinish(){
   coop.cleared = true;
   const lv = coop.level;
   coopRecordClear(lv.id, coop.time, coop.mistakes);
+  const last = coop.idx >= COOP_LEVELS.length - 1;
   state.mode = 'coopClear';
   coopStopLoop(); coopResetKeys();
   for(const p of coop.players){ p.vx = 0; p.vy = 0; }
+  if(online.mode === 'host') onlineHostOnFinish(lv, coop.time, coop.mistakes);
+  coopShowClearUI(lv, coop.time, coop.mistakes, last);
+  coopRender();
+}
+function coopShowClearUI(lv, time, mistakes, last){
   burst(lv.door.x + lv.door.w / 2, lv.door.y + 30, 26, ['#ffe27a', '#7fe3d2', '#ff9a58', '#fff2d0'], { speed: 340, life: .9, up: 160 });
-  const last = coop.idx >= COOP_LEVELS.length - 1;
   setText('coopClearKicker', last ? 'ALL CLEAR / 四关全通' : 'CO-OP CLEAR / 合作通关');
   setText('coopClearTitle', last ? '四关全通，双蛙合拍。' : '这一关，俩蛙都过了。');
-  setText('coopClearSub', coop.mistakes === 0 ? '零失误配合，默契得像照镜子。' : '配合得不错，标准答案机又卡壳了一次。');
-  setText('coopClearTime', fmtCoopTime(coop.time));
-  setText('coopClearMistakes', String(coop.mistakes));
+  setText('coopClearSub', mistakes === 0 ? '零失误配合，默契得像照镜子。' : '配合得不错，标准答案机又卡壳了一次。');
+  setText('coopClearTime', fmtCoopTime(time));
+  setText('coopClearMistakes', String(mistakes));
   setText('coopClearNum', lv.num + ' / ' + pad2(COOP_LEVELS.length));
-  const nextBtn = $('coopNextBtn'); if(nextBtn) nextBtn.classList.toggle('hidden', last);
+  const guest = online.mode === 'guest';
+  const nextBtn = $('coopNextBtn'), replay = $('coopReplayBtn'), pick = $('coopClearPickBtn'), home = $('coopHomeBtn');
+  if(nextBtn) nextBtn.classList.toggle('hidden', last || guest);
+  if(replay) replay.classList.toggle('hidden', guest);
+  if(pick) pick.classList.toggle('hidden', guest);
+  if(home) home.textContent = guest ? '离开房间' : '回主页';
   coopHideOverlays();
   showEl($('coopClearOverlay'));
-  coopRender();
-  setTimeout(() => { if(state.mode === 'coopClear'){ const b = last ? $('coopReplayBtn') : $('coopNextBtn'); if(b) b.focus({ preventScroll: true }); } }, 80);
+  setTimeout(() => { if(state.mode === 'coopClear'){ const b = guest ? home : (last ? replay : nextBtn); if(b) b.focus({ preventScroll: true }); } }, 80);
 }
 function coopKeyTarget(code){
+  const onlineLocal = online.mode !== 'off';
   if(code === 'KeyA') return { k: coopKeys.p1, prop: 'left' };
   if(code === 'KeyD') return { k: coopKeys.p1, prop: 'right' };
   if(code === 'KeyW' || code === 'Space') return { k: coopKeys.p1, prop: 'jump' };
   if(code === 'KeyS' || code === 'ShiftLeft') return { k: coopKeys.p1, prop: 'belly' };
-  if(code === 'ArrowLeft') return { k: coopKeys.p2, prop: 'left' };
-  if(code === 'ArrowRight') return { k: coopKeys.p2, prop: 'right' };
-  if(code === 'ArrowUp') return { k: coopKeys.p2, prop: 'jump' };
-  if(code === 'ArrowDown' || code === 'ShiftRight') return { k: coopKeys.p2, prop: 'belly' };
+  if(code === 'ArrowLeft') return onlineLocal ? { k: coopKeys.p1, prop: 'left' } : { k: coopKeys.p2, prop: 'left' };
+  if(code === 'ArrowRight') return onlineLocal ? { k: coopKeys.p1, prop: 'right' } : { k: coopKeys.p2, prop: 'right' };
+  if(code === 'ArrowUp') return onlineLocal ? { k: coopKeys.p1, prop: 'jump' } : { k: coopKeys.p2, prop: 'jump' };
+  if(code === 'ArrowDown' || code === 'ShiftRight') return onlineLocal ? { k: coopKeys.p1, prop: 'belly' } : { k: coopKeys.p2, prop: 'belly' };
   return null;
 }
 function coopOnKeyDown(e){
   const code = e.code;
+  if(online.mode === 'guest'){ onlineGuestOnKeyDown(e); return; }
   if(state.mode === 'coopPause'){
     if(code === 'Escape' || code === 'KeyP'){ e.preventDefault(); coopResume(); }
     else if(code === 'KeyR'){ e.preventDefault(); coopEnter(coop.idx, true); }
@@ -12638,6 +12755,7 @@ function coopOnKeyDown(e){
   }
 }
 function coopOnKeyUp(e){
+  if(online.mode === 'guest'){ onlineGuestOnKeyUp(e); return; }
   if(state.mode !== 'coop' && state.mode !== 'coopPause') return;
   const t = coopKeyTarget(e.code);
   if(!t) return;
@@ -12859,13 +12977,747 @@ function coopRender(){
 }
 document.addEventListener('keydown', coopOnKeyDown);
 document.addEventListener('keyup', coopOnKeyUp);
-window.addEventListener('blur', () => { if(state.mode === 'coop') coopPause(); });
-document.addEventListener('visibilitychange', () => { if(document.hidden && state.mode === 'coop') coopPause(); });
+window.addEventListener('blur', () => { if(state.mode === 'coop' && online.mode !== 'guest') coopPause(); });
+document.addEventListener('visibilitychange', () => { if(document.hidden && state.mode === 'coop' && online.mode !== 'guest') coopPause(); });
 window.addEventListener('resize', () => {
   if(state.mode === 'coop' || state.mode === 'coopPause' || state.mode === 'coopIntro' || state.mode === 'coopClear'){
     setupCanvas(); coopRender();
   }
 });
+/* ===== 16.6 在线联机 · 房间码（Supabase Realtime 广播 + presence；主机权威，20Hz 快照） ===== */
+const ONLINE_WS = CLOUD_SB_URL.replace(/^http/, 'ws') + '/realtime/v1/websocket?apikey=' + encodeURIComponent(CLOUD_SB_KEY) + '&vsn=1.0.0';
+const ONLINE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const online = {
+  mode: 'off', status: 'idle', code: '', pid: '', role: '',
+  ws: null, topic: '', joined: false, refN: 0, closing: false, connT: 0, joinWaitT: 0,
+  presence: {}, peer: null, hostHere: false, guestReady: false,
+  lobbyLevel: -1, lobbyNote: '', lastCode: '', msgText: '', msgOk: false,
+  keys: { l: false, r: false, j: false, b: false }, gJ: false, gB: false, jHeld: false, bHeld: false, lastInAt: 0,
+  snapBuf: [], prevMistakes: 0, hostPaused: false,
+  pingMs: null,
+  snapTimer: null, inTimer: null, pingTimer: null, lobbyTimer: null, loopRaf: null, loopTs: 0,
+  guestSnapCount: 0, hostSnapCount: 0
+};
+function onlineNormCode(s){
+  return String(s == null ? '' : s).toUpperCase().replace(/[^A-Z0-9]/g, '').split('').filter(ch => ONLINE_CHARS.indexOf(ch) >= 0).join('').slice(0, 4);
+}
+function onlineGenCode(){
+  const buf = new Uint8Array(4);
+  if(window.crypto && crypto.getRandomValues) crypto.getRandomValues(buf);
+  else for(let i = 0; i < 4; i++) buf[i] = Math.floor(Math.random() * 256);
+  let s = ''; for(let i = 0; i < 4; i++) s += ONLINE_CHARS[buf[i] % ONLINE_CHARS.length];
+  return s;
+}
+function onlineGenPid(){ return 'p' + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4); }
+function sleepMs(ms){ return new Promise(r => setTimeout(r, ms)); }
+function onlineModalOpen(){ const m = $('onlineModal'); return !!(m && !m.classList.contains('hidden')); }
+function onlineRoomFromUrl(){
+  try{ const q = new URLSearchParams(location.search || ''); const r = onlineNormCode(q.get('room') || ''); return r.length === 4 ? r : ''; }catch(e){ return ''; }
+}
+function onlineInviteLink(){
+  const base = (location.origin && location.origin !== 'null') ? (location.origin + location.pathname) : location.href.split('?')[0].split('#')[0];
+  return base + '?room=' + online.code;
+}
+function onlineCleanUrl(){
+  try{ if(location.search && /[?&]room=/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash); }catch(e){}
+}
+function onlineSetMsg(text, ok){ online.msgText = text || ''; online.msgOk = !!ok; if(onlineModalOpen() && online.mode === 'off'){ const el = $('onlineMsg'); if(el){ el.textContent = online.msgText; el.classList.toggle('ok', !!ok); } } }
+
+/* ----- WebSocket · Phoenix 频道（join / broadcast / presence） ----- */
+function onlineSend(event, payload){
+  const ws = online.ws;
+  if(!ws || ws.readyState !== 1 || !online.joined) return false;
+  try{ ws.send(JSON.stringify({ topic: online.topic, event: 'broadcast', payload: { type: 'broadcast', event, payload: payload || {} }, ref: String(++online.refN), join_ref: '1' })); return true; }catch(e){ return false; }
+}
+function onlineTrackPresence(){
+  const ws = online.ws; if(!ws || ws.readyState !== 1) return;
+  try{ ws.send(JSON.stringify({ topic: online.topic, event: 'presence', payload: { type: 'presence', event: 'track', payload: { role: online.mode, pid: online.pid } }, ref: String(++online.refN), join_ref: '1' })); }catch(e){}
+}
+function onlineConnect(){
+  return new Promise((resolve, reject) => {
+    let ws;
+    try{
+      if(online.ws){ online.closing = true; try{ online.ws.close(); }catch(e){} online.ws = null; }
+      online.closing = false; online.joined = false; online.presence = {}; online.peer = null;
+      ws = new WebSocket(ONLINE_WS);
+      online.ws = ws; online.topic = 'realtime:naiwa-room-' + online.code; online.refN = 0;
+    }catch(e){ reject(new Error('当前浏览器不支持联机连接')); return; }
+    let settled = false;
+    const fail = (msg) => { if(settled) return; settled = true; if(online.connT){ clearTimeout(online.connT); online.connT = 0; } reject(new Error(msg)); };
+    ws.onopen = () => {
+      try{ ws.send(JSON.stringify({ topic: online.topic, event: 'phx_join', payload: { config: { broadcast: { self: true, ack: false }, presence: { key: online.pid, enabled: true } } }, ref: '1', join_ref: '1' })); }catch(e){ fail('房间频道加入失败'); }
+    };
+    ws.onmessage = (ev) => {
+      let m; try{ m = JSON.parse(ev.data); }catch(e){ return; }
+      if(m.topic && m.topic !== online.topic) return;
+      if(m.event === 'phx_reply' && m.ref === '1'){
+        if(m.payload && m.payload.status === 'ok'){
+          if(online.ws !== ws) return;
+          online.joined = true; if(online.connT){ clearTimeout(online.connT); online.connT = 0; }
+          onlineTrackPresence();
+          if(!settled){ settled = true; resolve(); }
+        } else fail('房间频道加入失败');
+        return;
+      }
+      if(online.ws === ws) onlineOnEvent(m);
+    };
+    ws.onclose = () => {
+      if(online.connT){ clearTimeout(online.connT); online.connT = 0; }
+      if(!settled){ fail('连接不上联机服务器，检查网络后再试'); return; }
+      if(online.ws === ws && !online.closing) onlineOnSocketLost();
+    };
+    ws.onerror = () => { /* onclose 随后触发 */ };
+    online.connT = setTimeout(() => { fail('连接超时，检查网络后再试'); }, 9000);
+  });
+}
+function onlineOnEvent(m){
+  if(m.event === 'presence_state'){ online.presence = {}; const p = m.payload || {}; for(const k in p) online.presence[k] = p[k]; onlineSyncPresence(); return; }
+  if(m.event === 'presence_diff'){
+    const p = m.payload || {};
+    for(const k in (p.joins || {})) online.presence[k] = p.joins[k];
+    for(const k in (p.leaves || {})) delete online.presence[k];
+    onlineSyncPresence(); return;
+  }
+  if(m.event === 'broadcast'){ onlineOnBroadcast((m.payload && m.payload.event) || '', (m.payload && m.payload.payload) || {}); return; }
+}
+function onlineSyncPresence(){
+  if(online.mode === 'host'){
+    let g = null;
+    for(const k in online.presence){
+      const metas = (online.presence[k] && online.presence[k].metas) || [];
+      for(const mm of metas){ if(mm && mm.role === 'guest' && mm.pid !== online.pid){ g = mm; break; } }
+      if(g) break;
+    }
+    const was = !!online.peer;
+    online.peer = g ? { pid: g.pid } : null;
+    online.guestReady = !!g;
+    if(g && !was) onlineHostGuestJoined();
+    else if(!g && was) onlineHostGuestLeft();
+    else if(online.status === 'lobby' && onlineModalOpen()) renderOnlineModal();
+    return;
+  }
+  if(online.mode === 'guest'){
+    let h = null;
+    for(const k in online.presence){
+      const metas = (online.presence[k] && online.presence[k].metas) || [];
+      for(const mm of metas){ if(mm && mm.role === 'host' && mm.pid !== online.pid){ h = mm; break; } }
+      if(h) break;
+    }
+    const was = !!online.hostHere;
+    if(h && !was){
+      online.hostHere = true;
+      if(online.status === 'lobby'){
+        if(online.joinWaitT){ clearTimeout(online.joinWaitT); online.joinWaitT = 0; }
+        onlineSend('hi', { pid: online.pid }); onlineSend('ping', { t: performance.now() });
+        if(onlineModalOpen()) renderOnlineModal();
+      }
+    } else if(!h && was){
+      online.hostHere = false;
+      if(online.mode === 'guest') onlineGuestHostLeft();
+    }
+    return;
+  }
+}
+function onlineHasOtherHost(){
+  for(const k in online.presence){
+    const metas = (online.presence[k] && online.presence[k].metas) || [];
+    for(const mm of metas){ if(mm && mm.role === 'host' && mm.pid !== online.pid) return true; }
+  }
+  return false;
+}
+function onlineOnBroadcast(ev, msg){
+  if(online.mode === 'host'){
+    if(ev === 'in') onlineHostApplyGuestInput(msg);
+    else if(ev === 'hi'){ if(online.status === 'lobby'){ onlineHostBroadcastLobby(); if(onlineModalOpen()) renderOnlineModal(); } }
+    else if(ev === 'ping') onlineSend('pong', { t: msg.t });
+    else if(ev === 'bye'){ if(online.peer){ online.peer = null; onlineHostGuestLeft(); } }
+    return;
+  }
+  if(online.mode === 'guest'){
+    if(ev === 'lobby') onlineGuestOnLobby(msg);
+    else if(ev === 'start') onlineGuestEnter(msg.idx);
+    else if(ev === 'go') onlineGuestGo();
+    else if(ev === 'snap') onlineGuestOnSnap(msg);
+    else if(ev === 'fin') onlineGuestFinish(msg.t, msg.m);
+    else if(ev === 'pause') onlineGuestOnPause(msg);
+    else if(ev === 'pong'){
+      if(msg && typeof msg.t === 'number'){
+        online.pingMs = Math.max(0, Math.round(performance.now() - msg.t));
+        const el = $('coopPingVal'); if(el) el.textContent = online.pingMs + 'ms';
+        onlineUpdateLobbyPing();
+      }
+    }
+    else if(ev === 'bye') onlineGuestHostLeft();
+  }
+}
+function onlineUpdateLobbyPing(){
+  const el = $('onlinePingTxt'); if(!el) return;
+  const txt = online.pingMs != null ? ('延迟 ' + online.pingMs + ' ms') : '已连接';
+  el.textContent = txt + (online.mode === 'host' ? ' · 房主' : ' · 队友');
+}
+
+/* ----- 弹窗渲染 ----- */
+function openOnlineModal(prefill, autoJoin){
+  closeModals();
+  if(prefill){ const c = onlineNormCode(prefill); if(c) online.lastCode = c; }
+  if(online.mode === 'off'){ online.msgText = online.msgText || ''; }
+  renderOnlineModal();
+  showEl($('onlineModal'));
+  if(autoJoin && online.lastCode && online.lastCode.length === 4 && online.mode === 'off'){
+    setTimeout(() => { if(onlineModalOpen() && online.mode === 'off') onlineJoinRoom(online.lastCode); }, 80);
+  }
+  setTimeout(() => {
+    const m = $('onlineModal'); if(!m || m.classList.contains('hidden')) return;
+    const inp = m.querySelector('#onlineCodeInput'), b = m.querySelector('[data-online-act="create"]'), c = m.querySelector('.modal-close');
+    try{ (b || inp || c).focus({ preventScroll: true }); }catch(e){}
+  }, 90);
+}
+function renderOnlineModal(){
+  const body = $('onlineBody'); if(!body) return;
+  const mode = online.mode;
+  if(mode === 'off'){
+    const msgCls = 'online-msg' + (online.msgOk ? ' ok' : '');
+    body.innerHTML =
+      '<div class="online-enter">' +
+        '<div class="online-pane"><span class="online-step">01 / 当房主</span><h3>创建房间</h3>' +
+          '<p>生成一个 4 位房间码，把房间码或邀请链接发给队友。你当房主、操控 P1（奶蛙一号）；队友加入后操控 P2（奶蛙二号）。</p>' +
+          '<button class="btn btn-primary btn-lg" type="button" data-online-act="create">创建房间</button></div>' +
+        '<div class="online-pane alt"><span class="online-step">02 / 加房间</span><h3>输入房间码加入</h3>' +
+          '<p>输入房主发来的 4 位房间码；点邀请链接进来的会自动填好并直接进房。手机也能玩，但需要配键盘。</p>' +
+          '<div class="online-join-row"><input id="onlineCodeInput" class="online-code-input" type="text" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="4 位房间码" value="' + (online.lastCode || '') + '">' +
+          '<button class="btn btn-coral btn-lg" type="button" data-online-act="join">加入房间</button></div></div>' +
+      '</div>' +
+      '<p class="coop-note"><b>在线怎么玩：</b>房主电脑负责计算两只奶蛙的位置，每 50 毫秒把画面状态同步给队友，队友的按键实时回传给房主。两边键盘都能用：<span class="keycap">A</span><span class="keycap">D</span> 或 <span class="keycap">←</span><span class="keycap">→</span> 走，<span class="keycap">W</span><span class="keycap">↑</span><span class="keycap">空格</span> 跳，<span class="keycap">S</span><span class="keycap">↓</span><span class="keycap">Shift</span> 肚跳。4 个合作关都能在线玩，通关同样记进本机合作进度，不影响主线评级与云存档。</p>' +
+      '<div class="' + msgCls + '" id="onlineMsg">' + (online.msgText || '') + '</div>';
+    return;
+  }
+  if(online.status === 'connecting'){
+    body.innerHTML = '<div class="online-wait"><i></i>' + (mode === 'host' ? '正在创建房间…' : '正在连接房间 ' + online.code + '…') + '</div>' +
+      '<div class="online-msg" id="onlineMsg">' + (online.msgText || '') + '</div>';
+    return;
+  }
+  const isHost = mode === 'host';
+  const sel = online.lobbyLevel;
+  const p2on = isHost ? !!online.peer : true;
+  let levHtml = '';
+  for(let i = 0; i < COOP_LEVELS.length; i++){
+    const lv = COOP_LEVELS[i];
+    levHtml += '<button class="online-lev' + (sel === i ? ' is-sel' : '') + (isHost ? '' : ' is-readonly') + '" type="button" data-online-act="level" data-idx="' + i + '"><b>合作 ' + lv.num + ' · ' + lv.name + '</b><small>' + lv.tag + '</small></button>';
+  }
+  const ready = isHost && !!online.peer && sel >= 0;
+  let actions = '';
+  if(isHost){
+    actions = '<button class="btn btn-primary btn-lg" type="button" data-online-act="start"' + (ready ? '' : ' disabled') + '>开始这一关 →</button>' +
+      (ready ? '' : '<span class="panel-note">' + (!online.peer ? '等队友加入后就能开始' : '点上面一张关卡卡片选关') + '</span>');
+  } else {
+    actions = '<span class="panel-note">' + (sel >= 0 ? ('房主选了「合作 ' + COOP_LEVELS[sel].num + ' · ' + COOP_LEVELS[sel].name + '」，等房主点开始…') : '等房主选关并开始…') + '</span>';
+  }
+  const pingTxt = (online.pingMs != null ? ('延迟 ' + online.pingMs + ' ms') : '已连接') + (isHost ? ' · 房主' : ' · 队友');
+  const noteTxt = online.lobbyNote ? online.lobbyNote : (isHost
+    ? '队友通过房间码或邀请链接加入后，选好关卡就能开始。局内 Esc / P 暂停会两边一起停；队友掉线会回到这个房间等你。'
+    : '已经进房：房主选好关卡并点开始，两边会同时进入合作关。局内 Esc / P 只会暂停你自己的画面，再按一次继续。');
+  body.innerHTML =
+    '<div class="online-room">' +
+      '<div class="online-codebox"><span class="online-codelabel">房间码</span><b class="online-codeval" id="onlineCodeVal">' + online.code + '</b>' +
+        '<div class="online-copybtns"><button class="btn btn-outline btn-lg" type="button" data-online-act="copy-code">复制房间码</button><button class="btn btn-outline btn-lg" type="button" data-online-act="copy-link">复制邀请链接</button></div></div>' +
+      '<div class="online-seats">' +
+        '<div class="online-seat p1"><i>P1</i><div><b>奶蛙一号' + (isHost ? ' · 你（房主）' : ' · 队友（房主）') + '</b><small>WASD / 方向键 · 房主电脑算画面</small></div><em>在线</em></div>' +
+        '<div class="online-seat p2' + (p2on ? '' : ' wait') + '"><i>P2</i><div><b>奶蛙二号' + (isHost ? '' : ' · 你') + '</b><small>' + (isHost ? '队友（远程）' : 'WASD / 方向键 · 操作回传给房主') + '</small></div><em>' + (p2on ? '在线' : '等待加入') + '</em></div>' +
+      '</div>' +
+      '<div class="online-levels"><span class="online-levhead">' + (isHost ? '选一关开始（点卡片选关）' : '合作关卡（房主选关，选好会同步过来）') + '</span><div class="online-levgrid">' + levHtml + '</div></div>' +
+      '<div class="panel-actions">' + actions + '<button class="btn btn-outline btn-lg" type="button" data-online-act="leave">离开房间</button><span class="panel-note" id="onlinePingTxt">' + pingTxt + '</span></div>' +
+      '<p class="coop-note" id="onlineLobbyNote">' + noteTxt + '</p>' +
+      '<div class="online-msg" id="onlineMsg">' + (online.msgText || '') + '</div>' +
+    '</div>';
+}
+function onlineModalClick(e){
+  const btn = e.target && e.target.closest && e.target.closest('[data-online-act]');
+  if(!btn) return;
+  const act = btn.getAttribute('data-online-act');
+  if(act === 'create'){ onlineCreateRoom(); }
+  else if(act === 'join'){ onlineJoinFromInput(); }
+  else if(act === 'copy-code'){ onlineCopy(online.code, '房间码 ' + online.code + ' 已复制'); }
+  else if(act === 'copy-link'){ onlineCopy(onlineInviteLink(), '邀请链接已复制，发给队友就能直接进房'); }
+  else if(act === 'leave'){ onlineLeaveRoom(); }
+  else if(act === 'start'){ if(online.mode === 'host') onlineHostStart(online.lobbyLevel); }
+  else if(act === 'level'){
+    if(online.mode === 'host'){ online.lobbyLevel = clamp(parseInt(btn.getAttribute('data-idx'), 10) || 0, 0, COOP_LEVELS.length - 1); online.msgText = ''; onlineHostBroadcastLobby(); renderOnlineModal(); }
+  }
+}
+function onlineJoinFromInput(){
+  const inp = $('onlineCodeInput');
+  const code = onlineNormCode(inp ? inp.value : '');
+  if(code.length !== 4){ online.msgText = '房间码是 4 位字母数字，再检查一下。'; online.msgOk = false; const el = $('onlineMsg'); if(el){ el.textContent = online.msgText; el.classList.remove('ok'); } return; }
+  onlineJoinRoom(code);
+}
+function onlineCopy(text, okMsg){
+  const done = () => { online.msgText = okMsg; online.msgOk = true; if(onlineModalOpen()) renderOnlineModal(); showToast(okMsg); };
+  const fallback = () => { try{ const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); return ok; }catch(e){ return false; } };
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done).catch(() => { if(fallback()) done(); else showToast('复制失败，请手动记下：' + text); }); return; }
+  }catch(e){}
+  if(fallback()) done(); else showToast('复制失败，请手动记下：' + text);
+}
+
+/* ----- 房间生命周期 ----- */
+async function onlineCreateRoom(){
+  if(online.mode !== 'off') onlineTeardown();
+  online.lastCode = ''; online.msgText = ''; online.msgOk = false;
+  online.mode = 'host'; online.role = 'host'; online.pid = onlineGenPid();
+  online.status = 'connecting'; online.lobbyLevel = -1; online.lobbyNote = ''; online.peer = null; online.guestReady = false;
+  renderOnlineModal();
+  for(let attempt = 0; attempt < 3; attempt++){
+    online.code = onlineGenCode();
+    try{ await onlineConnect(); }
+    catch(err){ if(online.mode === 'host'){ online.msgText = '创建房间失败：' + (err.message || '网络不通') + '。'; online.msgOk = false; onlineTeardown(); } return; }
+    await sleepMs(700);
+    if(online.mode !== 'host') return;
+    if(!onlineHasOtherHost()) break;
+  }
+  if(online.mode !== 'host') return;
+  online.status = 'lobby';
+  online.lastCode = online.code;
+  onlineHostStartLobbyTimer();
+  if(onlineModalOpen()) renderOnlineModal();
+  else openOnlineModal();
+}
+async function onlineJoinRoom(code){
+  code = onlineNormCode(code);
+  if(code.length !== 4){ online.msgText = '房间码是 4 位字母数字，再检查一下。'; online.msgOk = false; if(onlineModalOpen()) renderOnlineModal(); return; }
+  if(online.mode !== 'off') onlineTeardown();
+  online.lastCode = code; online.msgText = ''; online.msgOk = false;
+  online.mode = 'guest'; online.role = 'guest'; online.pid = onlineGenPid(); online.code = code;
+  online.status = 'connecting'; online.hostHere = false; online.lobbyLevel = -1; online.lobbyNote = ''; online.pingMs = null;
+  renderOnlineModal();
+  try{ await onlineConnect(); }
+  catch(err){ if(online.mode === 'guest'){ online.msgText = '加入失败：' + (err.message || '网络不通') + '。'; online.msgOk = false; onlineTeardown(); } return; }
+  if(online.mode !== 'guest') return;
+  online.status = 'lobby';
+  onlineSend('hi', { pid: online.pid });
+  renderOnlineModal();
+  onlineSend('ping', { t: performance.now() });
+  if(online.pingTimer) clearInterval(online.pingTimer);
+  online.pingTimer = setInterval(() => { if(online.mode === 'guest' && online.joined) onlineSend('ping', { t: performance.now() }); }, 2000);
+  if(!online.hostHere){
+    if(online.joinWaitT) clearTimeout(online.joinWaitT);
+    online.joinWaitT = setTimeout(() => {
+      if(online.mode === 'guest' && !online.hostHere && online.status === 'lobby'){
+        online.msgText = '没找到房间 ' + code + '：房间码可能输错了，或房主已经关掉房间。'; online.msgOk = false;
+        onlineTeardown();
+      }
+    }, 6000);
+  }
+}
+function onlineLeaveRoom(){
+  if(online.mode === 'off'){ if(onlineModalOpen()) renderOnlineModal(); return; }
+  onlineSend('bye', {});
+  const inGame = state.mode === 'coop' || state.mode === 'coopIntro' || state.mode === 'coopPause' || state.mode === 'coopClear';
+  onlineTeardown();
+  if(inGame) coopExitToTitle();
+  else { online.msgText = '已离开房间。'; online.msgOk = true; if(onlineModalOpen()) renderOnlineModal(); }
+}
+function onlineTeardown(){
+  online.closing = true;
+  onlineHostStopSync(); onlineHostStopLobbyTimer();
+  onlineGuestStopLoop(); onlineGuestStopInput();
+  if(online.pingTimer){ clearInterval(online.pingTimer); online.pingTimer = null; }
+  if(online.connT){ clearTimeout(online.connT); online.connT = 0; }
+  if(online.joinWaitT){ clearTimeout(online.joinWaitT); online.joinWaitT = 0; }
+  try{ if(online.ws) online.ws.close(); }catch(e){}
+  online.ws = null; online.joined = false; online.presence = {};
+  online.mode = 'off'; online.role = ''; online.status = 'idle'; online.code = ''; online.peer = null; online.hostHere = false; online.guestReady = false;
+  online.lobbyLevel = -1; online.lobbyNote = ''; online.hostPaused = false; online.snapBuf = []; online.pingMs = null;
+  online.gJ = false; online.gB = false; online.jHeld = false; online.bHeld = false; online.lastInAt = 0;
+  coopKeys.p1.left = false; coopKeys.p1.right = false; coopKeys.p2.left = false; coopKeys.p2.right = false;
+  coopSetPauseOverlay('local');
+  const homeBtn = $('coopHomeBtn'); if(homeBtn) homeBtn.textContent = '回主页';
+  onlineCleanUrl();
+  coopSyncOnlineUI();
+  if(onlineModalOpen()) renderOnlineModal();
+}
+function onlineOnSocketLost(){
+  if(online.mode === 'off') return;
+  const role = online.mode;
+  showToast('和联机服务器的连接断了' + (role === 'guest' ? '，已退出房间。' : '，房间已关闭。'));
+  const inGame = state.mode === 'coop' || state.mode === 'coopIntro' || state.mode === 'coopPause' || state.mode === 'coopClear';
+  onlineTeardown();
+  if(inGame){ coopExitToTitle(); openOnlineModal(); }
+}
+
+/* ----- 房主（主机权威） ----- */
+function onlineHostStartLobbyTimer(){
+  onlineHostStopLobbyTimer();
+  online.lobbyTimer = setInterval(() => { if(online.mode === 'host' && online.status === 'lobby') onlineHostBroadcastLobby(); }, 1200);
+}
+function onlineHostStopLobbyTimer(){ if(online.lobbyTimer){ clearInterval(online.lobbyTimer); online.lobbyTimer = null; } }
+function onlineHostBroadcastLobby(){ onlineSend('lobby', { level: online.lobbyLevel, ready: online.peer ? 1 : 0, note: online.lobbyNote || '' }); }
+function onlineHostGuestJoined(){
+  if(online.mode !== 'host') return;
+  if(online.status === 'lobby'){
+    online.lobbyNote = '';
+    onlineHostBroadcastLobby();
+    if(onlineModalOpen()) renderOnlineModal();
+    showToast('队友加入房间了！');
+  } else if(online.status === 'playing'){
+    // 队友中途重新进来：把当前关同步给他
+    onlineHostStopSync();
+    if(coop.level && (state.mode === 'coopIntro' || state.mode === 'coop' || state.mode === 'coopPause')){
+      onlineSend('start', { idx: coop.idx, run: 0 });
+      if(state.mode === 'coop'){ onlineSend('go', {}); onlineHostOnGo(); }
+    }
+  }
+}
+function onlineHostGuestLeft(){
+  if(online.mode !== 'host') return;
+  if(online.status === 'playing'){
+    online.status = 'lobby'; online.lobbyNote = '队友离开了，把房间码再发给 TA 就能重新进来。';
+    onlineHostStopSync();
+    onlineHostAbortGame();
+    onlineHostStartLobbyTimer();
+    showToast('队友离开了房间，已回到房间等他。');
+    openOnlineModal();
+  } else if(online.status === 'lobby'){
+    online.lobbyNote = '';
+    onlineHostBroadcastLobby();
+    if(onlineModalOpen()) renderOnlineModal();
+  }
+}
+function onlineHostApplyGuestInput(msg){
+  if(online.mode !== 'host' || !msg) return;
+  const j = !!msg.j, b = !!msg.b;
+  if(state.mode === 'coop'){
+    const p = coop.players[1];
+    if(p){
+      if(j && !online.gJ){ p.jumpBuf = .13; p.bellyReq = false; }
+      if(b && !online.gB){ p.jumpBuf = .13; p.bellyReq = true; }
+      if(!j && online.gJ && p.vy < -420) p.vy = -420;
+    }
+  }
+  online.gJ = j; online.gB = b;
+  coopKeys.p2.left = !!msg.l; coopKeys.p2.right = !!msg.r;
+}
+function onlineHostStart(idx){
+  if(online.mode !== 'host' || online.status !== 'lobby') return;
+  if(!online.peer){ online.msgText = '队友还没进来，先把房间码或邀请链接发给 TA。'; online.msgOk = false; renderOnlineModal(); return; }
+  idx = clamp(parseInt(idx, 10) || 0, 0, COOP_LEVELS.length - 1);
+  if(online.lobbyLevel !== idx){ online.msgText = '先点一张关卡卡片选关。'; online.msgOk = false; renderOnlineModal(); return; }
+  online.msgText = ''; online.lobbyNote = '';
+  online.status = 'playing';
+  onlineHostStopLobbyTimer();
+  coopEnter(idx, false); // 内部会广播 start 并关闭弹窗
+}
+function onlineHostOnGo(){
+  if(online.mode !== 'host') return;
+  onlineHostStopSync();
+  online.hostSnapCount = 0;
+  online.snapTimer = setInterval(onlineHostSendSnap, 50);
+}
+function onlineHostStopSync(){ if(online.snapTimer){ clearInterval(online.snapTimer); online.snapTimer = null; } }
+function onlineHostSendSnap(){
+  if(online.mode !== 'host' || !online.joined || state.mode !== 'coop' || !coop.level || !coop.players.length) return;
+  const lv = coop.level;
+  const r1 = v => Math.round(v * 10) / 10, r2 = v => Math.round(v * 100) / 100;
+  const s = {
+    t: r2(coop.time), m: coop.mistakes, f: Math.round((state.flash || 0) * 100), k: Math.round((state.shake || 0) * 10),
+    p: coop.players.map(p => [Math.round(p.x * 10) / 10, Math.round(p.y * 10) / 10, Math.round(p.vx), Math.round(p.vy), p.onGround ? 1 : 0, p.facing, p.belly, r2(p.invuln), p.inDoor ? 1 : 0, r2(p.squashT), r2(p.bounceT), r2(p.anim)]),
+    pl: lv.plates.map(pl => (pl.pressed ? 1 : 0) | (pl.latched ? 2 : 0) | (pl.active ? 4 : 0)),
+    gt: lv.gates.map(g => Math.round((g.openAmt || 0) * 1000)),
+    lf: lv.solids.map(s2 => s2.lift ? r1(s2.y) : 0)
+  };
+  if(onlineSend('snap', s)) online.hostSnapCount++;
+}
+function onlineHostOnFinish(lv, time, mistakes){
+  onlineHostStopSync();
+  onlineSend('fin', { t: Math.round(time * 100) / 100, m: mistakes, last: coop.idx >= COOP_LEVELS.length - 1 ? 1 : 0 });
+}
+function onlineHostAbortGame(){
+  coopStopLoop(); coopResetKeys(); coopHideOverlays(); hideStageOverlays();
+  const gs = $('gameScreen'); if(gs) gs.classList.remove('coop');
+  state.level = null; state.player = null; state.story = null; state.mode = 'title';
+  coop.level = null; coop.players = []; coop.cleared = false; coop.time = 0; coop.mistakes = 0;
+  state.particles = []; state.floats = []; state.waves = []; state.bullets = []; state.markers = []; state.shake = 0; state.flash = 0;
+  coopSyncOnlineUI();
+  showTitle();
+}
+function onlineHostBackToLobby(note){
+  if(online.mode !== 'host') return;
+  onlineHostStopSync();
+  online.status = 'lobby'; online.lobbyNote = note || '';
+  onlineHostAbortGame();
+  onlineHostStartLobbyTimer();
+  onlineHostBroadcastLobby();
+  openOnlineModal();
+}
+
+/* ----- 客机（渲染房主快照 + 回传按键） ----- */
+function onlineGuestOnLobby(msg){
+  if(online.mode !== 'guest') return;
+  online.lobbyLevel = typeof msg.level === 'number' ? msg.level : -1;
+  online.lobbyNote = msg.note || '';
+  if(state.mode === 'coop' || state.mode === 'coopIntro' || state.mode === 'coopPause' || state.mode === 'coopClear'){ onlineGuestReturnToLobby(); return; }
+  if(online.status === 'lobby' && onlineModalOpen()) renderOnlineModal();
+}
+function onlineGuestReturnToLobby(){
+  if(online.mode !== 'guest') return;
+  onlineGuestStopLoop(); onlineGuestStopInput(); coopStopLoop(); coopResetKeys(); coopHideOverlays(); hideStageOverlays();
+  const gs = $('gameScreen'); if(gs) gs.classList.remove('coop');
+  state.level = null; state.player = null; state.story = null; state.mode = 'title';
+  coop.level = null; coop.players = []; coop.cleared = false; coop.time = 0; coop.mistakes = 0;
+  state.particles = []; state.floats = []; state.waves = []; state.bullets = []; state.markers = []; state.shake = 0; state.flash = 0;
+  online.snapBuf = []; online.hostPaused = false; online.status = 'lobby';
+  coopSyncOnlineUI(); showTitle(); openOnlineModal();
+}
+function onlineGuestEnter(idx){
+  if(online.mode !== 'guest') return;
+  idx = clamp(parseInt(idx, 10) || 0, 0, COOP_LEVELS.length - 1);
+  closeModals(); stopLoop(); resetInput();
+  coopStopLoop(); coopResetKeys(); onlineGuestStopLoop(); onlineGuestStopInput();
+  hideStageOverlays(); coopHideOverlays();
+  online.snapBuf = []; online.guestSnapCount = 0; online.prevMistakes = 0; online.hostPaused = false; online.loopTs = 0;
+  const lv = coopDeepLevel(idx);
+  state.mode = 'coopIntro';
+  state.level = null; state.player = null; state.story = null;
+  state.time = 0; state.shake = 0; state.flash = 0;
+  state.particles = []; state.floats = []; state.bullets = []; state.waves = []; state.markers = [];
+  coop.idx = idx; coop.level = lv; coop.time = 0; coop.mistakes = 0; coop.t = 0; coop.cleared = false;
+  online.status = 'playing';
+  coop.players = [coopMakePlayer(lv.spawn.p1.x, lv.spawn.p1.y, 'P1', 1), coopMakePlayer(lv.spawn.p2.x, lv.spawn.p2.y, 'P2', -1)];
+  setScreen('game');
+  const gs = $('gameScreen'); if(gs) gs.classList.add('coop');
+  updateCoopHud(); setupCanvas(); populateCoopIntro(lv); coopSyncOnlineUI(); coopRender();
+  showEl($('coopIntroOverlay'));
+}
+function onlineGuestGo(){
+  if(online.mode !== 'guest') return;
+  if(state.mode !== 'coopIntro' && state.mode !== 'coopPause' && state.mode !== 'coop') return;
+  coopHideOverlays();
+  coopSetPauseOverlay('local');
+  state.mode = 'coop'; online.hostPaused = false; online.loopTs = 0;
+  online.jHeld = false; online.bHeld = false; online.gJ = false; online.gB = false;
+  coopKeys.p1.left = false; coopKeys.p1.right = false;
+  onlineGuestStartLoop(); onlineGuestStartInput();
+}
+function onlineGuestOnSnap(s){
+  if(online.mode !== 'guest' || !s || !s.p) return;
+  online.guestSnapCount++;
+  online.snapBuf.push({ at: performance.now(), s });
+  if(online.snapBuf.length > 24) online.snapBuf.shift();
+  if(state.mode === 'coopIntro') onlineGuestGo();
+}
+function onlineGuestApply(now){
+  const buf = online.snapBuf, lv = coop.level; if(!buf.length || !lv) return;
+  const target = now - 90;
+  let ia = buf.length - 1, ib = buf.length - 1;
+  if(target <= buf[0].at){ ia = ib = 0; }
+  else if(target < buf[buf.length - 1].at){
+    for(let i = 1; i < buf.length; i++){ if(buf[i].at >= target){ ia = i - 1; ib = i; break; } }
+  }
+  const A = buf[ia].s, B = buf[ib].s;
+  const span = buf[ib].at - buf[ia].at;
+  const k = span > 0 ? clamp((target - buf[ia].at) / span, 0, 1) : 1;
+  for(let i = 0; i < 2; i++){
+    const pa = A.p[i], pb = B.p[i], p = coop.players[i]; if(!pa || !pb || !p) continue;
+    const jump = Math.abs(pb[0] - pa[0]) > 220 || Math.abs(pb[1] - pa[1]) > 220;
+    const kk = jump ? 1 : k;
+    p.x = pa[0] + (pb[0] - pa[0]) * kk; p.y = pa[1] + (pb[1] - pa[1]) * kk;
+    p.vx = pb[2]; p.vy = pb[3]; p.onGround = !!pb[4]; p.facing = pb[5]; p.belly = pb[6];
+    p.invuln = pb[7]; p.inDoor = !!pb[8]; p.squashT = pb[9]; p.bounceT = pb[10]; p.anim = pb[11];
+    p.maxBelly = 3; p.groundRef = null;
+  }
+  const S = buf[ib].s;
+  coop.time = S.t; coop.mistakes = S.m; state.flash = (S.f || 0) / 100; state.shake = (S.k || 0) / 10;
+  for(let i = 0; i < lv.plates.length; i++){ const bits = (S.pl || [])[i] || 0, pl = lv.plates[i]; pl.pressed = !!(bits & 1); pl.latched = !!(bits & 2); pl.active = !!(bits & 4); }
+  for(let i = 0; i < lv.gates.length; i++){ const g = lv.gates[i]; g.openAmt = ((S.gt || [])[i] || 0) / 1000; g.open = g.openAmt > .5; }
+  let li = 0;
+  for(const sd of lv.solids){ if(sd.lift){ sd.y = (S.lf || [])[li] || sd.lift.fromY; } li++; }
+  if(S.m > online.prevMistakes){
+    for(let i = 0; i < 2; i++){ const p = coop.players[i]; if(p && p.invuln > 1.0){ addFloat(p.x, p.y - p.h - 16, '哎哟！回起点', '#ff8a6a', 18); break; } }
+  }
+  online.prevMistakes = S.m;
+}
+function onlineGuestLoop(ts){
+  if(state.mode !== 'coop' || online.mode !== 'guest'){ online.loopRaf = null; return; }
+  if(!online.loopTs) online.loopTs = ts;
+  let dt = (ts - online.loopTs) / 1000; online.loopTs = ts; dt = Math.min(dt, .05);
+  coop.t += dt;
+  onlineGuestApply(performance.now());
+  updateFx(dt);
+  updateCoopHud();
+  coopRender();
+  online.loopRaf = requestAnimationFrame(onlineGuestLoop);
+}
+function onlineGuestStartLoop(){ onlineGuestStopLoop(); online.loopTs = 0; online.loopRaf = requestAnimationFrame(onlineGuestLoop); }
+function onlineGuestStopLoop(){ if(online.loopRaf !== null){ cancelAnimationFrame(online.loopRaf); online.loopRaf = null; } }
+function onlineGuestStartInput(){
+  onlineGuestStopInput();
+  onlineGuestSendInput();
+  online.inTimer = setInterval(() => { onlineGuestSendInput(); }, 150);
+}
+function onlineGuestStopInput(){ if(online.inTimer){ clearInterval(online.inTimer); online.inTimer = null; } }
+function onlineGuestSendInput(){
+  if(online.mode !== 'guest' || !online.joined) return;
+  const live = state.mode === 'coop';
+  onlineSend('in', { l: live && !!coopKeys.p1.left, r: live && !!coopKeys.p1.right, j: live && !!online.jHeld, b: live && !!online.bHeld });
+}
+function onlineKeyMap(code){
+  if(code === 'KeyA' || code === 'ArrowLeft') return { prop: 'left' };
+  if(code === 'KeyD' || code === 'ArrowRight') return { prop: 'right' };
+  if(code === 'KeyW' || code === 'ArrowUp' || code === 'Space') return { prop: 'jump' };
+  if(code === 'KeyS' || code === 'ArrowDown' || code === 'ShiftLeft' || code === 'ShiftRight') return { prop: 'belly' };
+  return null;
+}
+function onlineGuestOnKeyDown(e){
+  const code = e.code;
+  if(state.mode === 'coopPause'){
+    if(online.hostPaused) return;
+    if(code === 'Escape' || code === 'KeyP'){ e.preventDefault(); onlineGuestPauseSelf(false); }
+    return;
+  }
+  if(state.mode !== 'coop') return;
+  if(code === 'Escape' || code === 'KeyP'){ e.preventDefault(); onlineGuestPauseSelf(true); return; }
+  if(code === 'KeyR') return;
+  const mp = onlineKeyMap(code); if(!mp) return;
+  e.preventDefault(); if(e.repeat) return;
+  if(mp.prop === 'jump'){ online.jHeld = true; }
+  else if(mp.prop === 'belly'){ online.bHeld = true; }
+  else coopKeys.p1[mp.prop] = true;
+  onlineGuestSendInput();
+}
+function onlineGuestOnKeyUp(e){
+  const mp = onlineKeyMap(e.code); if(!mp) return;
+  if(mp.prop === 'jump'){ online.jHeld = false; }
+  else if(mp.prop === 'belly'){ online.bHeld = false; }
+  else coopKeys.p1[mp.prop] = false;
+  onlineGuestSendInput();
+}
+function onlineGuestPauseSelf(on){
+  if(online.mode !== 'guest') return;
+  if(on){
+    if(state.mode !== 'coop' || online.hostPaused) return;
+    state.mode = 'coopPause';
+    onlineGuestStopLoop(); coopResetKeys(); online.jHeld = false; online.bHeld = false;
+    onlineGuestSendInput();
+    coopSetPauseOverlay('guest');
+    coopHideOverlays();
+    showEl($('coopPauseOverlay'));
+    coopRender();
+    setTimeout(() => { if(state.mode === 'coopPause' && !online.hostPaused){ const b = $('coopResumeBtn'); if(b) b.focus({ preventScroll: true }); } }, 70);
+  } else {
+    if(state.mode !== 'coopPause' || online.hostPaused) return;
+    coopHideOverlays(); coopSetPauseOverlay('local');
+    state.mode = 'coop'; online.loopTs = 0;
+    onlineGuestStartLoop(); onlineGuestStartInput();
+  }
+}
+function onlineGuestOnPause(msg){
+  if(online.mode !== 'guest') return;
+  if(msg && msg.on){
+    if(state.mode === 'coopClear' || state.mode === 'coopIntro') return;
+    online.hostPaused = true;
+    if(state.mode === 'coop'){
+      state.mode = 'coopPause';
+      onlineGuestStopLoop(); coopResetKeys(); online.jHeld = false; online.bHeld = false;
+      coopHideOverlays(); coopSetPauseOverlay('hostpause'); showEl($('coopPauseOverlay'));
+      coopRender();
+    } else if(state.mode === 'coopPause'){
+      coopHideOverlays(); coopSetPauseOverlay('hostpause'); showEl($('coopPauseOverlay'));
+    }
+  } else {
+    online.hostPaused = false;
+    if(state.mode === 'coopPause'){
+      coopHideOverlays(); coopSetPauseOverlay('local');
+      state.mode = 'coop'; online.loopTs = 0;
+      onlineGuestStartLoop(); onlineGuestStartInput();
+    }
+  }
+}
+function onlineGuestFinish(t, m){
+  if(online.mode !== 'guest') return;
+  if(state.mode === 'coopClear') return;
+  const lv = coop.level; if(!lv) return;
+  coop.cleared = true;
+  onlineGuestStopLoop(); onlineGuestStopInput(); coopResetKeys(); online.hostPaused = false;
+  coop.time = t; coop.mistakes = m;
+  coopRecordClear(lv.id, t, m);
+  state.mode = 'coopClear';
+  for(const p of coop.players){ p.vx = 0; p.vy = 0; }
+  coopShowClearUI(lv, t, m, coop.idx >= COOP_LEVELS.length - 1);
+  coopRender();
+}
+function onlineGuestHostLeft(){
+  if(online.mode !== 'guest') return;
+  const inGame = state.mode === 'coop' || state.mode === 'coopIntro' || state.mode === 'coopPause' || state.mode === 'coopClear';
+  showToast('房主离开了，房间已解散。');
+  onlineTeardown();
+  online.msgText = '房主解散了房间。'; online.msgOk = false;
+  if(inGame){ coopExitToTitle(); openOnlineModal(); }
+  else if(onlineModalOpen()) renderOnlineModal();
+}
+
+/* ----- 合作模块的在线适配（输入 / HUD / 暂停浮层 / 按钮） ----- */
+function coopInputFor(p){
+  if(online.mode === 'host') return p.tag === 'P1' ? coopKeys.p1 : coopKeys.p2;
+  return coopKeys[p.tag === 'P1' ? 'p1' : 'p2'];
+}
+function coopSyncOnlineUI(){
+  const isHost = online.mode === 'host', isGuest = online.mode === 'guest', isOnline = isHost || isGuest;
+  setText('coopHudMode', isOnline ? '在线合作' : '双人合作');
+  const chip1 = document.querySelector('#coopHud .coop-pchip.p1 small'), chip2 = document.querySelector('#coopHud .coop-pchip.p2 small');
+  if(chip1) chip1.textContent = isHost ? '你 · AD 或 ←→ 走 · W/↑ 跳 · S/↓ 肚跳' : (isGuest ? '队友（房主）' : 'A D 走 · W 跳 · S 肚跳');
+  if(chip2) chip2.textContent = isGuest ? '你 · AD 或 ←→ 走 · W/↑ 跳 · S/↓ 肚跳' : (isHost ? '队友（在线）' : '← → 走 · ↑ 跳 · ↓ 肚跳');
+  const pingEl = $('coopPing'); if(pingEl) pingEl.style.display = isGuest ? '' : 'none';
+  const pingVal = $('coopPingVal'); if(pingVal) pingVal.textContent = online.pingMs != null ? (online.pingMs + 'ms') : '--';
+  const tag = $('coopIntroTag');
+  if(tag) tag.textContent = isHost ? ('在线联机 · 你是 P1 · 房间 ' + online.code) : (isGuest ? ('在线联机 · 你是 P2 · 房间 ' + online.code) : '本地双人 · 两只奶蛙');
+  const start = $('coopStartBtn'), back = $('coopBackPickBtn');
+  if(start){
+    if(isGuest){ start.disabled = true; start.innerHTML = '等房主开跳…'; }
+    else { start.disabled = false; start.innerHTML = '开跳！ <span class="btn-arrow" aria-hidden="true">→</span>'; }
+  }
+  if(back){
+    back.style.display = isGuest ? 'none' : '';
+    back.textContent = isHost ? '返回房间' : '返回选关';
+  }
+  coopSetPauseOverlay('local');
+  const homeBtn = $('coopHomeBtn'); if(homeBtn) homeBtn.textContent = isGuest ? '离开房间' : '回主页';
+  const clearHome = isGuest ? '离开房间' : '回主页';
+  if(homeBtn && state.mode !== 'coopClear') homeBtn.textContent = clearHome;
+}
+function coopSetPauseOverlay(mode){
+  const show = (el, on) => { if(el) el.classList.toggle('hidden', !on); };
+  const resume = $('coopResumeBtn'), restart = $('coopRestartBtn'), change = $('coopChangeBtn'), home = $('coopPauseHomeBtn');
+  if(mode === 'host'){
+    setText('coopPauseKicker', 'ONLINE PAUSED / 等队友一下'); setText('coopPauseTitle', '两只都歇会儿。');
+    setText('coopPauseSub', '队友那边也会一起停住，点「继续合作」两边同时回来。');
+    show(resume, true); show(restart, true); show(change, true); show(home, true);
+    if(resume) resume.textContent = '继续合作'; if(restart) restart.textContent = '重开本关'; if(change) change.textContent = '换一关'; if(home) home.textContent = '回主页';
+  } else if(mode === 'guest'){
+    setText('coopPauseKicker', 'YOU PAUSED / 你自己的暂停'); setText('coopPauseTitle', '先停一下。');
+    setText('coopPauseSub', '只是停住你自己的画面，房主那边还在跑；点「继续」追上去。');
+    show(resume, true); show(restart, false); show(change, false); show(home, true);
+    if(resume) resume.textContent = '继续'; if(home) home.textContent = '离开房间';
+  } else if(mode === 'hostpause'){
+    setText('coopPauseKicker', 'HOST PAUSED / 房主暂停了'); setText('coopPauseTitle', '房主暂停了。');
+    setText('coopPauseSub', '等房主点「继续合作」，画面马上回来。');
+    show(resume, false); show(restart, false); show(change, false); show(home, false);
+  } else {
+    setText('coopPauseKicker', 'CO-OP PAUSED / 先歇一口'); setText('coopPauseTitle', '两只都歇会儿。');
+    setText('coopPauseSub', '不着急，肚肚先回一回气。');
+    show(resume, true); show(restart, true); show(change, true); show(home, true);
+    if(resume) resume.textContent = '继续合作'; if(restart) restart.textContent = '重开本关'; if(change) change.textContent = '换一关'; if(home) home.textContent = '回主页';
+  }
+}
+function onlineAllClearNote(){ return (coop.cleared && coop.idx >= COOP_LEVELS.length - 1) ? '四关全通！还能换个关卡继续刷。' : ''; }
+function coopPickAnother(){
+  if(online.mode === 'guest') return;
+  if(online.mode === 'host'){ onlineHostBackToLobby(onlineAllClearNote()); return; }
+  coopExitToTitle(); openCoopModal();
+}
+function coopBackPick(){
+  if(online.mode === 'guest') return;
+  if(online.mode === 'host'){ onlineHostBackToLobby(onlineAllClearNote()); return; }
+  coopExitToTitle(); openCoopModal();
+}
 function loadArt(){
   for(const key in ASSETS){
     const im = new Image();
@@ -12899,6 +13751,9 @@ function init(){
   cloudMaybeWelcome(); // 新用户（未登录、未选过游客）首次进入：自动弹出登录弹窗（含注册十连福利说明和游客登录）
   if(signFix.credited > 0) showToast('已把 ' + signFix.credited + ' 封签到邮件的奖励直接补进钱包。');
   resetHeroPokeUI();
+  // 邀请链接：?room=XXXX 自动打开发起加入
+  const roomFromUrl = onlineRoomFromUrl();
+  if(roomFromUrl){ setTimeout(() => { if(online.mode === 'off') openOnlineModal(roomFromUrl, true); }, 900); }
   window.addEventListener('resize', () => {
     if(!state.level) return;
     if(state.mode === 'playing'){ setupCanvas(); }
@@ -13193,6 +14048,29 @@ function init(){
         return null;
       },
       getBg(){ return { w: canvas ? canvas.width : 0, h: canvas ? canvas.height : 0 }; }
+    },
+    /* 在线联机（房间码 + 主机权威） */
+    online: {
+      wsUrl: ONLINE_WS,
+      openModal: openOnlineModal,
+      createRoom: onlineCreateRoom,
+      joinRoom: onlineJoinRoom,
+      leave: onlineLeaveRoom,
+      normCode: onlineNormCode,
+      inviteLink(){ return onlineInviteLink(); },
+      hostStart(idx){ if(online.mode === 'host'){ online.lobbyLevel = clamp(parseInt(idx, 10) || 0, 0, COOP_LEVELS.length - 1); onlineHostStart(online.lobbyLevel); } },
+      pickLevel(i){ if(online.mode === 'host' && online.status === 'lobby'){ online.lobbyLevel = clamp(parseInt(i, 10) || 0, 0, COOP_LEVELS.length - 1); onlineHostBroadcastLobby(); renderOnlineModal(); } },
+      get state(){
+        return {
+          mode: online.mode, status: online.status, code: online.code, role: online.role, pid: online.pid,
+          joined: online.joined, wsState: online.ws ? online.ws.readyState : -1, peer: !!online.peer, hostHere: !!online.hostHere,
+          lobbyLevel: online.lobbyLevel, lobbyNote: online.lobbyNote, pingMs: online.pingMs,
+          hostSnapCount: online.hostSnapCount, guestSnapCount: online.guestSnapCount,
+          p2keys: { left: coopKeys.p2.left, right: coopKeys.p2.right },
+          hostPaused: online.hostPaused, modalOpen: onlineModalOpen(), msg: online.msgText || ''
+        };
+      },
+      modalText(){ const m = $('onlineBody'); return m ? m.textContent : ''; }
     },
     /* 兼容旧测试接口：现在没有局内救奶家人，直接返回空数组 */
     rescueAllBuddies(){ return []; }
