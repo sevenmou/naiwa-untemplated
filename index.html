@@ -1363,6 +1363,17 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
 .account-card b{font-size:12px;font-family:var(--font-mono);letter-spacing:.06em;color:#536573}
 .account-card span{font-size:12.5px;font-weight:700;line-height:1.6;color:#33424e}
 .account-note{font-size:11.5px;color:#536573;font-weight:600;line-height:1.65}
+.account-perk{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border:2px solid var(--ink);border-radius:2px;background:#fff3c4;box-shadow:3px 3px 0 rgba(23,28,38,.18)}
+.account-perk-badge{flex:0 0 auto;display:inline-block;padding:3px 9px;border:2px solid var(--ink);border-radius:999px;background:var(--coral,#ff7c68);color:#fff;font-size:11px;font-weight:900;letter-spacing:.04em;white-space:nowrap}
+.account-perk > div{min-width:0;display:flex;flex-direction:column;gap:2px}
+.account-perk > div > b{font-size:13px;font-weight:900;line-height:1.35;color:#1b2a1f}
+.account-perk > div > span{font-size:11.5px;font-weight:600;line-height:1.6;color:#3d4b45}
+.account-perk-ok{background:#eaf7ee}
+.account-perk-ok .account-perk-badge{background:#3f8f5a}
+.account-guest-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-top:10px;border-top:2px dashed rgba(23,28,38,.18)}
+.account-guest-btn{flex:0 0 auto;text-decoration:none}
+.account-guest-note{flex:1 1 240px;font-size:11.5px;line-height:1.65;color:#536573;font-weight:600}
+.account-guest-note b{color:#8a2f17;font-weight:800}
 .account-field{display:flex;flex-direction:column;gap:5px}
 .account-field label{font-size:11.5px;font-weight:800;letter-spacing:.06em;color:#536573}
 .account-field .account-token-input{flex:0 0 auto;width:100%;box-sizing:border-box;font-family:var(--font-body,inherit)}
@@ -1984,7 +1995,7 @@ button.squad-slot:hover .slot-x{background:var(--coral);color:#fff8e8}
       <div>
         <span class="panel-kicker">CLOUD SAVE / 云存档</span>
         <h2 id="accountModalTitle">换个设备，接着闹。</h2>
-        <p>用邮箱注册 / 登录云存档后，进度会自动同步到云端；在另一台设备登录同一个邮箱账号，进度就跟着回来了。不登录也能照常本地游玩。</p>
+        <p>用邮箱注册 / 登录云存档后，进度会自动同步到云端，换台设备登录同一个邮箱就能接着玩；新邮箱注册并登录还送「奶滴祈愿」十连（寄到游戏邮箱）。也可以先点「游客登录」：免注册直接玩，但只有本机存档，不提供云存档，也没有注册十连福利。</p>
       </div>
       <button class="modal-close" type="button" data-close-modal aria-label="关闭云存档">×</button>
     </div>
@@ -2277,7 +2288,7 @@ function setText(id, value){ const el = $(id); if(el) el.textContent = value; }
 /* ===== 3. 存档 ===== */
 function defaultChapterProgress(){ return { unlocked: 1, best: {}, noHit: {} }; }
 function defaultSignState(){ return { day: 1, lastDate: '', round: 1, total: 0 }; }
-function defaultMeta(){ return { drops: 0, gold: 0, tickets: 0, pity: 0, gachaCount: 0, achClaimed: [], chapterTickets: [], owned: [], squad: [], upgrades: { hp: 0, wave: 0, jump: 0, speed: 0 }, usedSquad: false, mails: [], sysMailIds: [], sign: defaultSignState() }; }
+function defaultMeta(){ return { drops: 0, gold: 0, tickets: 0, pity: 0, gachaCount: 0, achClaimed: [], chapterTickets: [], owned: [], squad: [], upgrades: { hp: 0, wave: 0, jump: 0, speed: 0 }, usedSquad: false, mails: [], sysMailIds: [], sign: defaultSignState(), regGift: false }; }
 function defaultSave(){ return { ver: 7, chapters: { prologue: defaultChapterProgress(), 'main-01': defaultChapterProgress(), 'main-02': defaultChapterProgress(), 'xmas-2026': defaultChapterProgress() }, achievements: {}, meta: defaultMeta(), storySeen: {}, endings: {}, pokes: 0 }; }
 function normalizeMeta(src){
   const m = defaultMeta();
@@ -2285,6 +2296,7 @@ function normalizeMeta(src){
     m.drops = Math.max(0, Math.floor(parseInt(src.drops, 10) || 0));
     m.gold = Math.max(0, Math.floor(parseInt(src.gold, 10) || 0));
     m.tickets = Math.max(0, Math.floor(parseInt(src.tickets, 10) || 0));
+    m.regGift = !!src.regGift;
     m.pity = clamp(Math.floor(parseInt(src.pity, 10) || 0), 0, GACHA.hardPity - 1);
     m.gachaCount = Math.max(0, Math.floor(parseInt(src.gachaCount, 10) || 0));
     m.achClaimed = Array.isArray(src.achClaimed) ? [...new Set(src.achClaimed.filter(k => typeof k === 'string'))] : [];
@@ -2376,6 +2388,7 @@ function ensureMeta(){
   for(const u of UPGRADES){ const v = parseInt(m.upgrades[u.key], 10); m.upgrades[u.key] = clamp(Number.isFinite(v) ? v : 0, 0, u.max); }
   if(!Array.isArray(m.mails)) m.mails = [];
   if(!Array.isArray(m.sysMailIds)) m.sysMailIds = [];
+  if(typeof m.regGift !== 'boolean') m.regGift = !!m.regGift;
   if(!m.sign || typeof m.sign !== 'object') m.sign = defaultSignState();
   else {
     m.sign.day = clamp(Math.floor(parseInt(m.sign.day, 10) || 1), 1, SIGN_REWARDS.length);
@@ -2686,6 +2699,24 @@ function deliverMail(mail){
   writeSave(); updateTitle();
   return item;
 }
+/* 注册福利：新账号注册并登录后，通过邮箱发放「奶滴祈愿」十连礼（奶滴券 ×10）。
+   只认真正的邮箱账号注册（游客登录 / 普通登录都不会触发），且每个存档只发一次。 */
+const REG_GIFT_MAIL_ID = 'reg-10pull';
+const REG_GIFT_TICKETS = 10;
+function giveRegisterGift(){
+  const m = ensureMeta();
+  if(m.regGift || m.mails.some(x => x.id === REG_GIFT_MAIL_ID)){ m.regGift = true; return false; }
+  m.regGift = true;
+  m.mails.unshift({
+    id: REG_GIFT_MAIL_ID, kind: 'welcome', from: '奶蛙小队',
+    title: '注册见面礼 · 奶滴祈愿十连',
+    body: '欢迎正式加入「标准之外」！注册福利「奶滴祈愿十连」已放进附件：奶滴券 ×' + REG_GIFT_TICKETS + '。领取后去「奶滴祈愿」点「十连 · 10 券」，一次抽个够。',
+    attach: cleanAttach({ tickets: REG_GIFT_TICKETS }), ts: Date.now(), read: false, claimed: false
+  });
+  trimMails(m);
+  writeSave(); updateTitle();
+  return true;
+}
 function unclaimedMailCount(){ return ensureMeta().mails.filter(x => !x.claimed).length; }
 function claimableMails(){ return ensureMeta().mails.filter(x => !x.claimed); }
 function claimMail(id){
@@ -2870,6 +2901,8 @@ const CLOUD_SB_KEY = 'sb_publishable__WaAjNCePbeyMO08DsZpCQ_VnjBkyEQ';
 const cloud = {
   access: '', refresh: '', expiresAt: 0, userId: '', email: '',
   formEmail: '', formPassword: '',
+  /* mode: '' 还没做过选择（新用户，进页面会弹登录弹窗）｜'guest' 游客登录（仅本机，无云存档、无注册十连礼）｜'account' 邮箱账号 */
+  mode: '',
   status: 'local', message: '', lastSyncAt: 0, lastRemoteAt: 0, localUpdatedAt: 0,
   lastLocalHash: '', pushing: false, pushQueued: false, busy: false, booted: false
 };
@@ -2895,6 +2928,7 @@ function cloudPersist(){
     localStorage.setItem(CLOUD_KEY, JSON.stringify({
       access: cloud.access, refresh: cloud.refresh, expiresAt: cloud.expiresAt,
       userId: cloud.userId, email: cloud.email,
+      mode: cloud.mode === 'guest' || cloud.mode === 'account' ? cloud.mode : '',
       lastSyncAt: cloud.lastSyncAt, lastRemoteAt: cloud.lastRemoteAt, localUpdatedAt: cloud.localUpdatedAt
     }));
   }catch(err){ /* 隐私模式忽略 */ }
@@ -2911,6 +2945,7 @@ function cloudLoadConfig(){
         cloud.expiresAt = parseInt(d.expiresAt, 10) || 0;
         cloud.userId = typeof d.userId === 'string' ? d.userId : '';
         cloud.email = typeof d.email === 'string' ? d.email : '';
+        cloud.mode = d.mode === 'guest' || d.mode === 'account' ? d.mode : '';
         cloud.lastSyncAt = parseInt(d.lastSyncAt, 10) || 0;
         cloud.lastRemoteAt = parseInt(d.lastRemoteAt, 10) || 0;
         cloud.localUpdatedAt = parseInt(d.localUpdatedAt, 10) || 0;
@@ -3006,6 +3041,7 @@ function cloudApplySession(d){
   cloud.expiresAt = d.expires_at ? (d.expires_at * 1000) : (Date.now() + ((d.expires_in || 3600) * 1000));
   cloud.userId = d.user.id || cloud.userId;
   cloud.email = d.user.email || cloud.email;
+  cloud.mode = 'account';
   cloudPersist();
   return true;
 }
@@ -3137,6 +3173,7 @@ function cloudClearSession(){
 function cloudHandleError(err){
   if(err && err.code === 'AUTH'){
     cloudClearSession();
+    cloud.mode = 'guest';
     cloud.status = 'expired'; cloud.message = '登录已过期，请重新登录';
   } else {
     cloud.status = 'error'; cloud.message = (err && err.message) || '同步失败，请稍后再试';
@@ -3219,6 +3256,7 @@ async function cloudRegister(email, password){
       }
       const e = new Error('注册成功，但还需要到邮箱点确认链接后才能登录'); e.code = 'CONFIRM'; throw e;
     }
+    const gift = giveRegisterGift(); // 注册福利：注册并登录成功后，在邮箱寄出「奶滴祈愿十连」（写入本机存档，随首次上传一起进云存档）
     cloud.message = '正在比对云存档…';
     if(accountModalOpen()) renderAccountModal();
     const action = await cloudReconcile();
@@ -3229,8 +3267,11 @@ async function cloudRegister(email, password){
     cloudPersist();
     updateAccountBadge();
     if(accountModalOpen()) renderAccountModal();
-    showToast('注册成功，已登录 ' + cloud.email + (action === 'pulled' ? '，已载入云存档' : '，本机存档已上传到云端'));
-    return { ok: true, action: action };
+    if($('mailModal') && !$('mailModal').classList.contains('hidden')) renderMailModal();
+    showToast(gift
+      ? '注册成功：注册十连礼已寄到邮箱，去「邮箱」领取'
+      : ('注册成功，已登录 ' + cloud.email + (action === 'pulled' ? '，已载入云存档' : '，本机存档已上传到云端')));
+    return { ok: true, action: action, gift: gift };
   }catch(err){
     cloud.busy = false;
     cloudClearSession();
@@ -3268,6 +3309,7 @@ function cloudLogout(){
   const token = cloud.access;
   cloudClearSession();
   cloud.formPassword = '';
+  cloud.mode = 'guest'; // 退出账号后按游客继续：仅本机存档，不提供云存档，也没有注册十连礼
   cloud.status = 'local'; cloud.message = '';
   cloud.lastSyncAt = 0; cloud.lastRemoteAt = 0;
   if(cloudPushTimer){ clearTimeout(cloudPushTimer); cloudPushTimer = 0; }
@@ -3275,7 +3317,7 @@ function cloudLogout(){
   updateAccountBadge();
   if(accountModalOpen()) renderAccountModal();
   if(token){ try{ fetch(CLOUD_SB_URL + '/auth/v1/logout', { method: 'POST', headers: { apikey: CLOUD_SB_KEY, Authorization: 'Bearer ' + token }, keepalive: true }).catch(() => {}); }catch(err){} }
-  showToast('已退出云存档，本机存档还在');
+  showToast('已退出云存档，以游客身份继续（本机存档还在，但没有云同步了）');
 }
 function cloudFlushOnHide(){
   if(!cloudIsLoggedIn() || !cloudPushTimer) return;
@@ -3294,10 +3336,13 @@ function cloudBoot(){
   cloudLoadConfig();
   cloud.lastLocalHash = cloudLocalHash();
   if(!cloud.localUpdatedAt && !cloudSaveIsPristine(save)) cloud.localUpdatedAt = Date.now();
+  if(!cloudIsLoggedIn() && cloud.mode === 'account') cloud.mode = 'guest'; // 会话已失效：按游客继续，避免再弹新用户登录窗
   cloud.booted = true;
   cloudPersist();
   updateAccountBadge();
   if(cloudIsLoggedIn()){
+    cloud.mode = 'account';
+    cloudPersist();
     cloud.status = 'syncing';
     updateAccountBadge();
     cloudBootSync();
@@ -3350,7 +3395,7 @@ function cloudSummaryText(s){
 function updateAccountBadge(){
   const badge = $('navAccountCount');
   if(!badge) return;
-  let txt = '本地';
+  let txt = cloud.mode === 'guest' ? '游客' : '本地';
   badge.classList.remove('nav-claim');
   if(cloudIsLoggedIn()){
     if(cloud.status === 'syncing') txt = '同步中';
@@ -3362,6 +3407,7 @@ function updateAccountBadge(){
   if(btn){
     let label = '云存档';
     if(cloudIsLoggedIn()) label += '，已登录 ' + cloud.email + '，' + (txt === '已同步' ? '存档已同步' : (txt === '同步中' ? '正在同步' : '同步异常'));
+    else if(cloud.mode === 'guest') label += '，游客登录：存档仅保存在本机，不提供云存档和注册十连礼';
     else label += '，未登录，存档仅保存在本机';
     btn.setAttribute('aria-label', label);
   }
@@ -3376,20 +3422,27 @@ function renderAccountModal(){
     } else if(cloud.message){
       html += '<div class="account-msg">' + escHtml(cloud.message) + '</div>';
     }
+    html += '<div class="account-perk"><span class="account-perk-badge">注册福利</span><div><b>注册并登录，送「奶滴祈愿」十连</b><span>用新邮箱注册并登录后，邮箱里会立刻收到「奶滴祈愿十连礼」（奶滴券 ×' + REG_GIFT_TICKETS + '）；去「邮箱」领取后，就能在「奶滴祈愿」点一次「十连 · 10 券」。</span></div></div>';
     html += '<div class="account-field"><label for="accountEmailInput">邮箱</label>' +
       '<input class="account-token-input" id="accountEmailInput" type="email" inputmode="email" autocomplete="email" spellcheck="false" placeholder="you@example.com" aria-label="邮箱" value="' + escAttr(cloud.formEmail) + '"></div>' +
       '<div class="account-field"><label for="accountPasswordInput">密码</label>' +
       '<input class="account-token-input" id="accountPasswordInput" type="password" autocomplete="current-password" placeholder="至少 6 位" aria-label="密码" value="' + escAttr(cloud.formPassword) + '"></div>' +
       '<div class="account-actions">' +
-      '<button class="btn btn-primary btn-lg" type="button" data-account-login' + (cloud.busy ? ' disabled' : '') + '>' + (cloud.busy ? '处理中…' : '登录并同步') + '</button>' +
-      '<button class="btn btn-outline btn-lg" type="button" data-account-register' + (cloud.busy ? ' disabled' : '') + '>注册新账号</button>' +
+      '<button class="btn btn-primary btn-lg" type="button" data-account-register' + (cloud.busy ? ' disabled' : '') + '>注册新账号' + (cloud.busy ? '' : ' · 送十连') + '</button>' +
+      '<button class="btn btn-outline btn-lg" type="button" data-account-login' + (cloud.busy ? ' disabled' : '') + '>' + (cloud.busy ? '处理中…' : '登录并同步') + '</button>' +
       '</div>' +
-      '<p class="account-note">第一次用这个邮箱就点「注册新账号」（密码至少 6 位）；已有账号直接「登录并同步」。存档保存在云端的私有数据表里，只有你登录后能读写；忘记密码可以换个邮箱重新注册，或在 Supabase 控制台 Authentication → Users 里重置。</p>';
+      '<p class="account-note">第一次用这个邮箱就点「注册新账号 · 送十连」（密码至少 6 位），注册福利寄到游戏邮箱里；已有账号直接「登录并同步」，已有账号登录不重复发福利。存档保存在云端的私有数据表里，只有你登录后能读写；忘记密码可以换个邮箱重新注册，或在 Supabase 控制台 Authentication → Users 里重置。</p>' +
+      '<div class="account-guest-row">' +
+      '<button class="btn btn-outline btn-lg account-guest-btn" type="button" data-account-guest' + (cloud.busy ? ' disabled' : '') + '>游客登录 · 免注册先玩</button>' +
+      '<span class="account-guest-note">游客登录：存档只保存在这台设备的浏览器里，<b>不提供云存档</b>，也<b>没有注册送的邮箱十连福利</b>；想同步进度或领十连，随时点「云存档」注册 / 登录邮箱账号。</span>' +
+      '</div>';
   } else {
     const avatar = '<span class="account-avatar account-avatar-fallback">' + escHtml((cloud.email || '?').slice(0, 1).toUpperCase()) + '</span>';
     const abnormal = cloud.status === 'error' || cloud.status === 'expired';
     const statusTxt = cloud.status === 'syncing' ? '同步中…' : (abnormal ? '同步异常：' + cloud.message : '已同步 · ' + fmtCloudTime(cloud.lastSyncAt));
     html += '<div class="account-user">' + avatar + '<div class="account-user-main"><b>' + escHtml(cloud.email || '已登录') + '</b><span>邮箱账号已连接 · ' + escHtml(statusTxt) + '</span></div></div>';
+    const regPending = ensureMeta().mails.some(x => x.id === REG_GIFT_MAIL_ID && !x.claimed);
+    if(regPending) html += '<div class="account-perk account-perk-ok"><span class="account-perk-badge">注册礼</span><div><b>十连礼已寄到邮箱，还没领</b><span>去「邮箱」领取「注册见面礼 · 奶滴祈愿十连」的奶滴券 ×' + REG_GIFT_TICKETS + '，就能去「奶滴祈愿」十连抽一次。</span></div></div>';
     html += '<div class="account-card"><b>本机存档</b><span>' + escHtml(cloudSummaryText(save)) + '</span></div>';
     html += '<div class="account-card"><b>云端存档</b><span>' + (cloud.lastRemoteAt ? '最近一次云端记录：' + escHtml(fmtCloudTime(cloud.lastRemoteAt)) + ' · 自动同步已开启' : '已连接，等待第一次同步') + '</span></div>';
     if(abnormal) html += '<div class="account-msg">' + escHtml(cloud.message) + '</div>';
@@ -3405,6 +3458,31 @@ function openAccountModal(){
   renderAccountModal();
   showEl($('accountModal'));
   setTimeout(() => { const b = $('accountModal').querySelector('.modal-close'); if(b) b.focus({ preventScroll: true }); }, 70);
+}
+/* 游客登录：免注册直接玩，存档仅保存在本机；不接入云存档，也不发放注册十连礼。以后随时可以在「云存档」里注册 / 登录邮箱账号。 */
+function cloudGuestLogin(opts){
+  opts = opts || {};
+  if(cloudIsLoggedIn()) return { ok: false, error: '已登录邮箱账号' };
+  cloud.mode = 'guest';
+  cloud.status = 'local'; cloud.message = '';
+  cloudPersist();
+  updateAccountBadge();
+  if(accountModalOpen() && !opts.keepOpen) hideEl($('accountModal'));
+  if(!opts.silent) showToast('已用游客身份进入：存档只保存在本机，不提供云存档和注册十连礼');
+  return { ok: true, mode: 'guest' };
+}
+/* 新用户（从没登录过、也没选过游客）首次进入页面：自动弹出登录弹窗 */
+let cloudWelcomeTimer = 0;
+function cloudMaybeWelcome(){
+  if(cloudIsLoggedIn() || cloud.mode) return;
+  if(cloudWelcomeTimer) clearTimeout(cloudWelcomeTimer);
+  cloudWelcomeTimer = setTimeout(() => {
+    cloudWelcomeTimer = 0;
+    if(cloudIsLoggedIn() || cloud.mode) return;
+    if(accountModalOpen()) return;
+    if(state && state.mode && state.mode !== 'title') return;
+    openAccountModal();
+  }, 900);
 }
 
 /* ===== 4. 关卡数据 ===== */
@@ -11008,6 +11086,11 @@ function openAchModal(){
 }
 function openHowModal(){ showEl($('howModal')); setTimeout(() => { const b = $('howModal').querySelector('.modal-close'); if(b) b.focus({ preventScroll: true }); }, 70); }
 function closeModals(){
+  // 新用户直接关掉登录弹窗（×、点遮罩、Esc）＝ 按游客继续：记住选择，下次进入不再自动弹窗
+  if($('accountModal') && !$('accountModal').classList.contains('hidden') && !cloudIsLoggedIn() && !cloud.mode){
+    cloud.mode = 'guest'; cloud.status = 'local'; cloud.message = '';
+    cloudPersist(); updateAccountBadge();
+  }
   ['levelModal','howModal','achModal','squadModal','growModal','storyModal','endingModal','gachaModal','eventsModal','mailModal','accountModal'].forEach(id => hideEl($(id)));
   stopGachaAnimation();
   const cgv = $('cgViewer'); if(cgv) hideEl(cgv);
@@ -11830,6 +11913,7 @@ function bindUI(){
       }
       if(t.closest('[data-account-sync]')){ cloudManualSync(); return; }
       if(t.closest('[data-account-logout]')){ cloudLogout(); return; }
+      if(t.closest('[data-account-guest]')){ cloudGuestLogin(); return; }
     });
     $('accountModal').addEventListener('input', (e) => {
       const t = e.target;
@@ -11955,6 +12039,7 @@ function init(){
   cloudBoot(); // 云存档：读取本机登录状态，已登录则后台比对云端存档
   writeSave();
   updateTitle();
+  cloudMaybeWelcome(); // 新用户（未登录、未选过游客）首次进入：自动弹出登录弹窗（含注册十连福利说明和游客登录）
   if(signFix.credited > 0) showToast('已把 ' + signFix.credited + ' 封签到邮件的奖励直接补进钱包。');
   resetHeroPokeUI();
   window.addEventListener('resize', () => {
@@ -12165,11 +12250,15 @@ function init(){
         return {
           loggedIn: cloudIsLoggedIn(), status: cloud.status, message: cloud.message,
           email: cloud.email, userId: cloud.userId,
+          mode: cloud.mode, regGift: !!(save.meta && save.meta.regGift),
+          welcomePending: !!cloudWelcomeTimer,
           lastSyncAt: cloud.lastSyncAt, lastRemoteAt: cloud.lastRemoteAt,
           localUpdatedAt: cloud.localUpdatedAt, busy: cloud.busy, pushing: cloud.pushing,
           hasSession: !!cloud.access, booted: cloud.booted
         };
       },
+      guestLogin(){ return cloudGuestLogin(); },
+      regGiftGranted(){ return !!(save.meta && save.meta.regGift); },
       register(email, password){ return cloudRegister(email, password); },
       login(email, password){ return cloudLogin(email, password); },
       logout(){ cloudLogout(); },
@@ -12197,6 +12286,9 @@ function init(){
           bodyText: $('accountBody') ? $('accountBody').textContent.slice(0, 400) : '',
           hasEmailInput: !!$('accountEmailInput'),
           hasPasswordInput: !!$('accountPasswordInput'),
+          hasGuestBtn: !!document.querySelector('#accountModal [data-account-guest]'),
+          hasRegisterBtn: !!document.querySelector('#accountModal [data-account-register]'),
+          mode: cloud.mode,
           loggedIn: cloudIsLoggedIn()
         };
       }
